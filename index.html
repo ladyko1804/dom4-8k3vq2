@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №66</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №67</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -405,15 +405,14 @@ function syncTabFromScroll(){
   var k=best.getAttribute('data-kcol');
   var map={all:'all',today:'today',run:'doing',done:'done'};
   var t=map[k]||'all';
-  if(best&&best.scrollTop)best.scrollTop=0;
-  if(t!==tab&&(t==='all'||t==='today'||t==='doing'||t==='done')){tab=t;renderNav();}
+  if(t!==tab&&(t==='all'||t==='today'||t==='doing'||t==='done')){tab=t;renderNav();window.scrollTo(0,0);var mEl=document.getElementById('main');if(mEl)mEl.scrollTop=0;}
 }
 function scrollToCol(tabName){
   var k=tabName==='all'?'all':(tabName==='today'?'today':(tabName==='doing'?'run':'done'));
   var b=document.querySelector('.kboard');var c=document.querySelector('.kcol[data-kcol="'+k+'"]');
   if(!b||!c)return;
   __colLock=true;
-  setTimeout(function(){b.scrollLeft=c.offsetLeft-10;c.scrollTop=0;var mEl=document.getElementById('main');if(mEl)mEl.scrollTop=0;},30);
+  setTimeout(function(){b.scrollLeft=c.offsetLeft-10;c.scrollTop=0;var mEl=document.getElementById('main');if(mEl)mEl.scrollTop=0;window.scrollTo(0,0);},30);
   setTimeout(function(){__colLock=false;},700);
 }
 function calHtml(){
@@ -715,7 +714,7 @@ setInterval(function(){
       var dir=dx>0?'right':'left';
       if(tab==='all'&&dir==='right'){moveGroupOrTask(tid);}
       else if(tab==='all'&&dir==='left'){/* из дерева влево — ничего */}
-      else if(tab==='today'&&dir==='right'){var t1=byId(tid);if(t1&&t1.sheet==='today')toDoing(t1),render();}
+      else if(tab==='today'&&dir==='right'){var t1=byId(tid);if(t1&&t1.sheet==='today'){toDoing(t1);render();tab='doing';renderNav();scrollToCol('doing');}}
       else if(tab==='today'&&dir==='left'){var t2=byId(tid);if(t2&&t2.sheet==='today')fromToday(t2),render();}
       else if(tab==='doing'&&dir==='right'){var t3=byId(tid);if(t3&&t3.sheet==='doing')toDone(t3),render();}
       else if(tab==='doing'&&dir==='left'){var t4=byId(tid);if(t4&&t4.sheet==='doing')fromDoing(t4),render();}
