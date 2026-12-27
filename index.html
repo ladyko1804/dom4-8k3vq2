@@ -64,7 +64,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.35 'Nunito',-apple-system
 h2.sect{font-size:17px;margin:6px 2px 10px}
 
 /* ---------- дерево ---------- */
-.sphere-plate{border-radius:4px;padding:9px 10px;margin:0 26px 1px;color:#fff;font-weight:800;font-size:15px;
+.sphere-plate{border-radius:4px;padding:9px 10px;margin:0 26px 0;color:#fff;font-weight:800;font-size:15px;
   display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.18);letter-spacing:.2px}
 .sphere-plate.light{border:1.5px solid #dcdcdc;box-shadow:none;color:#1f1f1f !important}
 .sphere-plate:last-child{margin-bottom:0}
@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №68</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №69</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -891,7 +891,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
 </html>
 <style>
 .kcol[data-kcol="all"] .task-row{padding:9px 6px}
-.kcol[data-kcol="all"] .sphere-plate{padding:9px 8px;margin:0 14px 1px}
+.kcol[data-kcol="all"] .sphere-plate{padding:9px 8px;margin:0 14px 0}
 </style>
 
 <style>
