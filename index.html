@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="dogtop" src="dog.gif" alt=""><span class="brandline">С.Павлова <span class="ver">· 4.0 №76</span></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="doghead" src="doghead.png" alt=""><span class="brandline">С.Павлова <span class="ver">· 4.0 №77</span></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -933,4 +933,10 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').c
 .sphere-plate{padding:7px 10px !important;font-size:14px !important}
 .kcol[data-kcol="all"] .sphere-plate{padding:7px 8px !important}
 .grp-row{padding:7px 12px !important;margin:2px 0 !important}
+</style>
+
+<style>
+.brand{flex-wrap:nowrap;align-items:center}
+.doghead{width:30px;height:auto;display:inline-block;margin:0 2px 0 0;vertical-align:middle}
+.brandline{display:inline-flex;align-items:baseline;gap:4px}
 </style>
