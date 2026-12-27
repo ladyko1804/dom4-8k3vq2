@@ -26,9 +26,11 @@ html,body{margin:0;padding:0}
 .tbtn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
 
 
-.dl{font-size:11px;font-weight:650;color:var(--mut)}
-.dl.dlbad{color:var(--bad)}
-.dl.dlsoon{color:var(--warn)}
+.dl{font-size:12px;font-weight:700;flex:0 0 auto;margin-left:auto;white-space:nowrap}
+.dl.dlbad{color:#d9352e}
+.dl.dlsoon{color:#1f7a3e}
+.dl.dlok{color:var(--mut)}
+.task-row .stepin{flex:0 0 auto;margin-left:0}
 
 
 .kboard{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -72,7 +74,7 @@ h2.sect{font-size:17px;margin:6px 2px 10px}
 .task-row .ttl{font-weight:600;font-size:14px}
 .task-row .tmeta{font-size:11px;color:var(--mut)}
 .task-row.done .ttl{color:#8a9a9a}
-.task-row .stepin{margin-left:auto;font-size:11px;color:var(--mut)}
+.task-row .stepin{margin-left:6px;font-size:11px;color:var(--mut)}
 .lvl1{margin-left:14px}
 .lvl2{margin-left:28px}
 .lvl3{margin-left:42px}
@@ -90,7 +92,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №32</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №33</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -238,9 +240,10 @@ function dlLabel(t){
   var b=new Date(tk.split('-')[0],tk.split('-')[1]-1,tk.split('-')[2]);
   var dd=Math.round((dt-b)/86400000);
   var s=p[2]+'.'+p[1];
-  if(t.state!=='done'&&dd<0)return '<span class="dl dlbad">⚠ срок до '+s+'</span>';
-  if(t.state!=='done'&&dd<=3)return '<span class="dl dlsoon">срок '+s+(dd===0?' — сегодня':(dd===1?' — завтра':' — через '+dd+' дн'))+'</span>';
-  return '<span class="dl">срок '+s+'</span>';
+  var cls='dlok';
+  if(t.state!=='done'&&dd<=0)cls='dlbad';
+  else if(t.state!=='done'&&dd<=3)cls='dlsoon';
+  return '<span class="dl '+cls+'">'+s+'</span>';
 }
 function taskRow(t,sp){
   var dn=t.state==='done';
@@ -250,7 +253,7 @@ function taskRow(t,sp){
   var hasSub=(t.sub&&t.sub.length);
   var openSub=(openSubs[t.id]===true); /* по умолчанию свёрнуто */
   var h='<div class="task-row'+(dn?' done':'')+'" style="border-left-color:'+sp.color+'" data-task="'+t.id+'">'+
-    '<div style="display:flex;flex-direction:column;gap:2px;flex:1"><span class="ttl">'+(hasSub?'<span class="subchev">'+(openSub?'▾':'▸')+'</span>':'')+chk+esc(t.title)+'</span>'+(dlLabel(t)||'')+'</div>'+st+'</div>';
+    '<span class="ttl">'+(hasSub?'<span class="subchev">'+(openSub?'▾':'▸')+'</span>':'')+chk+esc(t.title)+'</span>'+(dlLabel(t)||'')+st+'</div>';
   if(hasSub&&openSub){
     h+=subListHtml(t.sub,1,sp);
   }
