@@ -84,7 +84,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №25</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №26</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -566,7 +566,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var as=ev.target.closest?ev.target.closest('[data-assign]'):null;
   if(as){var t=byId(as.getAttribute('data-assign'));if(t)openSpherePick(t);return;}
   var ka=ev.target.closest?ev.target.closest('[data-kadd]'):null;
-  if(ka){var nm=prompt('Новое дело');if(nm&&nm.trim()){var col=ka.getAttribute('data-kadd');var nt={id:uid(),title:nm.trim(),sheet:col==='todo'?'all':(col==='today'?'today':(col==='run'?'doing':'done')),sid:''};if(col==='run')nt.state='run';if(col==='done')nt.state='done';S.tasks.push(nt);save();render();}return;}
+  if(ka){var nm=prompt('Новое дело');if(nm&&nm.trim()){var col=ka.getAttribute('data-kadd');var nt={id:uid(),title:nm.trim(),sheet:col==='todo'?'all':(col==='today'?'today':(col==='run'?'doing':'done')),sid:''};if(col==='run')nt.state='run';if(col==='done')nt.state='done';S.tasks.push(nt);save();render();openQuick(nt.id);}return;}
   var ab=ev.target.closest?ev.target.closest('[data-analytics]'):null;
   if(ab){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';return;}
   var bb=ev.target.closest?ev.target.closest('[data-back]'):null;
@@ -641,6 +641,10 @@ function openQuick(id){
   d.style.cssText='position:fixed;inset:0;z-index:40;background:rgba(28,25,20,.35);display:flex;align-items:flex-end';
   d.innerHTML='<div style="background:#fff;width:100%;border-radius:18px 18px 0 0;padding:14px 14px 20px">'+
     '<div style="font-weight:800;font-size:16px;margin-bottom:8px">'+esc(t.title)+'</div>'+
+    '<label style="font-size:12px;color:var(--mut)">Сфера</label>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px" id="qSid">'+
+      S.spheres.map(function(sp){return '<button data-qsph="'+sp.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(t.sid===sp.id?sp.color:'var(--line)')+';background:'+(t.sid===sp.id?sp.color:'#fff')+';color:'+(t.sid===sp.id?(sp.light?'#4a4a4a':'#fff'):'var(--ink)')+';font-weight:700;font-size:13px">'+esc(sp.name)+'</button>';}).join('')+
+    '</div>'+
     '<label style="font-size:12px;color:var(--mut)">Срок (крайний день)</label>'+
     '<div style="display:flex;gap:8px;margin-top:4px"><input type="date" id="qDl" value="'+(t.deadline||'')+'" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;font-size:14px">'+
     '<button id="qDlClr" style="width:44px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff">✕</button></div>'+
@@ -664,6 +668,11 @@ function openQuick(id){
     var sbDel=ev.target.closest?ev.target.closest('[data-subdel]'):null;
     if(sbDel){subRemove(t.sub,sbDel.getAttribute('data-subdel'));save();repaintSubs();render();return;}
     if(ev.target===d){close();return;}
+    var qs=ev.target.closest?ev.target.closest('[data-qsph]'):null;
+    if(qs){t.sid=qs.getAttribute('data-qsph');save();
+      var box=document.getElementById('qSid');
+      if(box){box.innerHTML=S.spheres.map(function(sp){return '<button data-qsph="'+sp.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(t.sid===sp.id?sp.color:'var(--line)')+';background:'+(t.sid===sp.id?sp.color:'#fff')+';color:'+(t.sid===sp.id?(sp.light?'#4a4a4a':'#fff'):'var(--ink)')+';font-weight:700;font-size:13px">'+esc(sp.name)+'</button>';}).join('');}
+      render();return;}
     if(ev.target.id==='qClose'){close();return;}
     if(ev.target.id==='qDlClr'){document.getElementById('qDl').value='';return;}
     if(ev.target.id==='qSave'){t.deadline=document.getElementById('qDl').value||null;
