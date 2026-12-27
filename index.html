@@ -95,7 +95,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №42</span><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №43</span><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -587,10 +587,13 @@ function setupPull(){
 var __sndPool={};
 function snd(name){
   try{
-    if(!__sndPool[name])__sndPool[name]=new Audio(name+'.mp3');
-    var a=__sndPool[name];a.currentTime=0;a.play().catch(function(){});
+    if(!__sndPool[name]){__sndPool[name]=new Audio(name+'.mp3');__sndPool[name].preload='auto';__sndPool[name].load();}
+    var a=__sndPool[name];a.volume=1;
+    function go(){try{a.currentTime=0;}catch(e){}a.play().catch(function(){});}
+    if(a.readyState>=2)go();else{a.addEventListener('canplaythrough',go,{once:true});setTimeout(go,120);}
   }catch(e){}
 }
+try{['ball','dogbark'].forEach(function(n){setTimeout(function(){if(!__sndPool[n]){__sndPool[n]=new Audio(n+'.mp3');__sndPool[n].preload='auto';}},400);});}catch(e){}
 
 function render(){
   renderNav();
