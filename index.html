@@ -40,6 +40,12 @@ html,body{margin:0;padding:0}
 .kcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px}
 .ktitle{font-size:14px;font-weight:650}
 .kmeta{font-size:11px;color:var(--mut);margin-top:2px}
+.subchev{display:inline-block;width:14px;margin-right:4px;color:var(--mut);font-size:11px}
+.subrow{display:flex;align-items:flex-start;gap:8px;padding:7px 8px 7px 0;margin-left:12px;border-left:3px solid #ddd;background:#fff;border-radius:0 8px 8px 0;margin-bottom:2px}
+.subrow .sck{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);background:#fff;color:#fff;padding:0;font-size:13px;line-height:1;margin-left:8px;flex:0 0 22px}
+.subrow .sck.on{background:var(--acc)}
+.subrow .stitle{font-size:14px}
+.subrow.sdone .stitle{color:var(--mut);text-decoration:line-through}
 .kadd{width:100%;margin-top:8px;height:38px;border-radius:10px;border:1.5px dashed var(--line);background:#fff;color:var(--mut);font-size:20px}
 
 body{background:var(--bg);color:var(--ink);font:15px/1.35 'Nunito',-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -84,7 +90,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №30</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №31</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -140,7 +146,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 
 /* ================= просмотр ================= */
 var tab='inbox';
-var openSph={},openGrp={};
+var openSph={},openGrp={},openSubs={};
 function pad(n){return (n<10?'0':'')+n;}
 function dayKeyOf(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
 function todayKey(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
@@ -236,10 +242,27 @@ function dlLabel(t){
 }
 function taskRow(t,sp){
   var dn=t.state==='done';
-  var allsub=subFlat(t.sub,[]).concat(t.steps||[]);
+  var allsub=subFlat(t.sub,[]);
   var st=allsub.length?('<span class="stepin">'+allsub.filter(function(x){return x.done;}).length+'/'+allsub.length+'</span>'):'';
-  return '<div class="task-row'+(dn?' done':'')+'" style="border-left-color:'+sp.color+'" data-task="'+t.id+'">'+
-    '<div style="display:flex;flex-direction:column;gap:2px"><span class="ttl">'+esc(t.title)+'</span>'+(dlLabel(t)||'')+'</div>'+st+'</div>';
+  var hasSub=(t.sub&&t.sub.length);
+  var openSub=(openSubs[t.id]===true); /* по умолчанию свёрнуто */
+  var h='<div class="task-row'+(dn?' done':'')+'" style="border-left-color:'+sp.color+'" data-task="'+t.id+'">'+
+    '<div style="display:flex;flex-direction:column;gap:2px;flex:1"><span class="ttl">'+(hasSub?'<span class="subchev">'+(openSub?'▾':'▸')+'</span>':'')+esc(t.title)+'</span>'+(dlLabel(t)||'')+'</div>'+st+'</div>';
+  if(hasSub&&openSub){
+    h+=subListHtml(t.sub,1,sp);
+  }
+  return h;
+}
+function subListHtml(arr,lvl,sp){
+  var h='';
+  (arr||[]).forEach(function(x){
+    var pad=18+lvl*14;
+    h+='<div class="subrow'+(x.done?' sdone':'')+'" style="padding-left:'+pad+'px;border-left-color:'+(sp&&sp.color||'#ccc')+'" data-subrow="'+x.id+'">'+
+       '<button class="sck'+(x.done?' on':'')+'" data-subdone="'+x.id+'">'+(x.done?'✓':'')+'</button>'+
+       '<span class="stitle">'+esc(x.title)+'</span></div>';
+    if(x.sub&&x.sub.length)h+=subListHtml(x.sub,lvl+1,sp);
+  });
+  return h;
 }
 
 /* ---------- Инбокс ---------- */
@@ -604,8 +627,18 @@ document.getElementById('main').addEventListener('click',function(ev){
   if(pj){var pid=pj.getAttribute('data-proj');openGrp['p'+pid]=(openGrp['p'+pid]===false);render();return;}
   var g=ev.target.closest?ev.target.closest('[data-grp]'):null;
   if(g){var gid=g.getAttribute('data-grp');openGrp[gid]=(openGrp[gid]===false);render();return;}
+  var sd=ev.target.closest?ev.target.closest('[data-subdone]'):null;
+  if(sd){var sid2=sd.getAttribute('data-subdone');
+    for(var i2=0;i2<S.tasks.length;i2++){
+      var nd=subFind(S.tasks[i2].sub,sid2);
+      if(nd){nd.done=!nd.done;save();render();return;}
+    }
+    return;}
   var tr=ev.target.closest?ev.target.closest('[data-task]'):null;
-  if(tr&&!ev.target.closest('.tbtn')){openQuick(tr.getAttribute('data-task'));return;}
+  if(tr&&!ev.target.closest('.tbtn')){
+    var ttid=tr.getAttribute('data-task');var tt3=byId(ttid);
+    if(tt3&&tt3.sub&&tt3.sub.length){openSubs[ttid]=!openSubs[ttid];render();return;}
+    openQuick(ttid);return;}
 });
 function openSpherePick(t){
   var old=document.getElementById('quick');if(old)old.parentNode.removeChild(old);
