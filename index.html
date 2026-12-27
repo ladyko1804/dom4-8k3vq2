@@ -90,7 +90,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №31</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №32</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -125,6 +125,8 @@ if(!S.spheres.length){
 }
 if(S.spheres&&!S.spheres.some(function(x){return x.id==='s9';}))S.spheres.push({id:'s9',name:'Купить',color:'#ffffff',light:true});
 S.spheres.forEach(function(x){if(String(x.id)==='s9'||x.name==='Купить'){x.light=true;x.color='#ffffff';}});
+var PAL={s1:'#414141',s2:'#ea554f',s8:'#bf8b64',s3:'#74c0d0',s4:'#fb8b25',s5:'#b7d34b',s6:'#fede6f',s7:'#b463bf'};
+if(!S.palv){S.spheres.forEach(function(x){if(PAL[x.id])x.color=PAL[x.id];});S.palv=1;save();}
 function rollDay(){
   var tk=todayKey();
   if(S.day!==tk){
@@ -187,7 +189,7 @@ function treeHtml(){
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
     var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.savedToToday;});
-    var n=grps.length+tasks.length;
+    var n=tasks.filter(function(t){return t.state!=='done';}).length+grps.length;
     if(n)any++;
     var o=openSph[sp.id]!==false; /* по умолчанию раскрыто */
     h+='<div class="sphere-plate'+(sp.light?' light':'')+'" style="background:'+sp.color+';'+(sp.light?'color:#1f1f1f;':'')+'" data-sph="'+sp.id+'">'+
@@ -242,12 +244,13 @@ function dlLabel(t){
 }
 function taskRow(t,sp){
   var dn=t.state==='done';
+  var chk=dn?'<span style="color:var(--acc);font-weight:800;margin-right:6px">✓</span>':'';
   var allsub=subFlat(t.sub,[]);
   var st=allsub.length?('<span class="stepin">'+allsub.filter(function(x){return x.done;}).length+'/'+allsub.length+'</span>'):'';
   var hasSub=(t.sub&&t.sub.length);
   var openSub=(openSubs[t.id]===true); /* по умолчанию свёрнуто */
   var h='<div class="task-row'+(dn?' done':'')+'" style="border-left-color:'+sp.color+'" data-task="'+t.id+'">'+
-    '<div style="display:flex;flex-direction:column;gap:2px;flex:1"><span class="ttl">'+(hasSub?'<span class="subchev">'+(openSub?'▾':'▸')+'</span>':'')+esc(t.title)+'</span>'+(dlLabel(t)||'')+'</div>'+st+'</div>';
+    '<div style="display:flex;flex-direction:column;gap:2px;flex:1"><span class="ttl">'+(hasSub?'<span class="subchev">'+(openSub?'▾':'▸')+'</span>':'')+chk+esc(t.title)+'</span>'+(dlLabel(t)||'')+'</div>'+st+'</div>';
   if(hasSub&&openSub){
     h+=subListHtml(t.sub,1,sp);
   }
