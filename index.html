@@ -75,7 +75,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">DofaMin <span class="ver">· 4.0 №13</span></div>
+<div class="brand">DofaMin <span class="ver">· 4.0 №14</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -328,11 +328,27 @@ function kanHtml(){
   h+='</div></div>';
   return h;
 }
+var __colLock=false;
+function syncTabFromScroll(){
+  if(__colLock)return;
+  var b=document.querySelector('.kboard');if(!b)return;
+  var cols=[].slice.call(b.querySelectorAll('.kcol'));
+  if(!cols.length)return;
+  var mid=b.scrollLeft+b.clientWidth/2,best=null,bd=1e9;
+  cols.forEach(function(c){var cc=c.offsetLeft+c.offsetWidth/2;var d=Math.abs(cc-mid);if(d<bd){bd=d;best=c;}});
+  if(!best)return;
+  var k=best.getAttribute('data-kcol');
+  var map={all:'all',today:'today',run:'doing',done:'done'};
+  var t=map[k]||'all';
+  if(t!==tab&&(t==='all'||t==='today'||t==='doing'||t==='done')){tab=t;renderNav();}
+}
 function scrollToCol(tabName){
   var k=tabName==='all'?'all':(tabName==='today'?'today':(tabName==='doing'?'run':'done'));
   var b=document.querySelector('.kboard');var c=document.querySelector('.kcol[data-kcol="'+k+'"]');
   if(!b||!c)return;
+  __colLock=true;
   setTimeout(function(){b.scrollLeft=c.offsetLeft-10;},30);
+  setTimeout(function(){__colLock=false;},700);
 }
 function calHtml(){
   var h='<h2 class="sect">Календарь</h2>';
@@ -458,6 +474,10 @@ function render(){
   else if(tab==='cal')m.innerHTML=calHtml();
   else {m.innerHTML=kanHtml();scrollToCol(tab);}
 }
+document.addEventListener('scroll',function(ev){
+  var t=ev.target;
+  if(t&&t.classList&&t.classList.contains('kboard')){clearTimeout(window.__st);window.__st=setTimeout(syncTabFromScroll,120);}
+},true);
 document.getElementById('nav').addEventListener('click',function(ev){
   var b=ev.target.closest?ev.target.closest('button[data-tab]'):null;
   if(!b)return;
