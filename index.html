@@ -9,6 +9,10 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3f8c94">
 <style>
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-400.ttf) format('truetype')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-600.ttf) format('truetype')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-700.ttf) format('truetype')}
+
 :root{
   --bg:#d9efee; --ink:#183c3e; --mut:#7b8f8f; --line:#cee2e0; --card:#fff;
   --acc:#3f8c94; --acc-soft:#d6eeee; --bad:#b53856; --warn:#b9791e;
@@ -38,14 +42,14 @@ html,body{margin:0;padding:0}
 .kmeta{font-size:11px;color:var(--mut);margin-top:2px}
 .kadd{width:100%;margin-top:8px;height:38px;border-radius:10px;border:1.5px dashed var(--line);background:#fff;color:var(--mut);font-size:20px}
 
-body{background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+body{background:var(--bg);color:var(--ink);font:15px/1.35 'Nunito',-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   padding:10px 10px 76px;min-height:100dvh}
 .brand{font-weight:800;font-size:16px;letter-spacing:.2px;color:#2b6e75;padding:4px 2px 8px}
 .brand .ver{font-weight:600;font-size:12px;color:var(--mut)}
 h2.sect{font-size:17px;margin:6px 2px 10px}
 
 /* ---------- дерево ---------- */
-.sphere-plate{border-radius:0;padding:26px 16px;margin:0 4px 4px;color:#fff;font-weight:800;font-size:19px;
+.sphere-plate{border-radius:4px;padding:26px 16px;margin:0 4px 4px;color:#fff;font-weight:800;font-size:19px;
   display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.18);letter-spacing:.2px}
 .sphere-plate:last-child{margin-bottom:0}
 .sphere-plate .chev{font-size:14px;opacity:.85}
@@ -79,7 +83,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №23</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №24</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -104,9 +108,9 @@ if(!S.spheres.length){
     {id:'s1',name:'Порядок',color:'#414141'},
     {id:'s2',name:'Финансы',color:'#ea554f'},
     {id:'s8',name:'Имущество',color:'#bf8b64'},
-    {id:'s3',name:'Карьера',color:'#3a7c9c'},
+    {id:'s3',name:'Карьера',color:'#74c0d0'},
     {id:'s4',name:'Саморазвитие',color:'#fb8b25'},
-    {id:'s5',name:'Здоровье',color:'#7fb069'},
+    {id:'s5',name:'Здоровье',color:'#b7d34b'},
     {id:'s6',name:'Радость',color:'#fede6f'},
     {id:'s7',name:'Отношения',color:'#b463bf'}
   ];
