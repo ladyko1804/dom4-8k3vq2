@@ -96,7 +96,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №47</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить" aria-label="Сохранить">💾</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №48</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить" aria-label="Сохранить">💾</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -800,7 +800,8 @@ function openQuick(id){
     '<div style="display:flex;gap:6px;margin-top:6px"><input id="qSubIn" placeholder="Новый подпункт" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:14px"><button class="tbtn" id="qSubAdd" style="width:44px;height:42px;font-size:20px">+</button></div>'+
     '<label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px"><input type="checkbox" id="qForce"'+(t.state==='done'?' checked':'')+'> отметить выполненным (насильно)</label>'+
     '<div style="display:flex;gap:8px;margin-top:12px"><button id="qSave" style="flex:1;height:44px;border-radius:12px;background:var(--acc);border:0;color:#fff;font-weight:700">Сохранить</button>'+
-    '<button id="qClose" style="flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff">Закрыть</button></div>'+
+    '<button id="qClose" style="flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff">Закрыть</button>'+
+    '<button id="qDel" style="flex:1;height:44px;border-radius:12px;border:1.5px solid #e2a1a1;background:#fff;color:#c0392b;font-weight:700">Удалить</button></div>'+
     '</div>';
   document.body.appendChild(d);
   function close(){if(d.parentNode)d.parentNode.removeChild(d);}
@@ -820,6 +821,7 @@ function openQuick(id){
       var box=document.getElementById('qSid');
       if(box){box.innerHTML=S.spheres.map(function(sp){return '<button data-qsph="'+sp.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(t.sid===sp.id?sp.color:'var(--line)')+';background:'+(t.sid===sp.id?sp.color:'#fff')+';color:'+(t.sid===sp.id?(sp.light?'#4a4a4a':'#fff'):'var(--ink)')+';font-weight:700;font-size:13px">'+esc(sp.name)+'</button>';}).join('');}
       render();return;}
+    if(ev.target.id==='qDel'){var idx=S.tasks.indexOf(t);if(idx>=0){S.tasks.splice(idx,1);save();}close();render();return;}
     if(ev.target.id==='qClose'){close();return;}
     if(ev.target.id==='qDlClr'){document.getElementById('qDl').value='';return;}
     if(ev.target.id==='qSave'){var nt2=document.getElementById('qTitle');if(nt2&&nt2.value.trim())t.title=nt2.value.trim();t.deadline=document.getElementById('qDl').value||null;
