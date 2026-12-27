@@ -63,7 +63,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">DofaMin <span class="ver">· 4.0 №7</span></div>
+<div class="brand">DofaMin <span class="ver">· 4.0 №9</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -77,11 +77,12 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 <script>
 /* ================= данные ================= */
 var KEY='dom4_v1';
-var S={v:1,spheres:[],groups:[],tasks:[],log:[],undo:[]};
+var S={v:1,spheres:[],groups:[],tasks:[],projects:[],log:[],undo:[]};
 try{
   var raw=localStorage.getItem(KEY);
   if(raw){var o=JSON.parse(raw);if(o&&o.spheres)S=o;}
 }catch(e){}
+if(!S.projects)S.projects=[];
 if(!S.spheres.length){
   S.spheres=[
     {id:'s1',name:'Порядок',color:'#1b1b1b'},
@@ -171,7 +172,24 @@ function treeHtml(){
          '<span class="gcnt">'+gt.length+'</span></div>';
       if(go){
         h+='<div class="lvl2">';
-        gt.forEach(function(t){h+=taskRow(t,sp);});
+        var prs=S.projects.filter(function(p){return p.gid===g.id;});
+        prs.forEach(function(pr){
+          var kids=S.tasks.filter(function(t){return t.proj===pr.id;});
+          var po=openGrp['p'+pr.id]!==false;
+          var pd=subFlat(pr.sub,[]);
+          h+='<div class="grp-row proj" style="border-left-color:'+sp.color+'" data-proj="'+pr.id+'">'+
+             '<span class="chev">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">📁 '+esc(pr.name)+'</span>'+
+             '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
+          if(po){
+            h+='<div class="lvl3">';
+            if(pr.sub&&pr.sub.length)h+=subHtml(pr.sub,1);
+            kids.forEach(function(t){h+=taskRow(t,sp);});
+            h+='<button class="tbtn" data-newtask="'+pr.id+'" style="width:auto;padding:0 10px;height:34px;margin:4px 0 8px;font-size:12px">+ дело в проект</button>';
+            h+='</div>';
+          }
+        });
+        gt.filter(function(t){return !t.proj;}).forEach(function(t){h+=taskRow(t,sp);});
+        h+='<button class="tbtn" data-newproj="'+g.id+'" style="width:auto;padding:0 10px;height:34px;margin:4px 0 8px;font-size:12px">+ проект в «'+esc(g.name)+'»</button>';
         h+='</div>';
       }
     });
@@ -236,13 +254,38 @@ function calHtml(){
   }
   return h;
 }
+function donut(parts,size){
+  size=size||120;var tot=parts.reduce(function(a,x){return a+x.v;},0)||1;
+  var c=size/2,r=size/2-6,st=-Math.PI/2,out='';
+  parts.forEach(function(p){
+    var a=p.v/tot*Math.PI*2;
+    if(a<=0)return;
+    var x1=c+r*Math.cos(st),y1=c+r*Math.sin(st),x2=c+r*Math.cos(st+a),y2=c+r*Math.sin(st+a);
+    var la=a>Math.PI?1:0;
+    out+='<path d="M '+c+' '+c+' L '+x1.toFixed(1)+' '+y1.toFixed(1)+' A '+r+' '+r+' 0 '+la+' 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+p.c+'"/>';
+    st+=a;
+  });
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'+out+'<circle cx="'+c+'" cy="'+c+'" r="'+(r*0.55)+'" fill="#fff"/></svg>';
+}
 function analyticsHtml(){
   var h='<h2 class="sect">Итоги</h2>';
   var done=S.tasks.filter(function(t){return t.state==='done';});
   var mins=done.reduce(function(a,t){return a+(t.fact||0);},0);
   h+='<div style="background:#fff;border-radius:14px;padding:12px;margin-bottom:10px"><b>Сделано дел: '+done.length+'</b><div style="color:var(--mut);font-size:13px">всего времени: '+mins+' мин</div></div>';
+  var rest=S.tasks.length-done.length;
+  if(S.tasks.length){
+    var p2=[{v:done.length||0,c:'#3f8c94'},{v:rest,c:'#d8e6e5'}];
+    h+='<div style="background:#fff;border-radius:14px;padding:12px;margin:8px 0;display:flex;gap:12px;align-items:center">'+donut(p2,110)+
+       '<div style="font-size:12px;line-height:1.6"><div><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#3f8c94;margin-right:5px"></i>сделано '+done.length+'</div>'+
+       '<div><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#d8e6e5;margin-right:5px"></i>осталось '+rest+'</div></div></div>';
+  }
   // по сферам
   var by={};done.forEach(function(t){by[t.sid||'']=by[t.sid||'']||{n:0,min:0,title:'Без сферы'};by[t.sid||''].n++;by[t.sid||''].min+=(t.fact||0);});
+  var parts=Object.keys(by).map(function(k){var sp=sphere(k);return {v:Math.max(1,by[k].min||0),c:(sp&&sp.color)||'#ccc',n:(sp?sp.name:'Без сферы'),m:by[k].min||0,cnt:by[k].n};});
+  if(parts.length){
+    h+='<div style="background:#fff;border-radius:14px;padding:12px;margin:8px 0;display:flex;gap:12px;align-items:center">'+donut(parts,120)+
+       '<div style="font-size:12px;line-height:1.6">'+parts.map(function(p){return '<div><i style="display:inline-block;width:9px;height:9px;border-radius:99px;background:'+p.c+';margin-right:5px"></i>'+esc(p.n)+' · '+p.m+' мин · '+p.cnt+'</div>';}).join('')+'</div></div>';
+  }
   Object.keys(by).forEach(function(k){
     var sp=sphere(k);var c=(sp&&sp.color)||'#ccc',nm=sp?sp.name:'Без сферы';
     var max=Math.max.apply(null,Object.keys(by).map(function(x){return by[x].min||1;}));
@@ -392,6 +435,13 @@ document.getElementById('main').addEventListener('click',function(ev){
   if(fb){var t2=byId(fb.getAttribute('data-finish'));if(t2){t2.accMs=taskElapsed(t2);t2.startAt=null;toDone(t2);render();}return;}
   var sp=ev.target.closest?ev.target.closest('[data-sph]'):null;
   if(sp){var id=sp.getAttribute('data-sph');openSph[id]=(openSph[id]===false);render();return;}
+  var ns=ev.target.closest?ev.target.closest('[data-newproj]'):null;
+  if(ns){var gid=ns.getAttribute('data-newproj');var nm=prompt('Название проекта');if(nm&&nm.trim()){S.projects.push({id:uid(),gid:gid,name:nm.trim(),sub:[],deadline:null});save();render();}return;}
+  var nt=ev.target.closest?ev.target.closest('[data-newtask]'):null;
+  if(nt){var pi=nt.getAttribute('data-newtask');var pr=S.projects.filter(function(x){return x.id===pi;})[0];if(!pr)return;var g2=S.groups.filter(function(x){return x.id===pr.gid;})[0];
+    var tt=prompt('Название дела');if(tt&&tt.trim()){S.tasks.push({id:uid(),title:tt.trim(),sheet:'all',sid:g2?g2.sid:'',gid:pr.gid,proj:pr.id});save();render();}return;}
+  var pj=ev.target.closest?ev.target.closest('[data-proj]'):null;
+  if(pj){var pid=pj.getAttribute('data-proj');openGrp['p'+pid]=(openGrp['p'+pid]===false);render();return;}
   var g=ev.target.closest?ev.target.closest('[data-grp]'):null;
   if(g){var gid=g.getAttribute('data-grp');openGrp[gid]=(openGrp[gid]===false);render();return;}
   var tr=ev.target.closest?ev.target.closest('[data-task]'):null;
