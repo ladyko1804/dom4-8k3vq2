@@ -39,6 +39,7 @@ html,body{margin:0;padding:0}
 .khead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
 .kcnt{background:var(--acc-soft);border-radius:99px;padding:1px 8px;font-size:11px}
 .klist{display:flex;flex-direction:column;gap:8px}
+.kcard.pulling{opacity:1;box-shadow:0 12px 26px rgba(0,0,0,.25);position:relative;z-index:9;transform-origin:center}
 .kcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px}
 .ktitle{font-size:14px;font-weight:650}
 .kmeta{font-size:11px;color:var(--mut);margin-top:2px}
@@ -92,7 +93,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №34</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №35</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -288,7 +289,7 @@ var MONN=['январь','февраль','март','апрель','май','и
 function kanCols(){
   return [
     {k:'all',name:'Все дела',items:null},
-    {k:'today',name:'Сегодня',items:S.tasks.filter(function(x){return sheetOf(x)==='today';})},
+    {k:'today',name:'Сегодня',items:S.tasks.filter(function(x){return sheetOf(x)==='today';}).sort(function(a,b){var ao=(typeof a.ord==='number')?a.ord:1e9,bo=(typeof b.ord==='number')?b.ord:1e9;if(ao!==bo)return ao-bo;return (a.created||0)-(b.created||0);})},
     {k:'run',name:'Делаю',items:S.tasks.filter(function(x){return sheetOf(x)==='doing';})},
     {k:'done',name:'Сделано',items:S.tasks.filter(function(x){return sheetOf(x)==='done'||x.state==='done';})}
   ];
@@ -519,9 +520,70 @@ function checkDeadlines(){
     });
   }catch(e){}
 }
+
+/* ---------- порядок в «Сегодня»: долгое нажатие → перетащить ---------- */
+var __pullBound=false;
+function setupPull(){
+  if(__pullBound)return;__pullBound=true;
+  var main=document.getElementById('main');if(!main)return;
+  var timer=null,el=null,startY=0,dragging=false,pid=null,holdY=0;
+  function cards(){return [].slice.call(main.querySelectorAll('.kcol[data-kcol="today"] .kcard'));}
+  main.addEventListener('pointerdown',function(e){
+    if(e.target.closest('button')||e.target.closest('input'))return;
+    var c=e.target.closest('.kcol[data-kcol="today"] .kcard');if(!c)return;
+    el=c;startY=e.clientY;holdY=e.clientY;pid=e.pointerId;
+    var myEl=c,myPid=e.pointerId;
+    timer=setTimeout(function(){
+      if(!el||el!==myEl)return;
+      dragging=true;clearTimeout(timer);
+      el.classList.add('pulling');el.style.touchAction='none';
+      try{navigator.vibrate&&navigator.vibrate(15);}catch(err){}
+      try{main.setPointerCapture(myPid);}catch(err){}
+    },260);
+  });
+  main.addEventListener('pointermove',function(e){
+    if(!dragging||!el){
+      if(timer&&!dragging&&Math.abs(e.clientY-holdY)>7){clearTimeout(timer);timer=null;el=null;}
+      return;
+    }
+    e.preventDefault();
+    el.style.transform='translateY('+(e.clientY-startY)+'px)';
+    var list=cards(),idx=list.indexOf(el);
+    if(idx<0)return;
+    if(idx>0){
+      var pr=list[idx-1],rB=el.getBoundingClientRect(),prB=pr.getBoundingClientRect();
+      if(rB.top<prB.top+prB.height/2){
+        main.querySelector('.kcol[data-kcol="today"] .klist').insertBefore(pr,el.nextSibling);
+        startY-=prB.height+8;
+        el.style.transform='translateY('+(e.clientY-startY)+'px)';return;
+      }
+    }
+    if(idx<list.length-1){
+      var nx=list[idx+1],rB2=el.getBoundingClientRect(),nxB=nx.getBoundingClientRect();
+      if(rB2.bottom>nxB.top+nxB.height/2){
+        main.querySelector('.kcol[data-kcol="today"] .klist').insertBefore(nx,el);
+        startY+=nxB.height+8;
+        el.style.transform='translateY('+(e.clientY-startY)+'px)';
+      }
+    }
+  },{passive:false});
+  function end(){
+    clearTimeout(timer);
+    if(dragging&&el){
+      el.classList.remove('pulling');el.style.transform='';el.style.touchAction='';
+      cards().forEach(function(c,i){var t=byId(c.getAttribute('data-task'));if(t)t.ord=i;});
+      save();dragging=false;el=null;render();
+    }
+    dragging=false;el=null;timer=null;
+  }
+  main.addEventListener('pointerup',end);
+  main.addEventListener('pointercancel',end);
+}
+
 function render(){
   renderNav();
   try{showUndo();}catch(e){}
+  setupPull();
   try{checkDeadlines();}catch(e){}
   var m=document.getElementById('main');
   if(tab==='inbox')m.innerHTML=inboxHtml();
@@ -605,11 +667,11 @@ function moveGroupOrTask(id){
   render();
 }
 document.getElementById('main').addEventListener('click',function(ev){
-  if(ev.target.id==='inAdd'){var v=(document.getElementById('inNew').value||'').trim();if(!v)return;S.tasks.push({id:uid(),title:v,sheet:'all',sid:''});save();render();return;}
+  if(ev.target.id==='inAdd'){var v=(document.getElementById('inNew').value||'').trim();if(!v)return;S.tasks.push({id:uid(),title:v,sheet:'all',sid:'',created:Date.now()});save();render();return;}
   var as=ev.target.closest?ev.target.closest('[data-assign]'):null;
   if(as){var t=byId(as.getAttribute('data-assign'));if(t)openSpherePick(t);return;}
   var ka=ev.target.closest?ev.target.closest('[data-kadd]'):null;
-  if(ka){var nm=prompt('Новое дело');if(nm&&nm.trim()){var col=ka.getAttribute('data-kadd');var nt={id:uid(),title:nm.trim(),sheet:col==='todo'?'all':(col==='today'?'today':(col==='run'?'doing':'done')),sid:''};if(col==='run')nt.state='run';if(col==='done')nt.state='done';S.tasks.push(nt);save();render();openQuick(nt.id);}return;}
+  if(ka){var nm=prompt('Новое дело');if(nm&&nm.trim()){var col=ka.getAttribute('data-kadd');var nt={id:uid(),title:nm.trim(),created:Date.now(),sheet:col==='todo'?'all':(col==='today'?'today':(col==='run'?'doing':'done')),sid:''};if(col==='run')nt.state='run';if(col==='done')nt.state='done';S.tasks.push(nt);save();render();openQuick(nt.id);}return;}
   var ab=ev.target.closest?ev.target.closest('[data-analytics]'):null;
   if(ab){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';return;}
   var bb=ev.target.closest?ev.target.closest('[data-back]'):null;
