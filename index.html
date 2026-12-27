@@ -36,7 +36,7 @@ html,body{margin:0;padding:0}
 .kboard{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .kcols{display:flex;gap:10px;align-items:flex-start}
 .kcol{flex:0 0 84vw;max-width:340px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px}
-.khead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.khead{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;margin-bottom:6px}
 .kcnt{background:var(--acc-soft);border-radius:99px;padding:1px 8px;font-size:11px}
 .klist{display:flex;flex-direction:column;gap:8px}
 .kcard.pulling{opacity:1;box-shadow:0 12px 26px rgba(0,0,0,.25);position:relative;z-index:9;transform-origin:center}
@@ -53,12 +53,14 @@ html,body{margin:0;padding:0}
 
 body{background:var(--bg);color:var(--ink);font:15px/1.35 'Nunito',-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   padding:10px 10px 76px;min-height:100dvh}
-.brand{font-weight:800;font-size:16px;letter-spacing:.2px;color:#2b6e75;padding:4px 2px 8px}
+.brand{font-weight:800;font-size:16px;letter-spacing:.2px;color:#2b6e75;padding:4px 2px 8px;display:flex;align-items:center;gap:6px}
+#inboxBtn{margin-left:auto;width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:18px;line-height:1;cursor:pointer}
+#inboxBtn.on{background:var(--acc);border-color:var(--acc)}
 .brand .ver{font-weight:600;font-size:12px;color:var(--mut)}
 h2.sect{font-size:17px;margin:6px 2px 10px}
 
 /* ---------- дерево ---------- */
-.sphere-plate{border-radius:4px;padding:26px 14px;margin:0 10px 4px;color:#fff;font-weight:800;font-size:17px;
+.sphere-plate{border-radius:4px;padding:26px 14px;margin:0 10px 4px;color:#fff;font-weight:800;font-size:15px;
   display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.18);letter-spacing:.2px}
 .sphere-plate.light{border:1.5px solid #dcdcdc;box-shadow:none;color:#1f1f1f !important}
 .sphere-plate:last-child{margin-bottom:0}
@@ -81,11 +83,11 @@ h2.sect{font-size:17px;margin:6px 2px 10px}
 .lvl3{margin-left:42px}
 
 /* ---------- нижнее меню ---------- */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;overflow-x:auto;
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;overflow:hidden;justify-content:space-around;
   background:rgba(244,241,234,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
   padding:5px 8px calc(5px + env(safe-area-inset-bottom));scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;min-width:64px;border:0;background:transparent;color:var(--mut);
+nav button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--mut);
   font-size:11px;font-weight:650;padding:4px 6px;border-radius:12px;cursor:pointer}
 nav button.on{color:var(--ink);background:var(--acc)}
 nav button span{display:block;font-size:17px;line-height:1.15}
@@ -93,11 +95,10 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №35</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №36</span><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
-  <button data-tab="inbox" class="on"><span>📥</span>Инбокс</button>
   <button data-tab="all"><span>🌳</span>Все дела</button>
   <button data-tab="today"><span>☀️</span>Сегодня</button>
   <button data-tab="doing"><span>▶️</span>Делаю</button>
@@ -150,7 +151,7 @@ function toast(msg){var d=document.getElementById('toast');if(!d){d=document.cre
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 /* ================= просмотр ================= */
-var tab='inbox';
+var tab='all';
 var openSph={},openGrp={},openSubs={};
 function pad(n){return (n<10?'0':'')+n;}
 function dayKeyOf(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
@@ -183,6 +184,7 @@ function sheetOf(t){return t.sheet||'all';}
 function renderNav(){
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-tab')===tab?'on':'');
+  var ib=document.getElementById('inboxBtn');if(ib)ib.className=(tab==='inbox'?'on':'');
 }
 
 /* ---------- Все дела: дерево ---------- */
@@ -594,6 +596,7 @@ document.addEventListener('scroll',function(ev){
   var t=ev.target;
   if(t&&t.classList&&t.classList.contains('kboard')){clearTimeout(window.__st);window.__st=setTimeout(syncTabFromScroll,120);}
 },true);
+document.getElementById('inboxBtn').addEventListener('click',function(){tab='inbox';renderNav();render();});
 document.getElementById('nav').addEventListener('click',function(ev){
   var b=ev.target.closest?ev.target.closest('button[data-tab]'):null;
   if(!b)return;
