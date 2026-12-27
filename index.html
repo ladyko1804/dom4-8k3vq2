@@ -97,7 +97,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №51</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить" aria-label="Сохранить">💾</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №52</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить" aria-label="Сохранить">💾</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -588,10 +588,20 @@ function setupPull(){
 
 /* ---------- звуки ---------- */
 var __sndPool={};
+function unlockAudio(){
+  try{
+    ['ball','dogbark'].forEach(function(n){
+      if(!__sndPool[n]){__sndPool[n]=new Audio(n+'.mp3');__sndPool[n].preload='auto';}
+      var a=__sndPool[n];a.muted=true;a.play().then(function(){a.pause();a.currentTime=0;a.muted=false;}).catch(function(){a.muted=false;});
+    });
+  }catch(e){}
+}
+document.addEventListener('touchstart',function(){unlockAudio();},{once:true,passive:true});
+document.addEventListener('click',function(){unlockAudio();},{once:true});
 function snd(name){
   try{
     if(!__sndPool[name]){__sndPool[name]=new Audio(name+'.mp3');__sndPool[name].preload='auto';__sndPool[name].load();}
-    var a=__sndPool[name];a.volume=1;
+    var a=__sndPool[name];a.volume=1;a.muted=false;
     function go(){try{a.currentTime=0;}catch(e){}a.play().catch(function(){});}
     if(a.readyState>=2)go();else{a.addEventListener('canplaythrough',go,{once:true});setTimeout(go,120);}
   }catch(e){}
