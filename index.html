@@ -84,7 +84,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №28</span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №30</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -151,6 +151,7 @@ function showUndo(){
   var el=document.getElementById('undoBar');if(!el)return;
   if(!S.undo.length){el.style.display='none';return;}
   el.style.display='flex';el.querySelector('span').textContent='↩ '+ (byId(S.undo[S.undo.length-1].id)||{title:''}).title.slice(0,26);
+  clearTimeout(window.__ut);window.__ut=setTimeout(function(){var b=document.getElementById('undoBar');if(b)b.style.display='none';},3000);
 }
 function doUndo(){
   if(!S.undo.length)return;
