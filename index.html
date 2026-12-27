@@ -45,10 +45,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,"Segoe U
 h2.sect{font-size:17px;margin:6px 2px 10px}
 
 /* ---------- дерево ---------- */
-.sphere-plate{border-radius:14px;padding:10px 12px;margin:8px 0;color:#fff;font-weight:800;font-size:15px;
-  display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.sphere-plate{border-radius:0;padding:26px 18px;margin:0 0 10px;color:#fff;font-weight:800;font-size:19px;
+  display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.18);letter-spacing:.2px}
+.sphere-plate:last-child{margin-bottom:0}
+.sphere-plate .chev{font-size:14px;opacity:.85}
 .sphere-plate .chev{font-size:12px;opacity:.85;width:12px;display:inline-block}
-.sphere-plate .scnt{margin-left:auto;font-weight:600;font-size:12px;opacity:.9}
+.sphere-plate .scnt{font-weight:600;margin-left:auto;font-weight:600;font-size:12px;opacity:.9}
 .node{margin:0}
 .grp-row{background:#fff;border-radius:12px;padding:9px 12px;margin:6px 0;font-weight:700;display:flex;
   align-items:center;gap:8px;cursor:pointer;user-select:none;border-left:5px solid transparent}
