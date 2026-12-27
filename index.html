@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №54</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить" aria-label="Сохранить">💾</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №55</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -629,6 +629,16 @@ document.addEventListener('scroll',function(ev){
 },true);
 document.getElementById('inboxBtn').addEventListener('click',function(){tab='inbox';renderNav();render();});
 document.getElementById('anBtn').addEventListener('click',function(){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';});
+document.getElementById('loadBtn').addEventListener('click',function(){
+  var inp=document.createElement('input');inp.type='file';inp.accept='application/json,.json';
+  inp.onchange=function(){
+    var f=inp.files&&inp.files[0];if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(){try{var o=JSON.parse(rd.result);if(o&&o.spheres&&o.tasks){S=o;if(!S.projects)S.projects=[];save();render();toast('Данные загружены');}else toast('Не тот файл');}catch(e){toast('Файл не читается');}};
+    rd.readAsText(f);
+  };
+  inp.click();
+});
 document.getElementById('saveBtn').addEventListener('click',function(){
   try{
     var blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
