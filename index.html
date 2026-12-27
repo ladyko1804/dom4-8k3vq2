@@ -63,7 +63,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">DofaMin <span class="ver">· 4.0 №6</span></div>
+<div class="brand">DofaMin <span class="ver">· 4.0 №7</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -193,7 +193,8 @@ function dlLabel(t){
 }
 function taskRow(t,sp){
   var dn=t.state==='done';
-  var st=(t.steps&&t.steps.length)?('<span class="stepin">'+t.steps.filter(function(x){return x.done;}).length+'/'+t.steps.length+'</span>'):'';
+  var allsub=subFlat(t.sub,[]).concat(t.steps||[]);
+  var st=allsub.length?('<span class="stepin">'+allsub.filter(function(x){return x.done;}).length+'/'+allsub.length+'</span>'):'';
   return '<div class="task-row'+(dn?' done':'')+'" style="border-left-color:'+sp.color+'" data-task="'+t.id+'">'+
     '<div style="display:flex;flex-direction:column;gap:2px"><span class="ttl">'+esc(t.title)+'</span>'+(dlLabel(t)||'')+'</div>'+st+'</div>';
 }
@@ -411,6 +412,32 @@ function openSpherePick(t){
     if(ev.target===d||ev.target.id==='qClose'){d.parentNode.removeChild(d);}
   });
 }
+function subFind(arr,id){
+  for(var i=0;i<(arr||[]).length;i++){if(arr[i].id===id)return arr[i];var r=subFind(arr[i].sub,id);if(r)return r;}
+  return null;
+}
+function subRemove(arr,id){
+  for(var i=0;i<(arr||[]).length;i++){
+    if(arr[i].id===id){arr.splice(i,1);return true;}
+    if(subRemove(arr[i].sub,id))return true;
+  }
+  return false;
+}
+function subHtml(arr,lvl){
+  var h='';
+  (arr||[]).forEach(function(x){
+    var pad=10+lvl*16;
+    h+='<div style="display:flex;align-items:center;gap:6px;padding:5px 4px 5px '+pad+'px">'+
+       '<button class="sck'+(x.done?' on':'')+'" data-subdone="'+x.id+'" style="width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);background:'+(x.done?'var(--acc)':'#fff')+';color:#fff;padding:0;font-size:13px;line-height:1">'+(x.done?'✓':'')+'</button>'+
+       '<span style="flex:1;font-size:'+(14-lvl)+'px'+(x.done?';color:var(--mut);text-decoration:line-through':'')+'">'+esc(x.title)+'</span>'+
+       '<button class="tbtn" data-subadd="'+x.id+'" style="width:28px;height:28px;font-size:14px">+</button>'+
+       '<button class="tbtn" data-subdel="'+x.id+'" style="width:28px;height:28px;font-size:12px">✕</button>'+
+       '</div>';
+    if(x.sub&&x.sub.length)h+=subHtml(x.sub,lvl+1);
+  });
+  return h;
+}
+function subFlat(arr,out){out=out||[];(arr||[]).forEach(function(x){out.push(x);if(x.sub)subFlat(x.sub,out);});return out;}
 function openQuick(id){
   var t=byId(id);if(!t)return;
   var old=document.getElementById('quick');if(old)old.parentNode.removeChild(old);
@@ -421,13 +448,25 @@ function openQuick(id){
     '<label style="font-size:12px;color:var(--mut)">Срок (крайний день)</label>'+
     '<div style="display:flex;gap:8px;margin-top:4px"><input type="date" id="qDl" value="'+(t.deadline||'')+'" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;font-size:14px">'+
     '<button id="qDlClr" style="width:44px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff">✕</button></div>'+
+    '<label style="font-size:12px;color:var(--mut);display:block;margin-top:12px">Подпункты</label>'+
+    '<div id="qSubs" style="max-height:32vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px">'+(subHtml(t.sub,0)||'<div class="empty" style="padding:8px">Пока нет</div>')+'</div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px"><input id="qSubIn" placeholder="Новый подпункт" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:14px"><button class="tbtn" id="qSubAdd" style="width:44px;height:42px;font-size:20px">+</button></div>'+
     '<label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px"><input type="checkbox" id="qForce"'+(t.state==='done'?' checked':'')+'> отметить выполненным (насильно)</label>'+
     '<div style="display:flex;gap:8px;margin-top:12px"><button id="qSave" style="flex:1;height:44px;border-radius:12px;background:var(--acc);border:0;color:#fff;font-weight:700">Сохранить</button>'+
     '<button id="qClose" style="flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff">Закрыть</button></div>'+
     '</div>';
   document.body.appendChild(d);
   function close(){if(d.parentNode)d.parentNode.removeChild(d);}
+  function repaintSubs(){var box=document.getElementById('qSubs');if(box)box.innerHTML=subHtml(t.sub,0)||'<div class="empty" style="padding:8px">Пока нет</div>';}
   d.addEventListener('click',function(ev){
+    var sbAdd=ev.target.closest?ev.target.closest('#qSubAdd'):null;
+    if(sbAdd){var v=(document.getElementById('qSubIn').value||'').trim();if(!v)return;t.sub=t.sub||[];t.sub.push({id:uid(),title:v,done:false,sub:[]});save();document.getElementById('qSubIn').value='';repaintSubs();render();return;}
+    var sbDone=ev.target.closest?ev.target.closest('[data-subdone]'):null;
+    if(sbDone){var n=subFind(t.sub,sbDone.getAttribute('data-subdone'));if(n){n.done=!n.done;save();repaintSubs();}return;}
+    var sbAdd2=ev.target.closest?ev.target.closest('[data-subadd]'):null;
+    if(sbAdd2){var par=subFind(t.sub,sbAdd2.getAttribute('data-subadd'));if(par){var v2=prompt('Название подпункта');if(v2&&v2.trim()){par.sub=par.sub||[];par.sub.push({id:uid(),title:v2.trim(),done:false,sub:[]});save();repaintSubs();}}return;}
+    var sbDel=ev.target.closest?ev.target.closest('[data-subdel]'):null;
+    if(sbDel){subRemove(t.sub,sbDel.getAttribute('data-subdel'));save();repaintSubs();render();return;}
     if(ev.target===d){close();return;}
     if(ev.target.id==='qClose'){close();return;}
     if(ev.target.id==='qDlClr'){document.getElementById('qDl').value='';return;}
