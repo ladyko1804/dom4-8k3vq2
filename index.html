@@ -57,8 +57,8 @@ html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.35 'Nunito',-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   padding:10px 10px 76px;min-height:100dvh}
 .brand{font-weight:800;font-size:16px;letter-spacing:.2px;color:#2b6e75;padding:4px 2px 8px;display:flex;align-items:center;gap:6px}
-.hbtns{margin-left:auto;display:flex;gap:4px;flex-wrap:nowrap}
-.hbtns button{width:36px;height:36px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.hbtns{margin-left:auto;display:flex;gap:3px;flex-wrap:nowrap}
+.hbtns button{width:32px;height:32px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
 #inboxBtn.on{background:var(--acc);border-color:var(--acc)}
 .brand .ver{font-weight:600;font-size:12px;color:var(--mut)}
 h2.sect{font-size:17px;margin:6px 2px 10px}
@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №55</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №56</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -629,6 +629,19 @@ document.addEventListener('scroll',function(ev){
 },true);
 document.getElementById('inboxBtn').addEventListener('click',function(){tab='inbox';renderNav();render();});
 document.getElementById('anBtn').addEventListener('click',function(){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  try{
+    var txt=JSON.stringify(S);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Данные скопированы в буфер');}).catch(function(){askText(txt);});}
+    else askText(txt);
+  }catch(e){}
+});
+function askText(txt){
+  var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);padding:16px;display:flex;flex-direction:column;gap:8px';
+  d.innerHTML='<textarea style="flex:1;width:100%;font-size:12px">'+txt.replace(/</g,'&lt;')+'</textarea><button id="askClose" style="height:44px;border-radius:12px;border:0;background:#3f8c94;color:#fff;font-weight:700">Закрыть</button>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(ev){if(ev.target.id==='askClose')d.parentNode.removeChild(d);});
+}
 document.getElementById('loadBtn').addEventListener('click',function(){
   var inp=document.createElement('input');inp.type='file';inp.accept='application/json,.json';
   inp.onchange=function(){
