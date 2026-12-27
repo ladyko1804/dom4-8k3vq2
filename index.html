@@ -95,7 +95,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №37</span><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №38</span><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -172,11 +172,11 @@ function doUndo(){
   save();render();showUndo();
 }
 /* перемещения по цепочке листов */
-function toToday(t){var p={day:t.day,sheet:t.sheet};t.day=todayKey();t.sheet='today';logMove(t,'all','today');pushUndo(t,p);}
+function toToday(t){var p={day:t.day,sheet:t.sheet};t.day=todayKey();t.sheet='today';logMove(t,'all','today');pushUndo(t,p);snd('start');}
 function doingCount(){return S.tasks.filter(function(x){return sheetOf(x)==='doing';}).length;}
-function toDoing(t){
+function toDoing(t){snd('start');
   if(doingCount()>=3){try{toast('В «Делаю» уже 3 дела — больше нельзя');}catch(e){}return;}var p={sheet:t.sheet,state:t.state};t.sheet='doing';t.state='run';t.startAt=t.startAt||Date.now();logMove(t,'today','doing');pushUndo(t,p);}
-function toDone(t){var p={sheet:t.sheet,state:t.state,fact:t.fact,doneAt:t.doneAt,accMs:t.accMs,startAt:t.startAt};t.accMs=taskElapsed(t);t.startAt=null;t.sheet='done';t.state='done';t.doneAt=Date.now();var mins=Math.max(1,Math.round((t.accMs||0)/60000));t.fact=mins;logMove(t,'doing','done');pushUndo(t,p);}
+function toDone(t){snd('bark');var p={sheet:t.sheet,state:t.state,fact:t.fact,doneAt:t.doneAt,accMs:t.accMs,startAt:t.startAt};t.accMs=taskElapsed(t);t.startAt=null;t.sheet='done';t.state='done';t.doneAt=Date.now();var mins=Math.max(1,Math.round((t.accMs||0)/60000));t.fact=mins;logMove(t,'doing','done');pushUndo(t,p);}
 function fromToday(t){var p={sheet:t.sheet,day:t.day};t.sheet='all';t.day=null;logMove(t,'today','all');pushUndo(t,p);}
 function fromDoing(t){var p={sheet:t.sheet,state:t.state,startAt:t.startAt};t.sheet='today';t.state='new';t.startAt=null;logMove(t,'doing','today');pushUndo(t,p);}
 function fromDone(t){var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};t.sheet='doing';t.state='run';t.doneAt=null;t.startAt=t.startAt||Date.now();logMove(t,'done','doing');pushUndo(t,p);}
@@ -580,6 +580,16 @@ function setupPull(){
   }
   main.addEventListener('pointerup',end);
   main.addEventListener('pointercancel',end);
+}
+
+
+/* ---------- звуки ---------- */
+var __sndPool={};
+function snd(name){
+  try{
+    if(!__sndPool[name])__sndPool[name]=new Audio(name+'.mp3');
+    var a=__sndPool[name];a.currentTime=0;a.play().catch(function(){});
+  }catch(e){}
 }
 
 function render(){
