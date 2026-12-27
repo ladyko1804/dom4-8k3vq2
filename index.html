@@ -75,7 +75,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">DofaMin <span class="ver">· 4.0 №10</span></div>
+<div class="brand">DofaMin <span class="ver">· 4.0 №11</span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -170,13 +170,13 @@ function treeHtml(){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
     var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.savedToToday;});
     var n=grps.length+tasks.length;
-    if(!n)return;
-    any++;
+    if(n)any++;
     var o=openSph[sp.id]!==false; /* по умолчанию раскрыто */
     h+='<div class="sphere-plate" style="background:'+sp.color+'" data-sph="'+sp.id+'">'+
        '<span class="chev">'+(o?'▾':'▸')+'</span>'+esc(sp.name)+'<span class="scnt">'+n+'</span></div>';
     if(!o)return;
     h+='<div class="lvl1">';
+    if(!n)h+='<div class="empty" style="padding:6px 4px">пусто</div>';
     grps.forEach(function(g){
       var gt=S.tasks.filter(function(t){return t.gid===g.id;});
       var go=openGrp[g.id]!==false;
