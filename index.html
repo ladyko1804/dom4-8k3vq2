@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №85</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №86</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -339,6 +339,7 @@ function treeInCol(){
       }
     });
     tasks.filter(function(t){return !t.gid;}).forEach(function(t){h+=taskRow(t,sp);});
+    h+='<button class="tbtn" data-newsg="'+sp.id+'" style="width:auto;padding:0 10px;height:34px;margin:4px 0 8px;font-size:12px">+ группа в «'+esc(sp.name)+'»</button>';
     h+='</div>';
   });
   /* дела без сферы — внизу, чтобы не терялись */
@@ -773,6 +774,8 @@ document.getElementById('main').addEventListener('click',function(ev){
   if(fb){var t2=byId(fb.getAttribute('data-finish'));if(t2){t2.accMs=taskElapsed(t2);t2.startAt=null;toDone(t2);render();}return;}
   var sp=ev.target.closest?ev.target.closest('[data-sph]'):null;
   if(sp){var id=sp.getAttribute('data-sph');openSph[id]=(openSph[id]===false);render();return;}
+  var ng=ev.target.closest?ev.target.closest('[data-newsg]'):null;
+  if(ng){var sg=ng.getAttribute('data-newsg');var nmg=prompt('Название группы');if(nmg&&nmg.trim()){S.groups.push({id:uid(),sid:sg,name:nmg.trim()});save();render();}return;}
   var ns=ev.target.closest?ev.target.closest('[data-newproj]'):null;
   if(ns){var gid=ns.getAttribute('data-newproj');var nm=prompt('Название проекта');if(nm&&nm.trim()){S.projects.push({id:uid(),gid:gid,name:nm.trim(),sub:[],deadline:null});save();render();}return;}
   var nt=ev.target.closest?ev.target.closest('[data-newtask]'):null;
