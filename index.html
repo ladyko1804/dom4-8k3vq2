@@ -96,7 +96,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand">С.Павлова <span class="ver">· 4.0 №48</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить" aria-label="Сохранить">💾</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand">С.Павлова <span class="ver">· 4.0 №49</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить" aria-label="Сохранить">💾</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -170,7 +170,7 @@ function doUndo(){
   if(!S.undo.length)return;
   var u=S.undo.pop(),t=byId(u.id);
   if(t){Object.keys(u.prev).forEach(function(k){t[k]=u.prev[k];});}
-  save();render();showUndo();
+  save();render();hideUndo();
 }
 /* перемещения по цепочке листов */
 function toToday(t){var p={day:t.day,sheet:t.sheet};t.day=todayKey();t.sheet='today';logMove(t,'all','today');pushUndo(t,p);snd('ball');}
@@ -386,6 +386,7 @@ function kanHtml(){
   h+='</div></div>';
   return h;
 }
+function hideUndo(){var el=document.getElementById('undoBar');if(el)el.style.display='none';}
 var __colLock=false;
 function syncTabFromScroll(){
   if(__colLock)return;
@@ -598,7 +599,7 @@ try{['ball','dogbark'].forEach(function(n){setTimeout(function(){if(!__sndPool[n
 
 function render(){
   renderNav();
-  try{showUndo();}catch(e){}
+  try{hideUndo();}catch(e){}
   setupPull();
   try{checkDeadlines();}catch(e){}
   var m=document.getElementById('main');
@@ -620,10 +621,14 @@ document.getElementById('saveBtn').addEventListener('click',function(){
   }catch(e){}
 });
 document.getElementById('reloadBtn').addEventListener('click',function(){
-  try{
-    if('caches' in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}).then(function(){location.reload(true);});}
-    else location.reload();
-  }catch(e){location.reload();}
+  var b=this; if(b.dataset.busy) return; b.dataset.busy='1'; b.style.opacity='.45';
+  try{ toast('Обновляю…'); }catch(e){}
+  (async function(){
+    try{ if('serviceWorker' in navigator){ var rs=await navigator.serviceWorker.getRegistrations(); for(var i=0;i<rs.length;i++){ try{ await rs[i].update(); }catch(e){} } } }catch(e){}
+    try{ if(window.caches&&caches.keys){ var ks=await caches.keys(); for(var j=0;j<ks.length;j++){ try{ await caches.delete(ks[j]); }catch(e){} } } }catch(e){}
+    try{ var u=new URL(location.href); u.searchParams.set('u',Date.now()); location.replace(u.toString()); }
+    catch(e){ try{ location.replace(location.pathname+'?u='+Date.now()); }catch(_){ location.reload(); } }
+  })();
 });
 document.getElementById('nav').addEventListener('click',function(ev){
   var b=ev.target.closest?ev.target.closest('button[data-tab]'):null;
