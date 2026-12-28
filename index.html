@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №103</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №104</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -241,7 +241,7 @@ function treeHtml(){
   var any=0;
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
-    var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
+    var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
     var n=tasks.filter(function(t){return t.state!=='done';}).length+grps.length;
     if(n)any++;
     var o=openSph[sp.id]!==false; /* по умолчанию раскрыто */
@@ -350,7 +350,7 @@ function treeInCol(){
   var h='';
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
-    var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
+    var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
     var n=grps.length+tasks.length;
     var o=openSph[sp.id]!==false;
     h+='<div class="sphere-plate'+(sp.light?' light':'')+'" style="background:'+sp.color+';'+(sp.light?'color:#1f1f1f;':'')+'" data-sph="'+sp.id+'">'+
