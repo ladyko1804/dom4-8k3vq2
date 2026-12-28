@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №104</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №106</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -1070,6 +1070,7 @@ function openRegEdit(id,gid){
     '<div style="font-weight:800;margin-bottom:8px">'+(id?'Регулярное дело':'Новое регулярное дело')+'</div>'+
     '<input id="rgTitle" placeholder="Название" value="'+esc(r.title)+'" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:15px">'+
     regPeriodHtml(r.period)+
+    '<div style="font-size:11px;color:var(--mut);margin-top:4px">Отсчёт с '+((r.start||todayKey()).split('-').reverse().join('.'))+'</div>'+
     '<label style="display:block;font-size:12px;color:var(--mut);margin:10px 0 4px">До какого числа (необязательно)</label>'+
     '<div style="display:flex;gap:8px"><input id="rgUntil" type="date" value="'+(r.until||'')+'" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;font-size:14px">'+
     '<button id="rgUntilClr" style="width:44px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff">✕</button></div>'+
@@ -1080,10 +1081,23 @@ function openRegEdit(id,gid){
     '</div></div>';
   document.body.appendChild(d);
   document.documentElement.style.overflow='hidden';
-  d.addEventListener('input',function(ev){ev.stopPropagation();},true);
+  d.addEventListener('input',function(ev){ev.stopPropagation();
+    if(ev.target&&ev.target.id==='rgN'){r.period.n=Math.max(2,+(ev.target.value)||2);}
+    if(ev.target&&ev.target.id==='rgDay'){r.period.day=Math.max(1,Math.min(31,+(ev.target.value)||1));}
+    if(ev.target&&ev.target.id==='rgDate'){r.period.date=ev.target.value||'';}
+  },true);
   d.addEventListener('keyup',function(ev){ev.stopPropagation();},true);
-  var ex=function(){document.getElementById('rgExtra').innerHTML=regExtraHtml({k:document.getElementById('rgKind').value,days:r.period&&r.period.days});};
-  document.getElementById('rgKind').addEventListener('change',function(){var k=this.value;r.period={k:k};ex();});
+  var ex=function(){var kk=document.getElementById('rgKind').value;var pp=r.period||{};
+    document.getElementById('rgExtra').innerHTML=regExtraHtml({k:kk,n:pp.n,day:pp.day,days:pp.days,date:pp.date});
+    if(kk==='days'||kk==='ndays'){var ne=document.getElementById('rgN');if(ne&&pp.n)ne.value=pp.n;}
+    if(kk==='month'){var de=document.getElementById('rgDay');if(de&&pp.day)de.value=pp.day;}
+    if(kk==='year'){var te=document.getElementById('rgDate');if(te&&pp.date)te.value=pp.date;}};
+  document.getElementById('rgKind').addEventListener('change',function(){
+    var k=this.value;
+    var prev=r.period||{};
+    r.period={k:k,n:prev.n,day:prev.day,days:prev.days,date:prev.date};
+    ex();
+  });
   ex();
   d.addEventListener('click',function(ev){
     if(ev.target===d||ev.target.id==='rgClose'){document.documentElement.style.overflow='';d.parentNode.removeChild(d);return;}
@@ -1099,12 +1113,13 @@ function openRegEdit(id,gid){
       var k=document.getElementById('rgKind').value;
       var p={k:k};
       var nEl=document.getElementById('rgN'),dEl=document.getElementById('rgDay'),dtEl=document.getElementById('rgDate');
-      if(k==='days'||k==='ndays')p.n=Math.max(2,+(nEl&&nEl.value)||2);
+      if(k==='days'||k==='ndays')p.n=Math.max(2,+(nEl&&nEl.value)||(r.period&&r.period.n)||2);
       if(k==='month')p.day=Math.max(1,Math.min(31,+(dEl&&dEl.value)||1));
       if(k==='week')p.days=r.period.days||[];
       if(k==='year')p.date=(dtEl&&dtEl.value)||'';
       r.title=tt;r.period=p;r.until=(document.getElementById('rgUntil')&&document.getElementById('rgUntil').value)||null;
       if(!r.sid)r.sid=(gid&&S.regGroups.filter(function(g){return g.id===gid;})[0]||{}).sid||S.spheres[0].id;
+      if(!r.start)r.start=todayKey();
       if(id){for(var i=0;i<S.regs.length;i++)if(S.regs[i].id===r.id)S.regs[i]=r;}
       else S.regs.push(r);
       S.regs.forEach(function(x){
