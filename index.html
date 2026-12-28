@@ -99,7 +99,8 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №123</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div id="hiddenBtns" style="display:none"><button id="inboxBtn"></button><button id="anBtn"></button><button id="saveBtn"></button><button id="loadBtn"></button><button id="copyBtn"></button><button id="reloadBtn"></button></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №126</span><span class="hbtns"><button id="menuBtn" title="Ещё" aria-label="Ещё">⋯</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -462,8 +463,6 @@ var filters={time:'',sphere:'',place:'',eis:''};
 function fltBar(k){
   var h='<div class="fbar">'
    +'<button class="fbtn'+(filters.time?' on':'')+'" data-fo="time" title="Время">'+FS_TIME+'</button>'
-   +'<button class="fbtn'+(filters.sphere?' on':'')+'" data-fo="sphere" title="Сфера">'+FS_SPHERE+'</button>'
-   +'<button class="fbtn'+(filters.place?' on':'')+'" data-fo="place" title="Где">'+FS_PLACE+'</button>'
    +'<button class="fbtn'+(filters.eis?' on':'')+'" data-fo="eis" title="Матрица">'+FS_MATRIX+'</button>'
    +'<button class="fbtn freset" data-fo="all" title="Сброс">'+FS_RESET+'</button>'
    +'</div>';
@@ -1204,6 +1203,25 @@ document.addEventListener('click',function(ev){
   if(ev.target.id==='fClose'||ev.target.id==='fSheet'){document.getElementById('fSheet').style.display='none';return;}
 },false);
 
+
+document.addEventListener('click',function(ev){
+  if(ev.target&&ev.target.id==='menuBtn'){openHMenu();return;}
+});
+function openHMenu(){
+  var ex=document.getElementById('hMenu');if(ex){ex.parentNode.removeChild(ex);return;}
+  var d=document.createElement('div');d.id='hMenu';
+  d.style.cssText='position:fixed;right:10px;top:52px;z-index:90;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:6px;min-width:190px;font-size:14px';
+  var items=[['inboxBtn','📥 Инбокс'],['anBtn','📊 Аналитика'],['saveBtn','💾 Сохранить в файл'],['loadBtn','📂 Загрузить из файла'],['copyBtn','📋 Копировать в буфер'],['reloadBtn','🔄 Обновить']];
+  items.forEach(function(it){
+    var b=document.createElement('button');b.textContent=it[1];
+    b.style.cssText='display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;font:inherit;border-radius:10px';
+    b.onclick=function(){d.parentNode.removeChild(d);var el=document.getElementById(it[0]);if(el)el.click();};
+    d.appendChild(b);
+  });
+  document.body.appendChild(d);
+  setTimeout(function(){document.addEventListener('click',function h(e){if(!d.contains(e.target)&&e.target.id!=='menuBtn'){if(d.parentNode)d.parentNode.removeChild(d);document.removeEventListener('click',h);}});},0);
+}
+
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
@@ -1324,3 +1342,5 @@ document.addEventListener('click',function(ev){
 <style>
 .plusx{width:24px;height:24px;line-height:22px;border-radius:50%;border:0;background:transparent;font-size:20px;font-weight:700;cursor:pointer;padding:0;margin:0 0 0 14px;display:inline-block;vertical-align:middle}
 </style>
+
+
