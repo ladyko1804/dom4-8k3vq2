@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №99</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №100</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -487,8 +487,9 @@ function kanHtml(){
         var sp=sphere(t.sid)||{color:'#ccc'};
         var dl=dlLabel(t)||'';
         var tm=(t.plan?'⏰ '+t.plan+' мин':'');
-        h+='<div class="kcard" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'">'+
-           '<div class="ktitle">'+(t.repeat?'<span style="color:#3f8c94;font-weight:800">⟳ </span>':'')+esc(t.title)+'</div>'+
+        h+='<div class="kcard" data-task="'+t.id+'">'+
+           '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+'">'+(t.repeat?'⟳':'')+'</span>'+
+           '<span class="ktitle">'+esc(t.title)+'</span></div>'+
            '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div></div>';
       });
     }
@@ -531,7 +532,7 @@ function calHtml(){
     var k=dayKeyOf(calY,calM,dd);
     var n=S.tasks.filter(function(t){return t.deadline===k&&t.state!=='done';}).length;
     var today=(k===todayKey());
-    h2+='<div data-calday="'+k+'" style="background:'+(today?'var(--acc-soft)':'#fff')+';border-radius:10px;min-height:38px;padding:4px 6px;font-size:13px;cursor:pointer;text-align:center">'+dd+(n?'<div style="font-size:10px;color:var(--bad);font-weight:700">'+n+'</div>':'')+'</div>';
+    h2+='<div data-calday="'+k+'" style="background:'+(today?'#b6fb07':'#fff')+';border-radius:10px;min-height:64px;padding:6px 4px;font-size:13px;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center">'+dd+(n?'<div style="font-size:11px;color:'+(today?'#1f3a00':'var(--bad)')+';font-weight:700;margin-top:2px">'+n+'</div>':'')+'</div>';
   }
   h2+='</div>';
   h+=h2;
@@ -1200,4 +1201,10 @@ function openReg(id){var r=byId2('regs',id);if(!r)return;openRegEdit(id,r.gid);}
 <style>
 .kcol[data-kcol="all"] .task-row{padding-left:24px !important}
 .task-row{padding-left:16px !important}
+</style>
+
+<style>
+.krow{display:flex;align-items:center;gap:8px}
+.sq{flex:0 0 20px;width:20px;height:20px;border-radius:5px;border:1.8px solid #cfdfdf;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#3f8c94;font-weight:800}
+.sqrep{color:#3f8c94}
 </style>
