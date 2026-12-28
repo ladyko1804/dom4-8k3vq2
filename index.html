@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №119</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №120</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -456,7 +456,7 @@ function repLabel(r){
   var p=r.period||{};
   if(p.k==='day')return 'ежедневно';
   if(p.k==='days')return (p.n||2)+'× в день';
-  if(p.k==='week'){var ds=p.days||[];var nm=['пн','вт','ср','чт','пт','сб','вс'];return ds.map(function(d){return nm[(d+6)%7];}).join(', ');}
+  if(p.k==='week'){var ds=p.days||[];var nm=['пн','вт','ср','чт','пт','сб','вс'];return ds.map(function(d){return nm[d];}).join(', ');}
   if(p.k==='month')return 'раз в месяц'+(p.day?' ('+p.day+' числа)':'');
   if(p.k==='ndays')return 'раз в '+(p.n||1)+' дн';
   if(p.k==='quarter')return 'раз в квартал';
@@ -600,6 +600,7 @@ function placeholder(name){
   return '<h2 class="sect">'+name+'</h2><div class="empty">Лист «'+name+'» — ещё не собран.</div>';
 }
 function todayHtml(){
+  try{if(S.wkFix===1&&S.regs&&S.regs.length){S.regs.forEach(function(r){if(r.period&&r.period.k==='week'&&r.period.days&&r.period.days.length){r.period.days=r.period.days.map(function(d){return (d+1)%7;});}});S.wkFix=2;save();}}catch(e){}
   try{regMaterialize();}catch(e){}
   var list=S.tasks.filter(function(t){return sheetOf(t)==='today';});
   var h='<h2 class="sect">Сегодня</h2>';
@@ -736,7 +737,7 @@ try{['ball','dogbark'].forEach(function(n){setTimeout(function(){if(!__sndPool[n
 
 function render(){
   renderNav();
-  try{if(S.regs&&S.regs.length&&!S.wkFix){S.regs.forEach(function(r){if(r.period&&r.period.k==='week'&&r.period.days&&r.period.days.length){r.period.days=r.period.days.map(function(d){return (d+6)%7;});}});S.wkFix=1;save();}}catch(e){}
+  
   try{regMaterialize();}catch(e){}
   try{hideUndo();}catch(e){}
   setupPull();
