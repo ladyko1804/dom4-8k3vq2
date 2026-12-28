@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №122</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №123</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -452,6 +452,45 @@ function repLabel(r){
   if(p.k==='year')return 'раз в год'+(p.date?' ('+p.date.split('-').reverse().slice(0,2).join('.')+')':'');
   return '';
 }
+
+var FS_TIME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12V7"/><path d="M12 12l4.6 2.8"/></svg>';
+var FS_SPHERE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 12V3.2M12 12l-7.6 4.4"/></svg>';
+var FS_PLACE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+var FS_MATRIX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/><path d="M5.3 5.3h6.2v6.2H5.3z" fill="currentColor" stroke="none"/></svg>';
+var FS_RESET='<svg viewBox="0 0 24 24" fill="none" stroke="#e0392f" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+var filters={time:'',sphere:'',place:'',eis:''};
+function fltBar(k){
+  var h='<div class="fbar">'
+   +'<button class="fbtn'+(filters.time?' on':'')+'" data-fo="time" title="Время">'+FS_TIME+'</button>'
+   +'<button class="fbtn'+(filters.sphere?' on':'')+'" data-fo="sphere" title="Сфера">'+FS_SPHERE+'</button>'
+   +'<button class="fbtn'+(filters.place?' on':'')+'" data-fo="place" title="Где">'+FS_PLACE+'</button>'
+   +'<button class="fbtn'+(filters.eis?' on':'')+'" data-fo="eis" title="Матрица">'+FS_MATRIX+'</button>'
+   +'<button class="fbtn freset" data-fo="all" title="Сброс">'+FS_RESET+'</button>'
+   +'</div>';
+  return h;
+}
+function fltOk(t){
+  if(filters.time){
+    if(filters.time==='big'){if(!((t.plan||0)>60))return false;}
+    else if(filters.time==='none'){if((t.plan||0)!==0)return false;}
+    else {if((t.plan||0)!==parseInt(filters.time,10))return false;}
+  }
+  if(filters.eis){if(filters.eis==='none'){if(t.eis)return false;}else if((t.eis||'')!==filters.eis)return false;}
+  if(filters.place){if(filters.place==='none'){if(t.place)return false;}else if((t.place||'')!==filters.place)return false;}
+  if(filters.sphere){if((t.sid||'')!==filters.sphere)return false;}
+  return true;
+}
+function fltSheet(mode,data){
+  var timeOpts=[['','любое время'],['5','5 мин'],['10','10 мин'],['15','15 мин'],['20','20 мин'],['30','30 мин'],['45','45 мин'],['60','60 мин'],['big','больше 1 часа'],['none','без времени']];
+  var h='';
+  if(mode==='all'){h='<button type="button" class="wrad on" data-fp="all" data-fv=""><span class="rd"></span>Показать все дела</button>';}
+  else if(mode==='time'){h=timeOpts.map(function(o){return '<button type="button" class="wrad'+(filters.time===o[0]?' on':'')+'" data-fp="time" data-fv="'+o[0]+'"><span class="rd"></span>'+o[1]+'</button>';}).join('');}
+  else if(mode==='eis'){h='<button type="button" class="wrad'+(filters.eis==='q1'?' on':'')+'" data-fp="eis" data-fv="q1"><span class="rd"></span>срочно и важно</button><button type="button" class="wrad'+(filters.eis==='q2'?' on':'')+'" data-fp="eis" data-fv="q2"><span class="rd"></span>не срочно, важно</button><button type="button" class="wrad'+(filters.eis==='q3'?' on':'')+'" data-fp="eis" data-fv="q3"><span class="rd"></span>срочно, не важно</button><button type="button" class="wrad'+(filters.eis==='q4'?' on':'')+'" data-fp="eis" data-fv="q4"><span class="rd"></span>не важно, не срочно</button><button type="button" class="wrad'+(filters.eis==='none'?' on':'')+'" data-fp="eis" data-fv="none"><span class="rd"></span>без матрицы</button><button type="button" class="wrad'+(filters.eis===''?' on':'')+'" data-fp="eis" data-fv=""><span class="rd"></span>Всё</button>';}
+  else if(mode==='place'){h='<button type="button" class="wrad'+(filters.place==='none'?' on':'')+'" data-fp="place" data-fv="none"><span class="rd"></span>Без места</button><button type="button" class="wrad'+(filters.place===''?' on':'')+'" data-fp="place" data-fv=""><span class="rd"></span>Любое место</button>';}
+  else {h='<button type="button" class="wrad'+(filters.sphere===''?' on':'')+'" data-fp="sphere" data-fv=""><span class="rd"></span>Все сферы</button>'+(S.spheres||[]).map(function(sp){return '<button type="button" class="wrad'+(filters.sphere===sp.id?' on':'')+'" data-fp="sphere" data-fv="'+sp.id+'"><span class="rd" style="background:'+sp.color+'"></span>'+esc(sp.name)+'</button>';}).join('');}
+  return h;
+}
+
 function kanHtml(){
   var cols=kanCols(),h='';
   h+='<div class="kboard"><div class="kcols">';
@@ -461,13 +500,15 @@ function kanHtml(){
     if(c.k==='all'){
       h+=treeInCol();
     }else if(c.k==='done'){
-      c.items.forEach(function(t){
+      h+=fltBar(c.k);
+      c.items.filter(fltOk).forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
         h+='<div class="kcard" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'"><div class="ktitle">'+
            '<span style="color:#5ec27f;font-weight:800">✓ </span>'+esc(t.title)+(t.fact?'<span class="kfact">'+t.fact+' мин</span>':'')+'</div></div>';
       });
     }else if(c.k==='run'){
-      c.items.forEach(function(t){
+      h+=fltBar(c.k);
+      c.items.filter(fltOk).forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
         h+='<div class="kcard krun" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'"><div class="ktitle">'+esc(t.title)+'</div>'+
            '<div class="kmeta"><span class="ktimer" data-timer="'+t.id+'">'+fmtHMS(taskElapsed(t))+'</span> '+
@@ -475,7 +516,8 @@ function kanHtml(){
            '<button class="tbtn stop" data-finish="'+t.id+'">■</button></div></div>';
       });
     }else{
-      c.items.forEach(function(t){
+      h+=fltBar(c.k);
+      c.items.filter(fltOk).forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
         var dl=dlLabel(t)||'';
         var tm=(t.plan?'⏰ '+t.plan+' мин':'');
@@ -1139,7 +1181,44 @@ function openRegEdit(id,gid){
 function byId2(k,id){var a=S[k]||[];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
 function openReg(id){var r=byId2('regs',id);if(!r)return;openRegEdit(id,r.gid);}
 
+
+document.addEventListener('click',function(ev){
+  var fo=ev.target.closest?ev.target.closest('[data-fo]'):null;
+  if(fo){
+    var k=fo.getAttribute('data-fo');
+    if(k==='all'){filters.time='';filters.sphere='';filters.place='';filters.eis='';render();return;}
+    var sh=document.getElementById('fSheet'),hd=document.getElementById('fHead'),ls=document.getElementById('fList');
+    hd.textContent={time:'Время',sphere:'Сфера',place:'Где',eis:'Матрица'}[k]||'Фильтр';
+    ls.innerHTML=fltSheet(k);
+    sh.style.display='flex';
+    return;
+  }
+  var fp=ev.target.closest?ev.target.closest('[data-fp]'):null;
+  if(fp){
+    var kk=fp.getAttribute('data-fp'),fv=fp.getAttribute('data-fv');
+    if(kk==='all'){filters.time='';filters.sphere='';filters.place='';filters.eis='';}
+    else filters[kk]=fv;
+    document.getElementById('fSheet').style.display='none';
+    render();return;
+  }
+  if(ev.target.id==='fClose'||ev.target.id==='fSheet'){document.getElementById('fSheet').style.display='none';return;}
+},false);
+
 </script>
+
+<div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
+<style>
+.kcol .fbar{display:flex;gap:4px;margin:2px 0 8px}
+.kcol .fbtn{flex:1;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:10px;padding:0;cursor:pointer}
+.kcol .fbtn svg{width:19px;height:19px;display:block}
+.kcol .fbtn.on{background:#9be86b;border-color:#2c6b2f;color:#1d4d20}
+.kcol .fbtn.freset{background:#fff}
+.wrads{display:flex;flex-direction:column}
+.wrad{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.wrad .rd{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.wrad.on .rd{border-color:var(--ink)}
+.wrad.on .rd:after{content:'';display:block;width:9px;height:9px;border-radius:50%;background:var(--acc);border:1px solid var(--ink);box-sizing:border-box}
+</style>
 </body>
 </html>
 <style>
