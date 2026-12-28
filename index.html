@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №94</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №96</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -726,7 +726,12 @@ function render(){
   var m=document.getElementById('main');
   if(tab==='inbox')m.innerHTML=inboxHtml();
   else if(tab==='cal')m.innerHTML=calHtml();
-  else {m.innerHTML=kanHtml();scrollToCol(tab);}
+  else {
+    var keepY=window.scrollY;
+    m.innerHTML=kanHtml();
+    if(window.__keepScroll){window.scrollTo(0,keepY);window.__keepScroll=false;}
+    else scrollToCol(tab);
+  }
 }
 document.addEventListener('scroll',function(ev){
   var t=ev.target;
@@ -921,7 +926,7 @@ function openSpherePick(t){
   document.body.appendChild(d);
   d.addEventListener('click',function(ev){
     var pk=ev.target.closest?ev.target.closest('[data-picksph]'):null;
-    if(pk){t.sid=pk.getAttribute('data-picksph');document.documentElement.style.overflow='';save();d.parentNode.removeChild(d);render();return;}
+    if(pk){t.sid=pk.getAttribute('data-picksph');document.documentElement.style.overflow='';save();d.parentNode.removeChild(d);window.__keepScroll=true;render();return;}
     if(ev.target===d||ev.target.id==='qClose'){d.parentNode.removeChild(d);}
   });
 }
@@ -1077,7 +1082,7 @@ function openRegEdit(id,gid){
       var i=cur.indexOf(dd);if(i>=0)cur.splice(i,1);else cur.push(dd);
       r.period.days=cur;document.getElementById('rgExtra').innerHTML=regExtraHtml(r.period);return;
     }
-    if(ev.target.id==='rgDel'){S.regs=S.regs.filter(function(x){return x.id!==r.id;});document.documentElement.style.overflow='';save();d.parentNode.removeChild(d);render();return;}
+    if(ev.target.id==='rgDel'){S.regs=S.regs.filter(function(x){return x.id!==r.id;});document.documentElement.style.overflow='';save();d.parentNode.removeChild(d);window.__keepScroll=true;render();return;}
     if(ev.target.id==='rgUntilClr'){document.getElementById('rgUntil').value='';return;}
     if(ev.target.id==='rgSave'){
       var tt=document.getElementById('rgTitle').value.trim();if(!tt)return;
@@ -1095,7 +1100,7 @@ function openRegEdit(id,gid){
       S.regs.forEach(function(x){
         if(x.period.k==='week'&&(!x.period.days||!x.period.days.length))x.period.days=[(new Date().getDay()+6+7)%7];
       });
-      document.documentElement.style.overflow='';save();d.parentNode.removeChild(d);render();return;
+      document.documentElement.style.overflow='';save();d.parentNode.removeChild(d);window.__keepScroll=true;render();return;
     }
   });
 }
