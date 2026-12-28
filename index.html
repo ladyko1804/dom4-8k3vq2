@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №117</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №118</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -1134,6 +1134,11 @@ function openRegEdit(id,gid){
       if(!r.start)r.start=todayKey();
       if(id){for(var i=0;i<S.regs.length;i++)if(S.regs[i].id===r.id)S.regs[i]=r;}
       else S.regs.push(r);
+      (function(){
+        var tk2=todayKey();var ex2=null;
+        for(var q=0;q<S.tasks.length;q++){if(S.tasks[q].id==='rg_'+r.id+'_'+tk2)ex2=S.tasks[q];}
+        if(ex2){ex2.title=r.title;if(p.k==='days'){ex2.regN=Math.max(2,+(p.n||2));}else{ex2.regN=1;}}
+      })();
       S.regs.forEach(function(x){
         if(x.period.k==='week'&&(!x.period.days||!x.period.days.length))x.period.days=[(new Date().getDay()+6+7)%7];
       });
