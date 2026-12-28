@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №93</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №94</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -136,6 +136,8 @@ S.spheres.forEach(function(x){if(String(x.id)==='s9'||x.name==='Купить'){x
 var PAL={s1:'#414141',s2:'#ea554f',s8:'#bf8b64',s3:'#74c0d0',s4:'#fb8b25',s5:'#b7d34b',s6:'#fede6f',s7:'#b463bf'};
 if(!S.palv){S.spheres.forEach(function(x){if(PAL[x.id])x.color=PAL[x.id];});S.palv=1;save();}
 function regDue(r,tk){
+  if(r.until&&tk>r.until)return false;
+  if(r.from&&tk<r.from)return false;
   var p=r.period||{};var d=new Date(tk+'T12:00:00');
   var wd=(d.getDay()+6)%7; // 0=пн
   if(p.k==='day')return true;
@@ -713,7 +715,6 @@ function snd(name){
     if(a.readyState>=2)go();else{a.addEventListener('canplaythrough',go,{once:true});setTimeout(go,120);}
   }catch(e){}
 }
-document.addEventListener('focusin',function(ev){var t=ev.target;if(t&&t.id==='rgTitle'){setTimeout(function(){try{t.scrollIntoView({block:'center'});}catch(e){}},250);}});
 try{['ball','dogbark'].forEach(function(n){setTimeout(function(){if(!__sndPool[n]){__sndPool[n]=new Audio(n+'.mp3');__sndPool[n].preload='auto';}},400);});}catch(e){}
 
 function render(){
@@ -1054,6 +1055,9 @@ function openRegEdit(id,gid){
     '<div style="font-weight:800;margin-bottom:8px">'+(id?'Регулярное дело':'Новое регулярное дело')+'</div>'+
     '<input id="rgTitle" placeholder="Название" value="'+esc(r.title)+'" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:15px">'+
     regPeriodHtml(r.period)+
+    '<label style="display:block;font-size:12px;color:var(--mut);margin:10px 0 4px">До какого числа (необязательно)</label>'+
+    '<div style="display:flex;gap:8px"><input id="rgUntil" type="date" value="'+(r.until||'')+'" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;font-size:14px">'+
+    '<button id="rgUntilClr" style="width:44px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff">✕</button></div>'+
     '<div style="display:flex;gap:8px;margin-top:12px">'+
     '<button id="rgSave" style="flex:1;height:44px;border-radius:12px;background:var(--acc);border:0;color:#fff;font-weight:700">Сохранить</button>'+
     '<button id="rgClose" style="flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff">Закрыть</button>'+
@@ -1061,6 +1065,8 @@ function openRegEdit(id,gid){
     '</div></div>';
   document.body.appendChild(d);
   document.documentElement.style.overflow='hidden';
+  d.addEventListener('input',function(ev){ev.stopPropagation();},true);
+  d.addEventListener('keyup',function(ev){ev.stopPropagation();},true);
   var ex=function(){document.getElementById('rgExtra').innerHTML=regExtraHtml({k:document.getElementById('rgKind').value,days:r.period&&r.period.days});};
   document.getElementById('rgKind').addEventListener('change',function(){var k=this.value;r.period={k:k};ex();});
   ex();
@@ -1072,6 +1078,7 @@ function openRegEdit(id,gid){
       r.period.days=cur;document.getElementById('rgExtra').innerHTML=regExtraHtml(r.period);return;
     }
     if(ev.target.id==='rgDel'){S.regs=S.regs.filter(function(x){return x.id!==r.id;});document.documentElement.style.overflow='';save();d.parentNode.removeChild(d);render();return;}
+    if(ev.target.id==='rgUntilClr'){document.getElementById('rgUntil').value='';return;}
     if(ev.target.id==='rgSave'){
       var tt=document.getElementById('rgTitle').value.trim();if(!tt)return;
       var k=document.getElementById('rgKind').value;
@@ -1081,7 +1088,7 @@ function openRegEdit(id,gid){
       if(k==='month')p.day=Math.max(1,Math.min(31,+(dEl&&dEl.value)||1));
       if(k==='week')p.days=r.period.days||[];
       if(k==='year')p.date=(dtEl&&dtEl.value)||'';
-      r.title=tt;r.period=p;
+      r.title=tt;r.period=p;r.until=(document.getElementById('rgUntil')&&document.getElementById('rgUntil').value)||null;
       if(!r.sid)r.sid=(gid&&S.regGroups.filter(function(g){return g.id===gid;})[0]||{}).sid||S.spheres[0].id;
       if(id){for(var i=0;i<S.regs.length;i++)if(S.regs[i].id===r.id)S.regs[i]=r;}
       else S.regs.push(r);
