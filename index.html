@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №118</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №119</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -600,6 +600,7 @@ function placeholder(name){
   return '<h2 class="sect">'+name+'</h2><div class="empty">Лист «'+name+'» — ещё не собран.</div>';
 }
 function todayHtml(){
+  try{regMaterialize();}catch(e){}
   var list=S.tasks.filter(function(t){return sheetOf(t)==='today';});
   var h='<h2 class="sect">Сегодня</h2>';
   if(!list.length)return h+'<div class="empty">Пусто. В «Все дела» свайпни дело вправо — оно попадёт сюда.</div>';
@@ -794,7 +795,7 @@ document.getElementById('saveBtn').addEventListener('click',function(){
     toast('Сохранено в Загрузки');
   }catch(e){}
 });
-document.getElementById('reloadBtn').addEventListener('click',function(){
+document.getElementById('reloadBtn').addEventListener('click',function(){try{regMaterialize();save();}catch(e){}
   var b=this; if(b.dataset.busy) return; b.dataset.busy='1'; b.style.opacity='.45';
   try{ toast('Обновляю…'); }catch(e){}
   (async function(){
