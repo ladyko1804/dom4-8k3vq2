@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №88</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №91</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -258,7 +258,7 @@ function treeHtml(){
           var po=openGrp['p'+pr.id]!==false;
           var pd=subFlat(pr.sub,[]);
           h+='<div class="grp-row proj" style="border-left-color:'+sp.color+'" data-proj="'+pr.id+'">'+
-             '<span class="chev">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">📁 '+esc(pr.name)+'</span>'+
+             '<span class="projtri">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
              '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
           if(po){
             h+='<div class="lvl3">';
@@ -297,7 +297,8 @@ function taskRow(t,sp){
   var st=allsub.length?('<span class="stepin">'+allsub.filter(function(x){return x.done;}).length+'/'+allsub.length+'</span>'):'';
   var hasSub=(t.sub&&t.sub.length);
   var openSub=(openSubs[t.id]===true); /* по умолчанию свёрнуто */
-  var h='<div class="task-row'+(dn?' done':'')+'" style="--mk:'+sp.color+'" data-task="'+t.id+'">'+
+  var noproj=!t.proj;
+  var h='<div class="task-row'+(dn?' done':'')+(noproj?' noproj':'')+'" style="--mk:'+sp.color+'" data-task="'+t.id+'">'+
     '<span class="ttl">'+(hasSub?'<span class="subchev">'+(openSub?'▾':'▸')+'</span>':'')+chk+esc(t.title)+'</span>'+(dlLabel(t)||'')+st+'</div>';
   if(hasSub&&openSub){
     h+=subListHtml(t.sub,1,sp);
@@ -362,7 +363,7 @@ function treeInCol(){
           var kids=S.tasks.filter(function(t){return t.proj===pr.id;});
           var po=openGrp['p'+pr.id]!==false;
           h+='<div class="grp-row proj" style="border-left-color:'+sp.color+'" data-proj="'+pr.id+'">'+
-             '<span class="chev">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">📁 '+esc(pr.name)+'</span>'+
+             '<span class="projtri">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
              '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
           if(po){
             h+='<div class="lvl3">';
@@ -948,6 +949,9 @@ function subHtml(arr,lvl){
   return h;
 }
 function subFlat(arr,out){out=out||[];(arr||[]).forEach(function(x){out.push(x);if(x.sub)subFlat(x.sub,out);});return out;}
+function allProjects(){
+  var out=[];(S.projects||[]).forEach(function(pr){var g=S.groups.filter(function(x){return x.id===pr.gid;})[0];var sp=g?sphere(g.sid):null;out.push({id:pr.id,name:pr.name,sp:sp?sp.name:''});});return out;
+}
 function openQuick(id){
   var t=byId(id);if(!t)return;
   var old=document.getElementById('quick');if(old)old.parentNode.removeChild(old);
@@ -959,6 +963,18 @@ function openQuick(id){
     '<label style="font-size:12px;color:var(--mut);display:block;margin-top:10px">Сфера</label>'+
     '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px" id="qSid">'+
       S.spheres.map(function(sp){return '<button data-qsph="'+sp.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(t.sid===sp.id?sp.color:'var(--line)')+';background:'+(t.sid===sp.id?sp.color:'#fff')+';color:'+(t.sid===sp.id?(sp.light?'#4a4a4a':'#fff'):'var(--ink)')+';font-weight:700;font-size:13px">'+esc(sp.name)+'</button>';}).join('')+
+    '</div>'+
+    '<label style="font-size:12px;color:var(--mut);display:block;margin-top:10px">Проект</label>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px" id="qProj">'+
+      (function(){
+        var prs=allProjects();
+        var h2='<button data-qproj="" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(!t.proj?'var(--acc)':'var(--line)')+';background:'+(!t.proj?'var(--acc)':'#fff')+';color:'+(!t.proj?'#fff':'var(--ink)')+';font-weight:700;font-size:13px">без проекта</button>';
+        prs.forEach(function(pr){
+          var on=(t.proj===pr.id);
+          h2+='<button data-qproj="'+pr.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(on?'var(--acc)':'var(--line)')+';background:'+(on?'var(--acc)':'#fff')+';color:'+(on?'#fff':'var(--ink)')+';font-weight:700;font-size:13px">'+esc(pr.name)+'</button>';
+        });
+        return h2;
+      })()+
     '</div>'+
     '<label style="font-size:12px;color:var(--mut)">Срок (крайний день)</label>'+
     '<div style="display:flex;gap:8px;margin-top:4px"><input type="date" id="qDl" value="'+(t.deadline||'')+'" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 10px;font-size:14px">'+
@@ -984,6 +1000,10 @@ function openQuick(id){
     var sbDel=ev.target.closest?ev.target.closest('[data-subdel]'):null;
     if(sbDel){subRemove(t.sub,sbDel.getAttribute('data-subdel'));save();repaintSubs();render();return;}
     if(ev.target===d){close();return;}
+    var qp=ev.target.closest?ev.target.closest('[data-qproj]'):null;
+    if(qp){var pv=qp.getAttribute('data-qproj')||null;t.proj=pv||undefined;if(!pv)delete t.proj;save();
+      var pd=document.getElementById('qProj');if(pd){pd.innerHTML=(function(){var h3='<button data-qproj="" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(!t.proj?'var(--acc)':'var(--line)')+';background:'+(!t.proj?'var(--acc)':'#fff')+';color:'+(!t.proj?'#fff':'var(--ink)')+';font-weight:700;font-size:13px">без проекта</button>';allProjects().forEach(function(pr2){var on=(t.proj===pr2.id);h3+='<button data-qproj="'+pr2.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(on?'var(--acc)':'var(--line)')+';background:'+(on?'var(--acc)':'#fff')+';color:'+(on?'#fff':'var(--ink)')+';font-weight:700;font-size:13px">'+esc(pr2.name)+'</button>';});return h3;})();}
+      render();return;}
     var qs=ev.target.closest?ev.target.closest('[data-qsph]'):null;
     if(qs){t.sid=qs.getAttribute('data-qsph');save();
       var box=document.getElementById('qSid');
@@ -1089,6 +1109,9 @@ function openReg(id){var r=byId2('regs',id);if(!r)return;openRegEdit(id,r.gid);}
 .task-row{border-left:0 !important;padding:7px 8px 7px 4px !important;margin:2px 0 !important;position:relative}
 .task-row::before{content:'';display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--mk,#ccc);margin-right:6px}
 .task-row[style*="--mk:#ffffff"]::before{border-left-color:#c9c9c9}
+.task-row.noproj::before{content:'';width:11px;height:11px;border-radius:50%;border:2.5px solid var(--mk,#ccc);border-top:2.5px solid var(--mk,#ccc);border-bottom:2.5px solid var(--mk,#ccc);border-left:2.5px solid var(--mk,#ccc);margin-right:4px;flex:0 0 11px}
+.task-row.noproj .dotin{display:none}
+.projtri{font-size:12px;color:var(--mut);width:12px;display:inline-block}
 </style>
 
 <style>
