@@ -99,8 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="hiddenBtns" style="display:none"><button id="inboxBtn"></button><button id="anBtn"></button><button id="saveBtn"></button><button id="loadBtn"></button><button id="copyBtn"></button><button id="reloadBtn"></button></div>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №126</span><span class="hbtns"><button id="menuBtn" title="Ещё" aria-label="Ещё">⋯</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №128</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -234,6 +233,7 @@ function fromDoing(t){var p={sheet:t.sheet,state:t.state,startAt:t.startAt};t.sh
 function fromDone(t){var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};t.sheet='doing';t.state='run';t.doneAt=null;t.startAt=t.startAt||Date.now();logMove(t,'done','doing');pushUndo(t,p);}
 function sheetOf(t){return t.sheet||'all';}
 function renderNav(){
+  try{document.body.setAttribute('data-hidebrand',(tab==='today'||tab==='doing'||tab==='done')?'1':'0');}catch(e){}
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-tab')===tab?'on':'');
   var ib=document.getElementById('inboxBtn');if(ib)ib.className=(tab==='inbox'?'on':'');
@@ -1236,6 +1236,11 @@ function openHMenu(){
 .wrad .rd{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 .wrad.on .rd{border-color:var(--ink)}
 .wrad.on .rd:after{content:'';display:block;width:9px;height:9px;border-radius:50%;background:var(--acc);border:1px solid var(--ink);box-sizing:border-box}
+</style>
+
+<style>
+body[data-hidebrand="1"] .brand .hbtns{display:none}
+body[data-hidebrand="1"] .brand .ver{display:none}
 </style>
 </body>
 </html>
