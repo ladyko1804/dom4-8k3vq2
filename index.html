@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №110</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №112</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -278,7 +278,7 @@ function treeHtml(){
           }
         });
         gt.filter(function(t){return !t.proj;}).forEach(function(t){h+=taskRow(t,sp);});
-        h+='<button class="tbtn" data-newproj="'+g.id+'" style="width:auto;padding:0 10px;height:34px;margin:4px 0 8px;font-size:12px">+ проект в «'+esc(g.name)+'»</button>';
+        h+='<button class="plusx" data-newproj="'+g.id+'" style="color:'+sp.color+'">+</button>';
         h+='</div>';
       }
     });
@@ -382,12 +382,12 @@ function treeInCol(){
           }
         });
         gt.filter(function(t){return !t.proj;}).forEach(function(t){h+=taskRow(t,sp);});
-        h+='<button class="tbtn" data-newproj="'+g.id+'" style="width:auto;padding:0 10px;height:34px;margin:4px 0 8px;font-size:12px">+ проект в «'+esc(g.name)+'»</button>';
+        h+='<button class="plusx" data-newproj="'+g.id+'" style="color:'+sp.color+'">+</button>';
         h+='</div>';
       }
     });
     tasks.filter(function(t){return !t.gid;}).forEach(function(t){h+=taskRow(t,sp);});
-    h+='<button class="plusx" data-newsg="'+sp.id+'" style="color:'+sp.color+'" title="группа">+</button>';
+    h+='<button class="plusx" data-newsg="'+sp.id+'" style="color:'+sp.color+'">+</button>';
     h+='</div>';
   });
   /* дела без сферы — внизу, чтобы не терялись */
@@ -1240,5 +1240,5 @@ function openReg(id){var r=byId2('regs',id);if(!r)return;openRegEdit(id,r.gid);}
 </style>
 
 <style>
-.plusx{width:26px;height:26px;line-height:24px;border-radius:50%;border:0;background:transparent;font-size:22px;font-weight:700;cursor:pointer;padding:0;margin:0 0 6px 30px;display:block}
+.plusx{width:24px;height:24px;line-height:22px;border-radius:50%;border:0;background:transparent;font-size:20px;font-weight:700;cursor:pointer;padding:0;margin:0 0 0 14px;display:inline-block;vertical-align:middle}
 </style>
