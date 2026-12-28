@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №100</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №101</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -885,11 +885,11 @@ document.getElementById('main').addEventListener('click',function(ev){
   var fb=ev.target.closest?ev.target.closest('[data-finish]'):null;
   if(fb){var t2=byId(fb.getAttribute('data-finish'));if(t2){t2.accMs=taskElapsed(t2);t2.startAt=null;toDone(t2);render();}return;}
   var sp=ev.target.closest?ev.target.closest('[data-sph]'):null;
-  if(sp){var id=sp.getAttribute('data-sph');openSph[id]=(openSph[id]===false);render();return;}
+  if(sp){var id=sp.getAttribute('data-sph');openSph[id]=(openSph[id]===false);window.__keepScroll=true;render();return;}
   var rgg=ev.target.closest?ev.target.closest('[data-reggrp]'):null;
-  if(rgg){var idr=rgg.getAttribute('data-reggrp');openGrp['rg'+idr]=(openGrp['rg'+idr]===false);render();return;}
+  if(rgg){var idr=rgg.getAttribute('data-reggrp');openGrp['rg'+idr]=(openGrp['rg'+idr]===false);window.__keepScroll=true;render();return;}
   var rgp=ev.target.closest?ev.target.closest('[data-regg]'):null;
-  if(rgp){var idg=rgp.getAttribute('data-regg');openGrp['rs'+idg]=(openGrp['rs'+idg]===false);render();return;}
+  if(rgp){var idg=rgp.getAttribute('data-regg');openGrp['rs'+idg]=(openGrp['rs'+idg]===false);window.__keepScroll=true;render();return;}
   var rr=ev.target.closest?ev.target.closest('[data-reg]'):null;
   if(rr){openReg(rr.getAttribute('data-reg'));return;}
   var nr=ev.target.closest?ev.target.closest('[data-newreg]'):null;
@@ -904,9 +904,9 @@ document.getElementById('main').addEventListener('click',function(ev){
   if(nt){var pi=nt.getAttribute('data-newtask');var pr=S.projects.filter(function(x){return x.id===pi;})[0];if(!pr)return;var g2=S.groups.filter(function(x){return x.id===pr.gid;})[0];
     var tt=prompt('Название дела');if(tt&&tt.trim()){S.tasks.push({id:uid(),title:tt.trim(),sheet:'all',sid:g2?g2.sid:'',gid:pr.gid,proj:pr.id});save();render();}return;}
   var pj=ev.target.closest?ev.target.closest('[data-proj]'):null;
-  if(pj){var pid=pj.getAttribute('data-proj');openGrp['p'+pid]=(openGrp['p'+pid]===false);render();return;}
+  if(pj){var pid=pj.getAttribute('data-proj');openGrp['p'+pid]=(openGrp['p'+pid]===false);window.__keepScroll=true;render();return;}
   var g=ev.target.closest?ev.target.closest('[data-grp]'):null;
-  if(g){var gid=g.getAttribute('data-grp');openGrp[gid]=(openGrp[gid]===false);render();return;}
+  if(g){var gid=g.getAttribute('data-grp');openGrp[gid]=(openGrp[gid]===false);window.__keepScroll=true;render();return;}
   var sd=ev.target.closest?ev.target.closest('[data-subdone]'):null;
   if(sd){var sid2=sd.getAttribute('data-subdone');
     for(var i2=0;i2<S.tasks.length;i2++){
@@ -917,7 +917,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var tr=ev.target.closest?ev.target.closest('[data-task]'):null;
   if(tr&&!ev.target.closest('.tbtn')){
     var ttid=tr.getAttribute('data-task');var tt3=byId(ttid);
-    if(tt3&&tt3.sub&&tt3.sub.length){openSubs[ttid]=!openSubs[ttid];render();return;}
+    if(tt3&&tt3.sub&&tt3.sub.length){openSubs[ttid]=!openSubs[ttid];window.__keepScroll=true;render();return;}
     openQuick(ttid);return;}
 });
 function openSpherePick(t){
