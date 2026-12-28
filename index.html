@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №106</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №108</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -158,7 +158,7 @@ function regMaterialize(){
     if(!regDue(r,tk))return;
     if(S.regSkip&&S.regSkip[r.id+'|'+tk])return;
     var dup=S.tasks.filter(function(x){return !x.repeat&&x.title===r.title&&x.sid===r.sid&&(x.sheet==='today'||x.sheet==='doing'||sheetOf(x)==='all')&&x.state!=='done';});
-    var n=(r.period&&r.period.k==='days')?(r.period.n||2):1;
+    var n=(r.period&&r.period.k==='days')?Math.max(2,+(r.period.n||2)):1;
     for(var i=1;i<=n;i++){
       var tid='rg_'+r.id+'_'+tk+'_'+i;
       if(!byId(tid)&&!(n===1&&dup.length)){
@@ -451,7 +451,8 @@ function regRow(r){
 }
 function repLabel(r){
   var p=r.period||{};
-  if(p.k==='day')return p.n&&p.n>1?p.n+'× в день':'ежедневно';
+  if(p.k==='day')return 'ежедневно';
+  if(p.k==='days')return (p.n||2)+'× в день';
   if(p.k==='week'){var ds=p.days||[];var nm=['пн','вт','ср','чт','пт','сб','вс'];return ds.map(function(d){return nm[(d+6)%7];}).join(', ');}
   if(p.k==='month')return 'раз в месяц'+(p.day?' ('+p.day+' числа)':'');
   if(p.k==='ndays')return 'раз в '+(p.n||1)+' дн';
@@ -1113,7 +1114,7 @@ function openRegEdit(id,gid){
       var k=document.getElementById('rgKind').value;
       var p={k:k};
       var nEl=document.getElementById('rgN'),dEl=document.getElementById('rgDay'),dtEl=document.getElementById('rgDate');
-      if(k==='days'||k==='ndays')p.n=Math.max(2,+(nEl&&nEl.value)||(r.period&&r.period.n)||2);
+      if(k==='days'||k==='ndays')p.n=Math.max(2,+(nEl&&nEl.value)||0)||(r.period&&r.period.n)||2;
       if(k==='month')p.day=Math.max(1,Math.min(31,+(dEl&&dEl.value)||1));
       if(k==='week')p.days=r.period.days||[];
       if(k==='year')p.date=(dtEl&&dtEl.value)||'';
