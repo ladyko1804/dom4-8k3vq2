@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №96</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №97</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -1016,7 +1016,7 @@ function openQuick(id){
       var box=document.getElementById('qSid');
       if(box){box.innerHTML=S.spheres.map(function(sp){return '<button data-qsph="'+sp.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(t.sid===sp.id?sp.color:'var(--line)')+';background:'+(t.sid===sp.id?sp.color:'#fff')+';color:'+(t.sid===sp.id?(sp.light?'#4a4a4a':'#fff'):'var(--ink)')+';font-weight:700;font-size:13px">'+esc(sp.name)+'</button>';}).join('');}
       render();return;}
-    if(ev.target.id==='qDel'){var idx=S.tasks.indexOf(t);if(idx>=0){S.tasks.splice(idx,1);save();}close();render();return;}
+    if(ev.target.id==='qDel'){var idx=-1;for(var z=0;z<S.tasks.length;z++){if(S.tasks[z].id===t.id){idx=z;break;}}if(idx>=0)S.tasks.splice(idx,1);save();close();window.__keepScroll=true;render();return;}
     if(ev.target.id==='qClose'){close();return;}
     if(ev.target.id==='qDlClr'){document.getElementById('qDl').value='';return;}
     if(ev.target.id==='qSave'){var nt2=document.getElementById('qTitle');if(nt2&&nt2.value.trim())t.title=nt2.value.trim();t.deadline=document.getElementById('qDl').value||null;
@@ -1055,8 +1055,8 @@ function openRegEdit(id,gid){
   var r=id?byId2('regs',id):null;
   if(!r)r={id:uid(),title:'',sid:null,gid:gid||null,period:{k:'day'},start:todayKey()};
   var d=document.createElement('div');d.id='rgModal';
-  d.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;padding-top:8vh;overflow:hidden';
-  d.innerHTML='<div style="background:#fff;width:100%;border-radius:18px;padding:14px 14px 22px;max-height:84vh;overflow:auto" id="rgInner">'+
+  d.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;overflow:hidden';
+  d.innerHTML='<div style="background:#fff;width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:84vh;overflow:auto" id="rgInner">'+
     '<div style="font-weight:800;margin-bottom:8px">'+(id?'Регулярное дело':'Новое регулярное дело')+'</div>'+
     '<input id="rgTitle" placeholder="Название" value="'+esc(r.title)+'" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:15px">'+
     regPeriodHtml(r.period)+
