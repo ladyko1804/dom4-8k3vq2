@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №108</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №109</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -159,11 +159,9 @@ function regMaterialize(){
     if(S.regSkip&&S.regSkip[r.id+'|'+tk])return;
     var dup=S.tasks.filter(function(x){return !x.repeat&&x.title===r.title&&x.sid===r.sid&&(x.sheet==='today'||x.sheet==='doing'||sheetOf(x)==='all')&&x.state!=='done';});
     var n=(r.period&&r.period.k==='days')?Math.max(2,+(r.period.n||2)):1;
-    for(var i=1;i<=n;i++){
-      var tid='rg_'+r.id+'_'+tk+'_'+i;
-      if(!byId(tid)&&!(n===1&&dup.length)){
-        S.tasks.push({id:tid,title:r.title+(n>1?' ('+i+'/'+n+')':''),sid:r.sid,gid:null,sheet:'today',state:'new',repeat:true,regId:r.id,day:tk,plan:null,deadline:null,created:Date.now(),ord:1000});
-      }
+    var tid='rg_'+r.id+'_'+tk;
+    if(!byId(tid)&&!(n===1&&dup.length)){
+      S.tasks.push({id:tid,title:r.title,sid:r.sid,gid:null,sheet:'today',state:'new',repeat:true,regId:r.id,day:tk,regN:n,regDone:0,plan:null,deadline:null,created:Date.now(),ord:1000});
     }
   });
   if(JSON.stringify(S.tasks)!==before)save();
@@ -224,7 +222,12 @@ function toToday(t){var p={day:t.day,sheet:t.sheet};t.day=todayKey();t.sheet='to
 function doingCount(){return S.tasks.filter(function(x){return sheetOf(x)==='doing';}).length;}
 function toDoing(t){snd('ball');
   if(doingCount()>=3){try{toast('В «Делаю» уже 3 дела — больше нельзя');}catch(e){}return;}var p={sheet:t.sheet,state:t.state};t.sheet='doing';t.state='run';t.startAt=t.startAt||Date.now();logMove(t,'today','doing');pushUndo(t,p);}
-function toDone(t){snd('dogbark');var p={sheet:t.sheet,state:t.state,fact:t.fact,doneAt:t.doneAt,accMs:t.accMs,startAt:t.startAt};t.accMs=taskElapsed(t);t.startAt=null;t.sheet='done';t.state='done';t.doneAt=Date.now();var mins=Math.max(1,Math.round((t.accMs||0)/60000));t.fact=mins;logMove(t,'doing','done');pushUndo(t,p);}
+function toDone(t){
+  snd('dogbark');
+  if(t.repeat&&t.regN&&t.regN>1){
+    t.regDone=Math.min(t.regN,(t.regDone||0)+1);
+    if(t.regDone<t.regN){t.sheet='today';t.state='new';t.startAt=null;t.accMs=0;t.doneAt=null;save();return;}
+  }var p={sheet:t.sheet,state:t.state,fact:t.fact,doneAt:t.doneAt,accMs:t.accMs,startAt:t.startAt};t.accMs=taskElapsed(t);t.startAt=null;t.sheet='done';t.state='done';t.doneAt=Date.now();var mins=Math.max(1,Math.round((t.accMs||0)/60000));t.fact=mins;logMove(t,'doing','done');pushUndo(t,p);}
 function fromToday(t){var p={sheet:t.sheet,day:t.day};t.sheet='all';t.day=null;logMove(t,'today','all');pushUndo(t,p);}
 function fromDoing(t){var p={sheet:t.sheet,state:t.state,startAt:t.startAt};t.sheet='today';t.state='new';t.startAt=null;logMove(t,'doing','today');pushUndo(t,p);}
 function fromDone(t){var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};t.sheet='doing';t.state='run';t.doneAt=null;t.startAt=t.startAt||Date.now();logMove(t,'done','doing');pushUndo(t,p);}
@@ -490,7 +493,7 @@ function kanHtml(){
         var tm=(t.plan?'⏰ '+t.plan+' мин':'');
         h+='<div class="kcard" data-task="'+t.id+'">'+
            '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+'">'+(t.repeat?'⟳':'')+'</span>'+
-           '<span class="ktitle">'+esc(t.title)+'</span></div>'+
+           '<span class="ktitle">'+esc(t.title)+'</span>'+(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+'</div>'+
            '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div></div>';
       });
     }
@@ -1230,4 +1233,8 @@ function openReg(id){var r=byId2('regs',id);if(!r)return;openRegEdit(id,r.gid);}
 .kcol[data-kcol="today"] .klist{gap:0 !important}
 .kcol[data-kcol="today"] .kcard + .kcard{border-top:1px solid #e3efee !important}
 .kcol[data-kcol="today"] .kmeta{display:none}
+</style>
+
+<style>
+.rcnt{margin-left:auto;font-size:12px;color:#3f8c94;font-weight:700}
 </style>
