@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №97</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №98</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -152,17 +152,21 @@ function regDue(r,tk){
 }
 function regMaterialize(){
   if(!S.regs||!S.regs.length)return;
+  var before=JSON.stringify(S.tasks);
   var tk=todayKey();
   S.regs.forEach(function(r){
     if(!regDue(r,tk))return;
+    if(S.regSkip&&S.regSkip[r.id+'|'+tk])return;
+    var dup=S.tasks.filter(function(x){return !x.repeat&&x.title===r.title&&x.sid===r.sid&&(x.sheet==='today'||x.sheet==='doing'||sheetOf(x)==='all')&&x.state!=='done';});
     var n=(r.period&&r.period.k==='days')?(r.period.n||2):1;
     for(var i=1;i<=n;i++){
       var tid='rg_'+r.id+'_'+tk+'_'+i;
-      if(!byId(tid)){
+      if(!byId(tid)&&!(n===1&&dup.length)){
         S.tasks.push({id:tid,title:r.title+(n>1?' ('+i+'/'+n+')':''),sid:r.sid,gid:null,sheet:'today',state:'new',repeat:true,regId:r.id,day:tk,plan:null,deadline:tk,created:Date.now(),ord:1000});
       }
     }
   });
+  if(JSON.stringify(S.tasks)!==before)save();
 }
 function rollDay(){
   var tk=todayKey();
@@ -1016,7 +1020,12 @@ function openQuick(id){
       var box=document.getElementById('qSid');
       if(box){box.innerHTML=S.spheres.map(function(sp){return '<button data-qsph="'+sp.id+'" style="height:34px;padding:0 12px;border-radius:10px;border:1.5px solid '+(t.sid===sp.id?sp.color:'var(--line)')+';background:'+(t.sid===sp.id?sp.color:'#fff')+';color:'+(t.sid===sp.id?(sp.light?'#4a4a4a':'#fff'):'var(--ink)')+';font-weight:700;font-size:13px">'+esc(sp.name)+'</button>';}).join('');}
       render();return;}
-    if(ev.target.id==='qDel'){var idx=-1;for(var z=0;z<S.tasks.length;z++){if(S.tasks[z].id===t.id){idx=z;break;}}if(idx>=0)S.tasks.splice(idx,1);save();close();window.__keepScroll=true;render();return;}
+    if(ev.target.id==='qDel'){
+      if(t.regId){if(!S.regSkip)S.regSkip={};S.regSkip[t.regId+'|'+todayKey()]=1;}
+      var idx=-1;for(var z=0;z<S.tasks.length;z++){if(S.tasks[z].id===t.id){idx=z;break;}}
+      if(idx>=0)S.tasks.splice(idx,1);
+      save();close();window.__keepScroll=true;render();return;
+    }
     if(ev.target.id==='qClose'){close();return;}
     if(ev.target.id==='qDlClr'){document.getElementById('qDl').value='';return;}
     if(ev.target.id==='qSave'){var nt2=document.getElementById('qTitle');if(nt2&&nt2.value.trim())t.title=nt2.value.trim();t.deadline=document.getElementById('qDl').value||null;
