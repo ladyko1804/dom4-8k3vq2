@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №102</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №103</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -162,7 +162,7 @@ function regMaterialize(){
     for(var i=1;i<=n;i++){
       var tid='rg_'+r.id+'_'+tk+'_'+i;
       if(!byId(tid)&&!(n===1&&dup.length)){
-        S.tasks.push({id:tid,title:r.title+(n>1?' ('+i+'/'+n+')':''),sid:r.sid,gid:null,sheet:'today',state:'new',repeat:true,regId:r.id,day:tk,plan:null,deadline:tk,created:Date.now(),ord:1000});
+        S.tasks.push({id:tid,title:r.title+(n>1?' ('+i+'/'+n+')':''),sid:r.sid,gid:null,sheet:'today',state:'new',repeat:true,regId:r.id,day:tk,plan:null,deadline:null,created:Date.now(),ord:1000});
       }
     }
   });
@@ -241,7 +241,7 @@ function treeHtml(){
   var any=0;
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
-    var tasks=S.tasks.filter(function(t){return t.sid===sp.id;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
+    var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
     var n=tasks.filter(function(t){return t.state!=='done';}).length+grps.length;
     if(n)any++;
     var o=openSph[sp.id]!==false; /* по умолчанию раскрыто */
@@ -251,7 +251,7 @@ function treeHtml(){
     h+='<div class="lvl1">';
 
     grps.forEach(function(g){
-      var gt=S.tasks.filter(function(t){return t.gid===g.id;});
+      var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat;});
       var go=openGrp[g.id]!==false;
       h+='<div class="grp-row" style="border-left-color:'+sp.color+'" data-grp="'+g.id+'">'+
          '<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
@@ -260,7 +260,7 @@ function treeHtml(){
         h+='<div class="lvl2">';
         var prs=S.projects.filter(function(p){return p.gid===g.id;});
         prs.forEach(function(pr){
-          var kids=S.tasks.filter(function(t){return t.proj===pr.id;});
+          var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat;});
           var po=openGrp['p'+pr.id]!==false;
           var pd=subFlat(pr.sub,[]);
           h+='<div class="grp-row proj" style="border-left-color:'+sp.color+'" data-proj="'+pr.id+'">'+
@@ -350,7 +350,7 @@ function treeInCol(){
   var h='';
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
-    var tasks=S.tasks.filter(function(t){return t.sid===sp.id;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
+    var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat;}).filter(function(t){return !(sp.id==='s9'&&t.state==='done');});
     var n=grps.length+tasks.length;
     var o=openSph[sp.id]!==false;
     h+='<div class="sphere-plate'+(sp.light?' light':'')+'" style="background:'+sp.color+';'+(sp.light?'color:#1f1f1f;':'')+'" data-sph="'+sp.id+'">'+
@@ -358,7 +358,7 @@ function treeInCol(){
     if(!o)return;
     h+='<div class="lvl1">';
     grps.forEach(function(g){
-      var gt=S.tasks.filter(function(t){return t.gid===g.id;});
+      var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat;});
       var go=openGrp[g.id]!==false;
       h+='<div class="grp-row" style="border-left-color:'+sp.color+'" data-grp="'+g.id+'">'+
          '<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
@@ -366,7 +366,7 @@ function treeInCol(){
       if(go){
         h+='<div class="lvl2">';
         S.projects.filter(function(p){return p.gid===g.id;}).forEach(function(pr){
-          var kids=S.tasks.filter(function(t){return t.proj===pr.id;});
+          var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat;});
           var po=openGrp['p'+pr.id]!==false;
           h+='<div class="grp-row proj" style="border-left-color:'+sp.color+'" data-proj="'+pr.id+'">'+
              '<span class="projtri">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
@@ -388,7 +388,7 @@ function treeInCol(){
     h+='</div>';
   });
   /* дела без сферы — внизу, чтобы не терялись */
-  var noSph=S.tasks.filter(function(t){return !t.sid||!sphere(t.sid);});
+  var noSph=S.tasks.filter(function(t){return !t.repeat&&(!t.sid||!sphere(t.sid));});
   if(noSph.length){
     var oo=openSph['__none']!==false;
     h+='<div class="sphere-plate'+(oo?'':' x')+'" style="background:#9aa7ad" data-sph="__none">'+
@@ -447,7 +447,7 @@ function regRow(r){
   var rep=repLabel(r)||'';
   return '<div class="task-row" style="--mk:'+sp.color+'" data-reg="'+r.id+'">'+
     '<span class="ttl">'+(r.icon?'⟳ ':'⟳ ')+esc(r.title)+'</span>'+
-    '<span class="dl dlok" style="margin-left:auto">'+rep+'</span></div>';
+    '<span style="margin-left:auto;font-size:11px;color:var(--mut)">'+rep+'</span></div>';
 }
 function repLabel(r){
   var p=r.period||{};
