@@ -99,7 +99,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №115</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
+<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №116</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -735,6 +735,7 @@ try{['ball','dogbark'].forEach(function(n){setTimeout(function(){if(!__sndPool[n
 
 function render(){
   renderNav();
+  try{if(S.regs&&S.regs.length&&!S.wkFix){S.regs.forEach(function(r){if(r.period&&r.period.k==='week'&&r.period.days&&r.period.days.length){r.period.days=r.period.days.map(function(d){return (d+6)%7;});}});S.wkFix=1;save();}}catch(e){}
   try{regMaterialize();}catch(e){}
   try{hideUndo();}catch(e){}
   setupPull();
@@ -1066,7 +1067,7 @@ function regExtraHtml(p){
   p=p||{};
   var nm=['пн','вт','ср','чт','пт','сб','вс'];
   if(p.k==='days')return '<input id="rgN" type="number" min="2" max="10" value="'+(p.n||2)+'" style="width:90px;height:38px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px" placeholder="N"> <span style="font-size:12px;color:var(--mut)">раз в день</span>';
-  if(p.k==='week')return '<div style="display:flex;gap:4px;flex-wrap:wrap">'+nm.map(function(x,i){var d=(i+1)%7;var on=(p.days||[]).indexOf(d)>=0;return '<button type="button" data-rgd="'+d+'" style="height:34px;padding:0 10px;border-radius:10px;border:1.5px solid '+(on?'var(--acc)':'var(--line)')+';background:'+(on?'var(--acc)':'#fff')+';color:'+(on?'#fff':'var(--ink)')+';font-weight:700;font-size:12px">'+x+'</button>';}).join('')+'</div>';
+  if(p.k==='week')return '<div style="display:flex;gap:4px;flex-wrap:wrap">'+nm.map(function(x,i){var d=i;var on=(p.days||[]).indexOf(d)>=0;return '<button type="button" data-rgd="'+d+'" style="height:34px;padding:0 10px;border-radius:10px;border:1.5px solid '+(on?'var(--acc)':'var(--line)')+';background:'+(on?'var(--acc)':'#fff')+';color:'+(on?'#fff':'var(--ink)')+';font-weight:700;font-size:12px">'+x+'</button>';}).join('')+'</div>';
   if(p.k==='month')return '<input id="rgDay" type="number" min="1" max="31" value="'+(p.day||1)+'" style="width:90px;height:38px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px"> <span style="font-size:12px;color:var(--mut)">число месяца</span>';
   if(p.k==='ndays')return '<input id="rgN" type="number" min="2" max="365" value="'+(p.n||3)+'" style="width:90px;height:38px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px"> <span style="font-size:12px;color:var(--mut)">дней</span>';
   if(p.k==='year')return '<input id="rgDate" type="date" value="'+(p.date||'')+'" style="height:38px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px">';
