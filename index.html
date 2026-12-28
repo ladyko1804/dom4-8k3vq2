@@ -35,12 +35,12 @@ html,body{margin:0;padding:0}
 
 .kboard{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .kcols{display:flex;gap:10px;align-items:flex-start}
-.kcol{flex:0 0 calc(100vw - 12px);max-width:520px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px}
+.kcol{flex:0 0 calc(100vw - 12px);max-width:520px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;height:calc(100vh - 190px);min-height:420px}
 .kcol[data-kcol="all"]{padding:4px}
 .khead{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;margin-bottom:6px;position:relative}
 .khead .kcnt{position:absolute;right:2px;top:0}
 .kcnt{background:var(--acc-soft);border-radius:99px;padding:1px 8px;font-size:11px}
-.klist{display:flex;flex-direction:column;gap:8px}
+.klist{overflow:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
 .kcard.pulling{opacity:1;box-shadow:0 12px 26px rgba(0,0,0,.25);position:relative;z-index:9;transform-origin:center}
 .kcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px}
 .ktitle{font-size:14px;font-weight:650}
@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topDate"></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №131</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topDate"></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №134</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -505,8 +505,9 @@ function kanHtml(){
   cols.forEach(function(c){
     var cnt=(c.items?c.items.length:0);
     var headName=(c.k==='today'?'':c.name);
-    h+='<section class="kcol" data-kcol="'+c.k+'"><div class="khead"><b>'+headName+'</b>'+(c.items?'<span class="kcnt">'+cnt+'</span>':'')+'</div>';
+    h+='<div class="kwrap">';
     if(c.k!=='all')h+=fltBar(c.k);
+    h+='<section class="kcol" data-kcol="'+c.k+'"><div class="khead"><b>'+headName+'</b>'+(c.items?'<span class="kcnt">'+cnt+'</span>':'')+'</div>';
     h+='<div class="klist">';
     if(c.k==='all'){
       h+=treeInCol();
@@ -538,7 +539,7 @@ function kanHtml(){
            '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div></div>';
       });
     }
-    h+='</div><button class="kadd" data-kadd="'+c.k+'">+</button></section>';
+    h+='</div><button class="kadd" data-kadd="'+c.k+'">+</button></section></div>';
   });
   h+='</div></div>';
   return h;
@@ -1244,11 +1245,11 @@ document.addEventListener('click',function(ev){
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
 <style>
-.kcol .fbar{display:flex;gap:4px;margin:2px 0 8px}
-.kcol .fbtn{flex:0 0 40px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:6px;padding:0;cursor:pointer}
-.kcol .fbtn svg{width:19px;height:19px;display:block}
-.kcol .fbtn.on{background:#9be86b;border-color:#2c6b2f;color:#1d4d20}
-.kcol .fbtn.freset{background:#fff}
+.kwrap .fbar{display:flex;gap:4px;margin:2px 0 8px}
+.kwrap .fbtn{flex:0 0 40px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:6px;padding:0;cursor:pointer}
+.kwrap .fbtn svg{width:19px;height:19px;display:block}
+.kwrap .fbtn.on{background:#9be86b;border-color:#2c6b2f;color:#1d4d20}
+.kwrap .fbtn.freset{background:#fff}
 .wrads{display:flex;flex-direction:column}
 .wrad{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
 .wrad .rd{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
@@ -1370,3 +1371,8 @@ body[data-hidebrand="1"] #topDate{display:block}
 </style>
 
 
+
+<style>
+.kwrap{flex:0 0 calc(100vw - 12px);max-width:520px;display:flex;flex-direction:column}
+.kwrap .kcol{flex:1}
+</style>
