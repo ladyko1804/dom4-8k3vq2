@@ -37,7 +37,8 @@ html,body{margin:0;padding:0}
 .kcols{display:flex;gap:10px;align-items:flex-start}
 .kcol{flex:0 0 calc(100vw - 12px);max-width:520px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px}
 .kcol[data-kcol="all"]{padding:4px}
-.khead{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;margin-bottom:6px}
+.khead{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;margin-bottom:6px;position:relative}
+.khead .kcnt{position:absolute;right:2px;top:0}
 .kcnt{background:var(--acc-soft);border-radius:99px;padding:1px 8px;font-size:11px}
 .klist{display:flex;flex-direction:column;gap:8px}
 .kcard.pulling{opacity:1;box-shadow:0 12px 26px rgba(0,0,0,.25);position:relative;z-index:9;transform-origin:center}
@@ -99,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №128</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topDate"></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №131</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -233,7 +234,7 @@ function fromDoing(t){var p={sheet:t.sheet,state:t.state,startAt:t.startAt};t.sh
 function fromDone(t){var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};t.sheet='doing';t.state='run';t.doneAt=null;t.startAt=t.startAt||Date.now();logMove(t,'done','doing');pushUndo(t,p);}
 function sheetOf(t){return t.sheet||'all';}
 function renderNav(){
-  try{document.body.setAttribute('data-hidebrand',(tab==='today'||tab==='doing'||tab==='done')?'1':'0');}catch(e){}
+  try{document.body.setAttribute('data-hidebrand',(tab==='today'||tab==='doing'||tab==='done')?'1':'0');var td=document.getElementById('topDate');if(td){var dd=new Date(Date.now()-4*3600*1000);var pz=function(n){return (n<10?'0':'')+n;};td.textContent=pz(dd.getDate())+'.'+pz(dd.getMonth()+1);}}catch(e){}
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-tab')===tab?'on':'');
   var ib=document.getElementById('inboxBtn');if(ib)ib.className=(tab==='inbox'?'on':'');
@@ -458,12 +459,19 @@ var FS_TIME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 var FS_SPHERE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 12V3.2M12 12l-7.6 4.4"/></svg>';
 var FS_PLACE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 var FS_MATRIX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5v17M3.5 12h17"/><path d="M5.3 5.3h6.2v6.2H5.3z" fill="currentColor" stroke="none"/></svg>';
+var FS_STEPS='<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.2l3.2 3.2 6-6.4" stroke="#3ea01f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var FS_ALARM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.2"/><path d="M12 9.6V13l2.4 1.6"/><path d="M5 4.6 3 6.4M19 4.6 21 6.4"/><path d="M4.2 19.2l1.6-1.6M19.8 19.2l-1.6-1.6"/></svg>';
+var FS_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></svg>';
+var FS_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 var FS_RESET='<svg viewBox="0 0 24 24" fill="none" stroke="#e0392f" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 var filters={time:'',sphere:'',place:'',eis:''};
 function fltBar(k){
   var h='<div class="fbar">'
    +'<button class="fbtn'+(filters.time?' on':'')+'" data-fo="time" title="Время">'+FS_TIME+'</button>'
    +'<button class="fbtn'+(filters.eis?' on':'')+'" data-fo="eis" title="Матрица">'+FS_MATRIX+'</button>'
+   +'<button class="fbtn" data-fsteps="1" title="Шаги дела">'+FS_STEPS+'</button>'
+   +'<button class="fbtn" data-falarm="1" title="Будильник">'+FS_ALARM+'</button>'
+   +'<button class="fbtn" data-fstar="1" title="Главное">'+FS_STAR+'</button>'
    +'<button class="fbtn freset" data-fo="all" title="Сброс">'+FS_RESET+'</button>'
    +'</div>';
   return h;
@@ -490,23 +498,27 @@ function fltSheet(mode,data){
   return h;
 }
 
+function todayDateLabel(){var d=new Date(Date.now()-4*3600*1000);var p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'.'+p(d.getMonth()+1);}
 function kanHtml(){
   var cols=kanCols(),h='';
   h+='<div class="kboard"><div class="kcols">';
   cols.forEach(function(c){
     var cnt=(c.items?c.items.length:0);
-    h+='<section class="kcol" data-kcol="'+c.k+'"><div class="khead"><b>'+c.name+'</b>'+(c.items?'<span class="kcnt">'+cnt+'</span>':'')+'</div><div class="klist">';
+    var headName=(c.k==='today'?'':c.name);
+    h+='<section class="kcol" data-kcol="'+c.k+'"><div class="khead"><b>'+headName+'</b>'+(c.items?'<span class="kcnt">'+cnt+'</span>':'')+'</div>';
+    if(c.k!=='all')h+=fltBar(c.k);
+    h+='<div class="klist">';
     if(c.k==='all'){
       h+=treeInCol();
     }else if(c.k==='done'){
-      h+=fltBar(c.k);
+      
       c.items.filter(fltOk).forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
         h+='<div class="kcard" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'"><div class="ktitle">'+
            '<span style="color:#5ec27f;font-weight:800">✓ </span>'+esc(t.title)+(t.fact?'<span class="kfact">'+t.fact+' мин</span>':'')+'</div></div>';
       });
     }else if(c.k==='run'){
-      h+=fltBar(c.k);
+      
       c.items.filter(fltOk).forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
         h+='<div class="kcard krun" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'"><div class="ktitle">'+esc(t.title)+'</div>'+
@@ -515,7 +527,7 @@ function kanHtml(){
            '<button class="tbtn stop" data-finish="'+t.id+'">■</button></div></div>';
       });
     }else{
-      h+=fltBar(c.k);
+      
       c.items.filter(fltOk).forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
         var dl=dlLabel(t)||'';
@@ -1222,12 +1234,18 @@ function openHMenu(){
   setTimeout(function(){document.addEventListener('click',function h(e){if(!d.contains(e.target)&&e.target.id!=='menuBtn'){if(d.parentNode)d.parentNode.removeChild(d);document.removeEventListener('click',h);}});},0);
 }
 
+
+document.addEventListener('click',function(ev){
+  if(ev.target.closest&&ev.target.closest('[data-fsteps]')){var t1=document.querySelector('.kcol[data-kcol="today"] .kcard');if(t1){openQuick(t1.getAttribute('data-task'));}return;}
+  if(ev.target.closest&&ev.target.closest('[data-falarm]')){toast('Будильник пока в Часах');return;}
+  if(ev.target.closest&&ev.target.closest('[data-fstar]')){toast('Главное');return;}
+},false);
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
 <style>
 .kcol .fbar{display:flex;gap:4px;margin:2px 0 8px}
-.kcol .fbtn{flex:1;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:10px;padding:0;cursor:pointer}
+.kcol .fbtn{flex:0 0 40px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:6px;padding:0;cursor:pointer}
 .kcol .fbtn svg{width:19px;height:19px;display:block}
 .kcol .fbtn.on{background:#9be86b;border-color:#2c6b2f;color:#1d4d20}
 .kcol .fbtn.freset{background:#fff}
@@ -1239,8 +1257,11 @@ function openHMenu(){
 </style>
 
 <style>
+body[data-hidebrand="1"] .brand{display:none}
 body[data-hidebrand="1"] .brand .hbtns{display:none}
 body[data-hidebrand="1"] .brand .ver{display:none}
+#topDate{display:none;font-size:20px;font-weight:800;color:var(--ink);align-self:center}
+body[data-hidebrand="1"] #topDate{display:block}
 </style>
 </body>
 </html>
