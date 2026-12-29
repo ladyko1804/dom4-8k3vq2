@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №141</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №142</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -467,6 +467,7 @@ var FS_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 var FS_REG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.4h-4.4"/></svg>';
 var FS_RESET='<svg viewBox="0 0 24 24" fill="none" stroke="#e0392f" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 var filters={time:'',sphere:'',place:'',eis:'',reg:0};
+try{sessionStorage.removeItem('dom4_filters');}catch(e){}
 function fltBar(k){
   var h='<div class="fbar">'
    +'<button class="fbtn'+(filters.reg?' on':'')+'" data-freg="1" title="Регулярные" style="'+(filters.reg?'':'')+'">'+FS_REG+'</button>'
@@ -1267,8 +1268,8 @@ document.addEventListener('click',function(ev){
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
 <style>
 .fbar{display:flex;gap:4px;margin:0}
-.fbtn{flex:0 0 40px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:6px;padding:0;cursor:pointer}
-.fbtn svg{width:19px;height:19px;display:block}
+.fbtn{flex:1 1 0;min-width:0;max-width:40px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:6px;padding:0;cursor:pointer}
+.fbtn svg{width:17px;height:17px;display:block}
 .fbtn.on{background:#b6fb07;border-color:#4a7a00;color:#20350a}
 .fbtn.freset{background:#fff}
 .wrads{display:flex;flex-direction:column}
