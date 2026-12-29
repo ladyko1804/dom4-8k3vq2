@@ -294,6 +294,7 @@ body[data-hidebrand="1"] #topDate{font-size:17px;white-space:nowrap}
 
 <style>
 body[data-tab="cal"] .hbtns{margin-left:0 !important;gap:6px !important}
+body[data-tab="cal"] .hbtns::after{content:none}
 body[data-tab="cal"] .hbtns #inboxBtn,
 body[data-tab="cal"] .hbtns #reloadBtn,
 body[data-tab="cal"] .hbtns #copyBtn,
@@ -302,7 +303,7 @@ body[data-tab="cal"] .hbtns #saveBtn,
 body[data-tab="cal"] .hbtns #anBtn{display:inline-flex !important;width:36px !important;height:36px !important;min-width:36px;font-size:18px !important;border-radius:12px !important}
 body[data-tab="cal"] .hbtns #inboxBtn,
 body[data-tab="cal"] .hbtns #reloadBtn{display:none !important}
-body[data-tab="cal"] .hbtns .hbempty{display:none !important}
+
 body[data-tab="cal"] .ver{display:none !important}
 </style>
 
@@ -344,9 +345,61 @@ body[data-tab="cal"] .ver{display:none !important}
 .krow{align-items:flex-start}
 .krow .sq{margin-top:1px}
 </style>
+
+<style>
+body[data-tab="cal"] .hbtns{margin-left:0 !important}
+body[data-tab="cal"] .hbtns .hbempty{display:none !important}
+/* колонки ниже */
+#kwrap,.kcols{margin-top:10px !important}
+</style>
+
+<style>
+body[data-tab="cal"] .brand{justify-content:flex-start !important}
+body[data-tab="cal"] .brand .hbtns{margin-left:0 !important;justify-content:flex-start !important}
+/* колонки ниже (опустить) */
+.kcols{padding-top:12px !important}
+</style>
+
+<style>
+body{overflow-x:hidden !important}
+#topRow,.brand{position:sticky;top:0;z-index:60}
+.kcols{overflow:hidden !important}
+</style>
+
+<style>
+.hbfiller{display:none !important}
+body[data-tab="cal"] .hbtns .hbfiller{display:inline-flex !important;visibility:hidden;width:34px;height:34px;min-width:34px;border-radius:11px;border:1.5px solid var(--line);background:#fff}
+</style>
+
+<style>
+/* «всё закрепить»: страница не прокручивается */
+body{overflow:hidden !important;height:100vh !important;width:100%;padding:0 !important}
+.logoWrap{position:relative;width:70.6px;min-width:70.6px;flex:0 0 70.6px;display:inline-block;height:36px}
+html{overflow:hidden !important}
+#topRow,.brand{position:relative !important;z-index:60}
+/* колонки ниже */
+.kcols{padding-top:14px !important}
+</style>
+
+<style>
+.brand .hbtns button{width:34px !important;height:34px !important;min-width:34px;font-size:17px !important}
+.brand .hbtns{gap:5px !important}
+.brand .ver{font-size:11px !important;line-height:12px}
+.brand{align-items:flex-end !important;gap:4px !important;padding:0 4px !important}
+body[data-tab="cal"] .brand .hbtns button{width:34px !important;height:34px !important;min-width:34px;font-size:17px !important}
+body[data-tab="cal"] .hbtns .hbfiller{width:34px !important;height:34px !important;min-width:34px}
+</style>
+
+<style>
+.hbtns button.hbempty{width:16px !important;min-width:16px !important;background:transparent !important;border:0 !important}
+.brand .hbtns{gap:4px !important}
+.brand .hbtns button{width:32px !important;height:32px !important;min-width:32px;font-size:16px !important;border-radius:10px !important}
+.brand .logoWrap{width:64px !important;flex:0 0 64px !important}
+.brand .ver{font-size:10px !important;line-height:11px !important}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №227</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №238</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -959,7 +1012,7 @@ function calHtml(){
     var k=dayKeyOf(calY,calM,dd);
     var n=S.tasks.filter(function(t){return t.deadline===k&&t.state!=='done';}).length;
     var today=(k===todayKey());
-    h2+='<div data-calday="'+k+'" style="background:'+(today?'#b6fb07':'#fff')+';border-radius:10px;min-height:64px;padding:6px 4px;font-size:13px;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center">'+dd+(n?'<div style="font-size:11px;color:'+(today?'#1f3a00':'var(--bad)')+';font-weight:700;margin-top:2px">'+n+'</div>':'')+'</div>';
+    h2+='<div data-calday="'+k+'" style="background:'+(today?'#b6fb07':'#fff')+';border-radius:10px;min-height:64px;padding:6px 4px;font-size:13px;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center">'+dd+(n?'<div style="font-size:11px;color:'+(today?'#1f3a00':(k<todayKey()?'#555b5e':'var(--bad)'))+';font-weight:700;margin-top:2px">'+n+'</div>':'')+'</div>';
   }
   h2+='</div>';
   h+=h2;
