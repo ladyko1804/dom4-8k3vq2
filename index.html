@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №166</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №169</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -413,6 +413,12 @@ function treeInCol(){
        '<span class="chev">'+(o?'▾':'▸')+'</span>'+esc(sp.name)+(n?'<span class="scnt">'+n+'</span>':'')+'</div>';
     if(!o)return;
     h+='<div class="lvl1">';
+    if(sp.id==='s9'){
+      tasks.forEach(function(t){h+=taskRow(t,sp);});
+      h+='<button class="plusx" data-newsku="1" style="color:#1f1f1f">+</button>';
+      h+='</div>';
+      return;
+    }
     grps.forEach(function(g){
       var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
       var go=openGrp[g.id]!==false;
@@ -866,7 +872,7 @@ function render(){
   else {
     var keepY=window.scrollY;
     m.innerHTML=kanHtml();try{moveBarToTop();}catch(e){}
-    if(window.__keepScroll){window.scrollTo(0,keepY);window.__keepScroll=false;}
+    if(window.__keepScroll){window.scrollTo(0,keepY);window.__keepScroll=false;if(typeof window.__keepLeft==='number'){var kb=document.querySelector('.kboard');if(kb)kb.scrollLeft=window.__keepLeft;window.__keepLeft=null;}}
     else scrollToCol(tab);
     try{moveBarToTop();}catch(e){}
   }
@@ -1054,7 +1060,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   if(tr&&!ev.target.closest('.tbtn')){
     var ttid=tr.getAttribute('data-task');var tt3=byId(ttid);
     if(filters.ck){openSubsModal(ttid);return;}
-    if(tt3&&tt3.sub&&tt3.sub.length){openSubs[ttid]=(openSubs[ttid]===true)?false:true;window.__keepScroll=true;window.__colLock=true;render();setTimeout(function(){window.__colLock=false;},80);return;}
+    if(tt3&&tt3.sub&&tt3.sub.length){openSubs[ttid]=(openSubs[ttid]===true)?false:true;window.__keepScroll=true;var _kb=document.querySelector('.kboard');window.__keepLeft=_kb?_kb.scrollLeft:0;window.__colLock=true;render();setTimeout(function(){window.__colLock=false;},600);return;}
     openQuick(ttid);return;}
 });
 function openSpherePick(t){
@@ -1380,6 +1386,11 @@ document.addEventListener('click',function(ev){
 document.addEventListener('click',function(ev){
   var ra=ev.target.closest?ev.target.closest('[data-regall]'):null;
   if(ra){S.regAllOpen=(S.regAllOpen===true)?false:true;if(S.regAllOpen)openSph['__reg']=true;save();render();return;}
+},false);
+
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('[data-newsku]'):null;
+  if(b){var nm=prompt('Что купить');if(nm&&nm.trim()){S.tasks.push({id:uid(),title:nm.trim(),sheet:'all',sid:'s9',created:Date.now()});save();render();}return;}
 },false);
 </script>
 
