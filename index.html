@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №158</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №161</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -585,7 +585,8 @@ function kanHtml(){
         h+='<div class="kcard" data-task="'+t.id+'">'+
            '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+'">'+(t.repeat?'⟳':'')+'</span>'+
            '<span class="ktitle">'+esc(t.title)+'</span>'+(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+'</div>'+
-           '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div></div>';
+           '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div>'+
+           (t.sub&&t.sub.length?('<div class="rsubs">'+t.sub.map(function(sx){return '<label class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0 4px 28px;font-size:13px"><input type="checkbox" data-subdone="'+sx.id+'"'+(sx.done?' checked':'')+'> <span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></label>';}).join('')+'</div>'):'')+'</div>';
       });
     }
     h+='</div><button class="kadd" data-kadd="'+c.k+'">+</button></section></div>';
@@ -596,7 +597,7 @@ function kanHtml(){
 function hideUndo(){var el=document.getElementById('undoBar');if(el)el.style.display='none';}
 var __colLock=false;
 function syncTabFromScroll(){
-  if(__colLock)return;
+  if(__colLock||window.__colLock)return;
   var b=document.querySelector('.kboard');if(!b)return;
   var cols=[].slice.call(b.querySelectorAll('.kcol'));
   if(!cols.length)return;
@@ -1033,8 +1034,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var tr=ev.target.closest?ev.target.closest('[data-task]'):null;
   if(tr&&!ev.target.closest('.tbtn')){
     var ttid=tr.getAttribute('data-task');var tt3=byId(ttid);
-    if(filters.ck){openSubsModal(ttid);return;}
-    if(tt3&&tt3.sub&&tt3.sub.length){openSubs[ttid]=!openSubs[ttid];window.__keepScroll=true;render();return;}
+    if(filters.ck||(tt3&&tt3.sub&&tt3.sub.length)){openSubsModal(ttid);return;}
     openQuick(ttid);return;}
 });
 function openSpherePick(t){
