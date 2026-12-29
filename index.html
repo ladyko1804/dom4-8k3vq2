@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №169</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №172</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -522,18 +522,18 @@ var FS_ALARM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 var FS_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></svg>';
 var FS_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 var FS_REG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.4h-4.4"/></svg>';
-var FS_RESET='<svg viewBox="0 0 24 24" fill="none" stroke="#e0392f" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+var FS_RESET='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h12v9.5L11 19v2.5H8V19l-4.5-4.5z"/><path d="M16.5 11.5l5 5M21.5 11.5l-5 5" stroke-width="2.8"/></svg>';
 var filters={time:'',sphere:'',place:'',eis:'',reg:0,ck:0};
 try{sessionStorage.removeItem('dom4_filters');}catch(e){}
 function fltBar(k){
   var h='<div class="fbar">'
    +'<button class="fbtn'+(filters.reg?' on':'')+'" data-freg="1" title="Регулярные" style="'+(filters.reg?'':'')+'">'+FS_REG+'</button>'
    +'<button class="fbtn'+(filters.sphere?' on':'')+'" data-fo="sphere" title="Сфера">'+FS_SPHERE+'</button>'
-   +'<button class="fbtn freset" data-fo="all" title="Сброс">'+FS_RESET+'</button>'
    +'<button class="fbtn'+(filters.eis?' on':'')+'" data-fo="eis" title="Матрица">'+FS_MATRIX+'</button>'
    +'<button class="fbtn'+(filters.ck?' on':'')+'" data-fsteps="1" title="Шаги дела">'+FS_STEPS+'</button>'
    +'<button class="fbtn" data-falarm="1" title="Будильник">'+FS_ALARM+'</button>'
    +'<button class="fbtn" data-fstar="1" title="Главное">'+FS_STAR+'</button>'
+   +'<button class="fbtn freset" data-fo="all" title="Сброс">'+FS_RESET+'</button>'
    +'</div>';
   return h;
 }
@@ -1400,7 +1400,7 @@ document.addEventListener('click',function(ev){
 .fbtn{flex:1 1 0;min-width:0;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #2b6a72;background:#3f8c94;color:#fff;border-radius:6px;padding:0;cursor:pointer}
 .fbtn svg{width:17px;height:17px;display:block}
 .fbtn.on{background:#b6fb07;border-color:#4a7a00;color:#20350a}
-.fbtn.freset{background:#fff}
+.fbtn.freset{background:#fff;color:#2b6a72}
 .wrads{display:flex;flex-direction:column}
 .wrad{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
 .wrad .rd{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
