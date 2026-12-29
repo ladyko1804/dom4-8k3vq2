@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №155</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №156</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -631,7 +631,7 @@ function calHtml(){
     h+='<div style="margin-top:10px"><b>'+calSel.split('-').reverse().join('.')+'</b></div>';
     if(!list.length)h+='<div class="empty">На этот день сроков нет.</div>';
     list.forEach(function(t){h+=taskRow(t,sphere(t.sid)||{color:'#ccc'});});
-    h+='<div class="caladd" style="margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff">'+
+    if(!hideCalForm)h+='<div class="caladd" style="margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff">'+
        '<input id="calTitle" placeholder="Название дела" style="width:100%;height:40px;border-radius:10px;border:1.5px solid var(--line);padding:0 10px;font-size:14px">'+
        '<div id="calSph" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+
        S.spheres.map(function(sp){return '<button type="button" data-calsph="'+sp.id+'" style="height:32px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:12px">'+esc(sp.name)+'</button>';}).join('')+
@@ -987,7 +987,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var cb=ev.target.closest?ev.target.closest('[data-cal]'):null;
   if(cb){var dir=parseInt(cb.getAttribute('data-cal'),10);calM+=dir;if(calM<0){calM=11;calY--;}if(calM>11){calM=0;calY++;}render();return;}
   var cd=ev.target.closest?ev.target.closest('[data-calday]'):null;
-  if(cd){calSel=cd.getAttribute('data-calday');render();return;}
+  if(cd){calSel=cd.getAttribute('data-calday');hideCalForm=false;render();return;}
   var pb=ev.target.closest?ev.target.closest('[data-pause]'):null;
   if(pb){var t=byId(pb.getAttribute('data-pause'));if(t){t.accMs=taskElapsed(t);t.startAt=t.startAt?null:Date.now();save();render();}return;}
   var fb=ev.target.closest?ev.target.closest('[data-finish]'):null;
@@ -1338,7 +1338,7 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='topDate'){try{restartDay();}catch(e){}return;}
 },false);
 
-var calSphPick='';
+var calSphPick='',hideCalForm=false;
 document.addEventListener('click',function(ev){
   var cs=ev.target.closest?ev.target.closest('[data-calsph]'):null;
   if(cs){calSphPick=cs.getAttribute('data-calsph');
@@ -1348,7 +1348,7 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='calAdd'){
     var inp=document.getElementById('calTitle');var v=(inp&&inp.value||'').trim();if(!v)return;
     var nt={id:uid(),sid:calSphPick||'',title:v,sheet:'all',deadline:calSel,state:'new',created:Date.now()};
-    S.tasks.push(nt);save();calSphPick='';render();try{toast('Дело добавлено');}catch(e){}
+    S.tasks.push(nt);save();calSphPick='';hideCalForm=true;render();try{toast('Дело добавлено');}catch(e){}
     return;}
 },false);
 </script>
