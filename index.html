@@ -131,9 +131,17 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 .kcol[data-kcol="all"] .tbody>*::before{content:'';display:block;position:absolute;left:-12px;top:50%;width:12px;height:1.6px;background:#bccaca;z-index:2}
 .kcol[data-kcol="all"] .tbody>*::after{content:none}
 </style>
+<style>
+/* кнопки шапки: на «Все дела» только Инбокс и Обновить */
+body[data-tab]:not([data-tab="cal"]) .hbtns #copyBtn,
+body[data-tab]:not([data-tab="cal"]) .hbtns #loadBtn,
+body[data-tab]:not([data-tab="cal"]) .hbtns #saveBtn,
+body[data-tab]:not([data-tab="cal"]) .hbtns #anBtn{display:none}
+body[data-hidebrand="1"] #inboxBtn,body[data-hidebrand="1"] #reloadBtn{display:inline-flex !important}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №194</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №195</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -318,6 +326,7 @@ function fromDoing(t){var p={sheet:t.sheet,state:t.state,startAt:t.startAt};t.sh
 function fromDone(t){var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};t.sheet='doing';t.state='run';t.doneAt=null;t.startAt=t.startAt||Date.now();logMove(t,'done','doing');pushUndo(t,p);}
 function sheetOf(t){return t.sheet||'all';}
 function renderNav(){
+  try{document.body.setAttribute('data-tab',tab);}catch(e){}
   try{document.body.setAttribute('data-hidebrand',(tab==='today'||tab==='doing'||tab==='done')?'1':'0');var td=document.getElementById('topDate');if(td){var dd=new Date(Date.now()-4*3600*1000);var pz=function(n){return (n<10?'0':'')+n;};td.textContent=pz(dd.getDate())+'.'+pz(dd.getMonth()+1);}}catch(e){}
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-tab')===tab?'on':'');
