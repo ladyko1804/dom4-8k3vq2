@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №137</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №138</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -181,11 +181,10 @@ function rollDay(){
       S.archive[S.day]={done:done,undone:undone};
     }
     /* новый день: Сегодня / Делаю / Сделано очищаются; сделанное остаётся отмеченным в дереве */
-    S.tasks=S.tasks.filter(function(t){
-      if(t.extra){return false;} /* разовые дела из Сегодня не переносятся */
+    S.tasks.forEach(function(t){
+      if(t.extra){t.sheet='today';t.day=null;return;} /* незапланированные остаются в Сегодня */
       if(t.sheet==='done'){t.sheet='all';t.keepDone=true;}
       else if(t.sheet==='today'||t.sheet==='doing'){t.sheet='all';t.day=null;}
-      return true;
     });
     S.day=tk;
     regMaterialize();
