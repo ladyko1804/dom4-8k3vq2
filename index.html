@@ -414,9 +414,37 @@ body[data-hidebrand="1"] #topRow{justify-content:flex-start}
 .kcol[data-kcol="all"] .trow.srow .ttl::before{font-size:11px}
 .kcol[data-kcol="all"] .trow.tplus .ttl::before{content:none}
 </style>
+
+<style>
+/* календарь: сетка ровно по ширине экрана */
+.calgrid,.cal-grid,[data-calgrid]{grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:4px !important;width:100% !important;box-sizing:border-box !important}
+.calgrid>*, .cal-grid>*{min-width:0 !important;box-sizing:border-box !important}
+body{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+/* все колонки одинаковой ширины и не выезжают */
+.kwraps,.kcols>.kwrap{width:calc(100vw - 12px) !important;max-width:calc(100vw - 12px) !important;flex:0 0 calc(100vw - 12px) !important}
+.kcol{width:100% !important}
+.kcols{padding:0 6px !important;gap:12px !important}
+.kboard{padding:0 !important}
+.kwraps .kcol,.kwrap .kcol{width:100% !important}
+</style>
+
+<style>
+.calbox{margin:0 2px}
+.calbox .tbtn{width:34px;height:34px;border-radius:10px}
+.calbox [data-calday]{border-radius:8px;min-height:56px}
+</style>
+
+<style>
+/* выравнивание колонок: одинаковая высота и отступы */
+.kboard{scroll-padding:0 6px !important}
+.kcols{gap:12px !important;padding:0 6px !important;box-sizing:border-box !important}
+.kwrap{flex:0 0 calc(100vw - 12px) !important;width:calc(100vw - 12px) !important;max-width:calc(100vw - 12px) !important;box-sizing:border-box !important}
+.kcol{width:100% !important;box-sizing:border-box !important}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №242</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №246</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -1024,17 +1052,17 @@ function scrollToCol(tabName){
   setTimeout(function(){__colLock=false;window.__noSync=false;},700);
 }
 function calHtml(){
-  var h='';
+  var h='<div class="calbox" style="max-width:100%;padding:0 2px;box-sizing:border-box">';
   h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><button class="tbtn" data-cal="-1">‹</button><b style="flex:1;text-align:center">'+MONN[calM]+' '+calY+'</b><button class="tbtn" data-cal="1">›</button></div>';
-  h+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;color:var(--mut);text-align:center">'+['пн','вт','ср','чт','пт','сб','вс'].map(function(w){return '<div>'+w+'</div>';}).join('')+'</div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mut);text-align:center">'+['пн','вт','ср','чт','пт','сб','вс'].map(function(w){return '<div>'+w+'</div>';}).join('')+'</div>';
   var first=new Date(calY,calM,1),off=(first.getDay()+6)%7,days=new Date(calY,calM+1,0).getDate();
-  var h2='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px">';
+  var h2='<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:4px">';
   for(var i=0;i<off;i++)h2+='<div></div>';
   for(var dd=1;dd<=days;dd++){
     var k=dayKeyOf(calY,calM,dd);
     var n=S.tasks.filter(function(t){return t.deadline===k&&t.state!=='done';}).length;
     var today=(k===todayKey());
-    h2+='<div data-calday="'+k+'" style="background:'+(today?'#b6fb07':'#fff')+';border-radius:10px;min-height:64px;padding:6px 4px;font-size:13px;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center">'+dd+(n?'<div style="font-size:11px;color:'+(today?'#1f3a00':(k<todayKey()?'#555b5e':'var(--bad)'))+';font-weight:700;margin-top:2px">'+n+'</div>':'')+'</div>';
+    h2+='<div data-calday="'+k+'" style="background:'+(today?'#b6fb07':'#fff')+';border-radius:10px;min-height:64px;padding:6px 2px;font-size:12px;min-width:0;overflow:hidden;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center">'+dd+(n?'<div style="font-size:11px;color:'+(today?'#1f3a00':(k<todayKey()?'#555b5e':'var(--bad)'))+';font-weight:700;margin-top:2px">'+n+'</div>':'')+'</div>';
   }
   h2+='</div>';
   h+=h2;
@@ -1052,6 +1080,7 @@ function calHtml(){
        '</div>';
   }
   return h;
+  h+='</div>';
 }
 function donut(parts,size){
   size=size||120;var tot=parts.reduce(function(a,x){return a+x.v;},0)||1;
