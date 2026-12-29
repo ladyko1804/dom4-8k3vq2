@@ -133,7 +133,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №191</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №192</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -716,9 +716,9 @@ function scrollToCol(tabName){
   var k=tabName==='all'?'all':(tabName==='today'?'today':(tabName==='doing'?'run':'done'));
   var b=document.querySelector('.kboard');var c=document.querySelector('.kcol[data-kcol="'+k+'"]');
   if(!b||!c)return;
-  __colLock=true;
+  __colLock=true;window.__noSync=true;
   setTimeout(function(){b.scrollLeft=c.offsetLeft-10;c.scrollTop=0;var mEl=document.getElementById('main');if(mEl)mEl.scrollTop=0;window.scrollTo(0,0);},30);
-  setTimeout(function(){__colLock=false;},700);
+  setTimeout(function(){__colLock=false;window.__noSync=false;},700);
 }
 function calHtml(){
   var h='<h2 class="sect">Календарь</h2>';
@@ -949,7 +949,7 @@ function render(){
   else if(tab==='cal')m.innerHTML=calHtml();
   else {
     var keepY=window.scrollY;
-    m.innerHTML=kanHtml();try{moveBarToTop();}catch(e){}
+    window.__noSync=true;m.innerHTML=kanHtml();try{moveBarToTop();}catch(e){}setTimeout(function(){window.__noSync=false;},150);
     if(window.__keepScroll){window.scrollTo(0,keepY);window.__keepScroll=false;if(typeof window.__keepLeft==='number'){var kb=document.querySelector('.kboard');if(kb)kb.scrollLeft=window.__keepLeft;window.__keepLeft=null;}}
     else scrollToCol(tab);
     try{moveBarToTop();}catch(e){}
@@ -957,7 +957,10 @@ function render(){
 }
 document.addEventListener('scroll',function(ev){
   var t=ev.target;
-  if(t&&t.classList&&t.classList.contains('kboard')){clearTimeout(window.__st);window.__st=setTimeout(syncTabFromScroll,120);}
+  if(t&&t.classList&&t.classList.contains('kboard')){
+    if(window.__noSync)return; /* программный скролл при перерисовке */
+    clearTimeout(window.__st);window.__st=setTimeout(syncTabFromScroll,120);
+  }
 },true);
 document.getElementById('inboxBtn').addEventListener('click',function(){tab='inbox';renderNav();render();});
 document.getElementById('anBtn').addEventListener('click',function(){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';});
