@@ -112,7 +112,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 .kcol[data-kcol="all"] .tbody::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.6px;background:#bccaca}
 .kcol[data-kcol="all"] .tbody>.task-row,.kcol[data-kcol="all"] .tbody>.grp-row,.kcol[data-kcol="all"] .tbody>.tplus{position:relative;padding-left:2px !important;margin-left:0 !important}
 .kcol[data-kcol="all"] .tbody>.task-row::before,.kcol[data-kcol="all"] .tbody>.grp-row::before,.kcol[data-kcol="all"] .tbody>.tplus::before{content:'';display:block;position:absolute;left:-12px;top:50%;width:12px;height:1.6px;background:#bccaca;z-index:2}
-.kcol[data-kcol="all"] .tbody>*:last-child::after{content:'';position:absolute;left:-12px;top:50%;bottom:0;width:1.6px;background:#bccaca}
+
 .tbox{flex:0 0 17px;width:17px;height:17px;border:1.6px solid #b3c0c1;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#1f3a00;background:#fff;margin-right:3px}
 .tbox.on{background:#8fd400;border-color:#6ba600}
 .kcol[data-kcol="all"] .task-row::before{display:none !important}
@@ -120,9 +120,20 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 .kcol[data-kcol="all"] .tlvl{margin:0}
 .tline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;white-space:pre;letter-spacing:-0.02em}
 </style>
+<style>
+.kcol[data-kcol="all"] .tbody{position:relative}
+.kcol[data-kcol="all"] .tbody-outer{position:relative}
+.kcol[data-kcol="all"] .tbody > *:last-child{position:relative}
+.kcol[data-kcol="all"] .tbody > *:last-child{margin-bottom:0}
+</style>
+<style>
+.kcol[data-kcol="all"] .tbody>.task-row,.kcol[data-kcol="all"] .tbody>.grp-row,.kcol[data-kcol="all"] .tbody>.tplus{position:relative}
+.kcol[data-kcol="all"] .tbody>*::before{content:'';display:block;position:absolute;left:-12px;top:50%;width:12px;height:1.6px;background:#bccaca;z-index:2}
+.kcol[data-kcol="all"] .tbody>*::after{content:none}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №187</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №191</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
