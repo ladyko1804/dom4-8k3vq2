@@ -140,17 +140,18 @@ body[data-tab]:not([data-tab="cal"]) .hbtns #anBtn{display:none}
 body[data-hidebrand="1"] #inboxBtn,body[data-hidebrand="1"] #reloadBtn{display:inline-flex !important}
 </style>
 <style>
-.logoWrap{position:relative;display:inline-block;height:36px}
-.logoWrap .logoimg{height:36px;display:block;margin:0}
-.logoWrap .logotail{position:absolute;left:62.15%;top:32.8%;height:19.3%;width:auto;transform-origin:2% 70%;animation:wag 4.2s ease-in-out infinite;pointer-events:none}
-@keyframes wag{
-  0%,68%,100%{transform:rotate(0deg)}
-  74%{transform:rotate(4.5deg)}
-  80%{transform:rotate(-4.5deg)}
-  86%{transform:rotate(3.5deg)}
-  92%{transform:rotate(-2deg)}
-  97%{transform:rotate(0deg)}
-}
+.logoWrap{position:relative;display:inline-block;height:36px;width:70.6px}
+.logoWrap .logoimg{position:absolute;left:0;top:0;height:36px;width:auto;display:block;margin:0;opacity:0}
+.logoWrap .lf0{opacity:1;animation:lfA 12s step-end infinite}
+.logoWrap .lf1{animation:lfB 12s step-end infinite}
+.logoWrap .lf2{animation:lfC 12s step-end infinite}
+.logoWrap .lf3{animation:lfD 12s step-end infinite}
+.logoWrap .lf4{animation:lfE 12s step-end infinite}
+@keyframes lfA{0%,100%{opacity:1} 6%{opacity:0} 10%{opacity:1} 14%{opacity:0} 18%{opacity:1} 40%{opacity:0} 46%{opacity:1} 66%{opacity:0} 72%{opacity:1}}
+@keyframes lfB{0%,100%{opacity:0} 6%{opacity:1} 10%{opacity:0}}
+@keyframes lfC{0%,100%{opacity:0} 10%{opacity:1} 14%{opacity:0}}
+@keyframes lfD{0%,100%{opacity:0} 14%{opacity:1} 18%{opacity:0} 40%{opacity:1} 46%{opacity:0} 66%{opacity:1} 72%{opacity:0}}
+@keyframes lfE{0%,100%{opacity:0} 26%{opacity:1} 40%{opacity:0} 52%{opacity:1} 66%{opacity:0}}
 </style>
 
 <style>
@@ -239,7 +240,7 @@ body[data-hidebrand="1"] #inboxBtn,body[data-hidebrand="1"] #reloadBtn{display:i
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg" src="logo_base.png" alt="С.Павлова"><img class="logotail" src="logo_tail.png" alt=""></span><span class="ver">· 4.0 №214</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №216</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
