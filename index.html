@@ -238,9 +238,15 @@ body[data-hidebrand="1"] #inboxBtn,body[data-hidebrand="1"] #reloadBtn{display:i
 .kboard{padding-left:0 !important;padding-right:0 !important}
 .kcols{padding:0 6px !important}
 </style>
+
+<style>
+.repic{width:15px;height:15px;display:block;margin:auto}
+.sq .repic{width:15px;height:15px}
+.tbox .repic{width:13px;height:13px}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №216</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №217</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -686,7 +692,7 @@ function regRow(r){
   var sp=sphere(r.sid)||{color:'#9aa7ad'};
   var rep=repLabel(r)||'';
   return '<div class="trow" data-reg="'+r.id+'">'+
-    '<span class="tbox" style="border-color:'+sp.color+';color:'+sp.color+';font-size:10px">⟳</span>'+
+    '<span class="tbox" style="border-color:'+sp.color+';color:'+sp.color+'"><svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.9 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg></span>'+
     '<span class="ttl">'+esc(r.title)+'</span>'+
     (rep?'<span class="gcnt">'+rep+'</span>':'')+'</div>';
 }
@@ -798,7 +804,7 @@ function kanHtml(){
         var dl=dlLabel(t)||'';
         var tm=(t.plan?'⏰ '+t.plan+' мин':'');
         h+='<div class="kcard" data-task="'+t.id+'">'+
-           '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+'">'+(t.repeat?'⟳':'')+'</span>'+
+           '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+'">'+(t.repeat?'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.9 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>':'')+'</span>'+
            '<span class="ktitle">'+(t.star?'★ ':'')+esc(t.title)+'</span>'+(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
            (t.sub&&t.sub.length?'<span class="rchevs" style="margin-left:auto;font-size:22px;line-height:1;color:#4a6a6c;padding:0 4px">'+(openSubs[t.id]===true?'▾':'▸')+'</span>':'')+'</div>'+
            '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div>'+
