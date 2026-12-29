@@ -163,9 +163,46 @@ body[data-hidebrand="1"] #inboxBtn,body[data-hidebrand="1"] #reloadBtn{display:i
 .kcol[data-kcol="all"] .grp-row .gcnt{margin-left:auto;font-size:11px;font-weight:600;color:#8a9a9a}
 </style>
 
+
+<style>
+/* ---- дерево «Все дела» точь-в-точь как в проводнике ---- */
+.kcol[data-kcol="all"] .klist{padding:0 2px}
+.kcol[data-kcol="all"] .trow{display:flex;align-items:center;gap:5px;height:25px;line-height:25px;margin:0;padding:0 2px;font-size:13px;font-weight:400;background:transparent;border:0;border-radius:0;white-space:nowrap;cursor:pointer;user-select:none}
+.kcol[data-kcol="all"] .trow .ttl{font-weight:400}
+.kcol[data-kcol="all"] .trow .gcnt{margin-left:auto;font-size:11px;font-weight:600;color:#8a9a9a}
+.kcol[data-kcol="all"] .twb{flex:0 0 13px;width:13px;height:13px;line-height:11px;text-align:center;border:1px solid #98a8ac;background:#fff;color:#54666b;font-size:11px;font-weight:700;font-family:Arial,sans-serif}
+.kcol[data-kcol="all"] .ttag{flex:0 0 14px;width:14px;height:15px;border:1px solid rgba(0,0,0,.22);border-radius:1px}
+.kcol[data-kcol="all"] .tbox{flex:0 0 15px;width:15px;height:15px;line-height:13px;font-size:12px;margin:0;border:1.6px solid #8c9c9f;border-radius:2px}
+.kcol[data-kcol="all"] .tbox.on{background:#8fd400;border-color:#6ba600}
+.kcol[data-kcol="all"] .tbody{margin:0 0 0 8px;padding:0 0 0 14px;border-left:0 !important;position:relative}
+.kcol[data-kcol="all"] .tbody::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;border-left:1px solid #a8b6b9}
+.kcol[data-kcol="all"] .tbody>.trow{position:relative}
+.kcol[data-kcol="all"] .tbody>.trow::after{content:'';position:absolute;left:-14px;top:50%;width:14px;height:0;border-top:1px solid #a8b6b9}
+.kcol[data-kcol="all"] .tbody>.trow:last-child::before{content:'';position:absolute;left:-14px;bottom:0;top:50%;width:1px;background:#fff;z-index:1}
+.kcol[data-kcol="all"] .tplus{height:22px}
+.kcol[data-kcol="all"] .tplus .plusx{margin:0;font-size:15px}
+.kcol[data-kcol="all"] .sphere-plate,.kcol[data-kcol="all"] .sphere-tree,.kcol[data-kcol="all"] .grp-row,.kcol[data-kcol="all"] .task-row{display:none !important}
+</style>
+
+<style>
+.kcol[data-kcol="all"] .trow{height:22px !important;line-height:22px !important;margin:0 !important;padding:0 2px !important}
+.kcol[data-kcol="all"] .tplus{height:20px !important}
+.kcol[data-kcol="all"] .tbody{margin:0 0 0 6px !important;padding:0 0 0 16px !important}
+.kcol[data-kcol="all"] .tbody>.trow::after{left:-16px !important;width:16px !important}
+.kcol[data-kcol="all"] .tbody>.trow:last-child::before{left:-16px !important}
+.kcol[data-kcol="all"] .twb{flex:0 0 12px !important;width:12px !important;height:12px !important;line-height:10px !important;font-size:10px !important}
+.kcol[data-kcol="all"] .tbox{flex:0 0 14px !important;width:14px !important;height:14px !important;line-height:12px !important;font-size:11px !important}
+.kcol[data-kcol="all"] .ttag{flex:0 0 13px !important;width:13px !important;height:14px !important}
+</style>
+
+<style>
+.kcol[data-kcol="all"] .tplus{height:18px !important}
+.kcol[data-kcol="all"] .trow .ttl{font-weight:400 !important}
+.kcol[data-kcol="all"] .tplus .plusx{font-size:14px !important;height:18px !important;width:18px !important}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg" src="logo_base.png" alt="С.Павлова"><img class="logotail" src="logo_tail.png" alt=""></span><span class="ver">· 4.0 №204</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg" src="logo_base.png" alt="С.Павлова"><img class="logotail" src="logo_tail.png" alt=""></span><span class="ver">· 4.0 №208</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -407,7 +444,7 @@ function treeHtml(){
               var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
               var po=openGrp['p'+pr.id]!==false;
               h+='<div class="grp-row proj" style="border-left-color:transparent;background:transparent;padding:2px 4px;margin:0" data-proj="'+pr.id+'">'+
-                 p2+'<span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
+                 p2+'<span style="color:'+sp.color+'">'+esc(pr.name)+'</span>'+
                  '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
               if(po){
                 var pfx3=nextPfx(pfx2,l2);
@@ -499,68 +536,64 @@ function kanCols(){
   ];
 }
 /* дерево «Все дела» — внутри белой колонки */
+
 function treeInCol(){
   var h='';
-  function box(inner){return '<div class="tbody">'+inner+'</div>';}
-  function node(cls,attrs,html){return '<div class="tnode '+cls+'" '+attrs+'>'+html+'</div>';}
+  function fold(open){return '<span class="twb">'+(open?'−':'+')+'</span>';}
+  function tag(sp){return '<span class="ttag" style="background:'+(sp.light?'#fff':sp.color)+'"></span>';}
   function taskNode(t,sp){
-    var spc=sp||{color:'#ccc'};
     var done=(t.state==='done'||t.sheet==='done');
-    return '<div class="task-row tchk'+(t.proj?'':' noproj')+(done?' done':'')+'" style="--mk:'+spc.color+'" data-task="'+t.id+'">'+
+    return '<div class="trow" data-task="'+t.id+'">'+
       '<span class="tbox'+(done?' on':'')+'" data-tchk="'+t.id+'">'+(done?'✓':'')+'</span>'+
       '<span class="ttl" style="'+(done?'text-decoration:line-through;color:#8a9a9a':'')+'">'+esc(t.title)+'</span>'+
       (t.sub&&t.sub.length?'<span class="stepin">≡'+t.sub.length+'</span>':'')+'</div>';
   }
   function plus(kind,val,color,title){
-    return '<div class="tplus" style="padding:2px 0"><button class="plusx" data-'+kind+'="'+val+'" style="color:'+color+'" title="'+(title||'')+'">+</button></div>';
+    return '<div class="trow tplus"><button class="plusx" data-'+kind+'="'+val+'" style="color:'+color+'" title="'+(title||'')+'">+</button></div>';
   }
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
     var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;}).filter(function(t){return !(sp.id==='s9'&&(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;}))));});
-    var n=grps.length+tasks.length;
     var o=openSph[sp.id]!==false;
-    h+='<div class="sphere-tree" data-sph="'+sp.id+'">'+
-       '<span class="twbox'+(o?' open':'')+'">'+(o?'−':'+')+'</span>'+
-       '<span class="ttag" style="background:'+sp.color+'"></span>'+
-       '<span class="tname" style="color:'+(sp.light?'#1f1f1f':sp.color)+'">'+esc(sp.name)+'</span>'+
-       (n?'<span class="scnt">'+n+'</span>':'')+'</div>';
+    h+='<div class="trow srow" data-sph="'+sp.id+'">'+fold(o)+tag(sp)+
+       '<span class="ttl" style="color:'+(sp.light?'#1f1f1f':sp.color)+'">'+esc(sp.name)+'</span>'+
+       '<span class="gcnt">'+(grps.length+tasks.length)+'</span></div>';
     if(!o)return;
     var inner='';
     if(sp.id==='s9'){
       tasks.forEach(function(t){inner+=taskNode(t,sp);});
       inner+=plus('newsku','1','#1f1f1f');
-      h+=box(inner);
-      return;
+      h+='<div class="tbody">'+inner+'</div>';return;
     }
     grps.forEach(function(g){
       var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
       var go=openGrp[g.id]!==false;
-      inner+='<div class="grp-row gnode" style="border-left-color:transparent;background:transparent" data-grp="'+g.id+'">'+
-        '<span class="tfold">'+(go?'−':'+')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
+      inner+='<div class="trow gnode" data-grp="'+g.id+'">'+fold(go)+tag(sp)+
+        '<span class="ttl" style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
         '<span class="gcnt">'+gt.length+'</span></div>';
       if(go){
         var sub='';
         S.projects.filter(function(p2){return p2.gid===g.id;}).forEach(function(pr){
           var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
           var po=openGrp['p'+pr.id]!==false;
-          sub+='<div class="grp-row proj pnode" style="border-left-color:transparent;background:transparent" data-proj="'+pr.id+'">'+
-            '<span class="tfold">'+(po?'−':'+')+'</span><span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
+          sub+='<div class="trow pnode" data-proj="'+pr.id+'">'+fold(po)+tag(sp)+
+            '<span class="ttl" style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
             '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
           if(po){
             var kk='';
             kids.forEach(function(t){kk+=taskNode(t,sp);});
             kk+=plus('newtask',pr.id,sp.color,'дело');
-            sub+=box(kk);
+            sub+='<div class="tbody">'+kk+'</div>';
           }
         });
         gt.filter(function(t){return !t.proj;}).forEach(function(t){sub+=taskNode(t,sp);});
         sub+=plus('newproj',g.id,sp.color);
-        inner+=box(sub);
+        inner+='<div class="tbody">'+sub+'</div>';
       }
     });
     tasks.filter(function(t){return !t.gid;}).forEach(function(t){inner+=taskNode(t,sp);});
     inner+=plus('newsg',sp.id,sp.color);
-    h+=box(inner);
+    h+='<div class="tbody">'+inner+'</div>';
   });
   h+=regTree();
   return h;
