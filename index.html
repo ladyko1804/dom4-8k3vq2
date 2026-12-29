@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №145</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №152</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -234,7 +234,13 @@ function toToday(t){var p={day:t.day,sheet:t.sheet};t.day=todayKey();t.sheet='to
 function doingCount(){return S.tasks.filter(function(x){return sheetOf(x)==='doing';}).length;}
 function toDoing(t){snd('ball');
   if(doingCount()>=3){try{toast('В «Делаю» уже 3 дела — больше нельзя');}catch(e){}return;}var p={sheet:t.sheet,state:t.state};t.sheet='doing';t.state='run';t.startAt=t.startAt||Date.now();logMove(t,'today','doing');pushUndo(t,p);}
+function allSubsDone(t){
+  if(!t.sub||!t.sub.length)return true;
+  function chk(a){return a.every(function(x){return x.done&&(!x.sub||!x.sub.length||chk(x.sub));});}
+  return chk(t.sub);
+}
 function toDone(t){
+  if(!allSubsDone(t)){try{toast('Сначала отметь все пункты чек-листа');}catch(e){}return;}
   snd('dogbark');
   if(t.repeat&&t.regN&&t.regN>1){
     t.regDone=Math.min(t.regN,(t.regDone||0)+1);
@@ -476,7 +482,7 @@ var FS_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 var FS_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 var FS_REG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.4h-4.4"/></svg>';
 var FS_RESET='<svg viewBox="0 0 24 24" fill="none" stroke="#e0392f" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
-var filters={time:'',sphere:'',place:'',eis:'',reg:0};
+var filters={time:'',sphere:'',place:'',eis:'',reg:0,ck:0};
 try{sessionStorage.removeItem('dom4_filters');}catch(e){}
 function fltBar(k){
   var h='<div class="fbar">'
@@ -484,7 +490,7 @@ function fltBar(k){
    +'<button class="fbtn'+(filters.sphere?' on':'')+'" data-fo="sphere" title="Сфера">'+FS_SPHERE+'</button>'
    +'<button class="fbtn freset" data-fo="all" title="Сброс">'+FS_RESET+'</button>'
    +'<button class="fbtn'+(filters.eis?' on':'')+'" data-fo="eis" title="Матрица">'+FS_MATRIX+'</button>'
-   +'<button class="fbtn" data-fsteps="1" title="Шаги дела">'+FS_STEPS+'</button>'
+   +'<button class="fbtn'+(filters.ck?' on':'')+'" data-fsteps="1" title="Шаги дела">'+FS_STEPS+'</button>'
    +'<button class="fbtn" data-falarm="1" title="Будильник">'+FS_ALARM+'</button>'
    +'<button class="fbtn" data-fstar="1" title="Главное">'+FS_STAR+'</button>'
    +'</div>';
@@ -549,6 +555,7 @@ function kanHtml(){
       c.items.filter(fltOk).forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
         h+='<div class="kcard krun" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'"><div class="ktitle">'+esc(t.title)+'</div>'+
+           (t.sub&&t.sub.length?('<div class="rsubs">'+t.sub.map(function(sx){return '<label class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" data-subdone="'+sx.id+'"'+(sx.done?' checked':'')+'> <span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></label>';}).join('')+'</div>'):'')+
            '<div class="kmeta"><span class="ktimer" data-timer="'+t.id+'">'+fmtHMS(taskElapsed(t))+'</span> '+
            '<button class="tbtn" data-pause="'+t.id+'">'+(t.startAt?'⏸':'▶')+'</button> '+
            '<button class="tbtn stop" data-finish="'+t.id+'">■</button></div></div>';
@@ -994,12 +1001,16 @@ document.getElementById('main').addEventListener('click',function(ev){
   if(sd){var sid2=sd.getAttribute('data-subdone');
     for(var i2=0;i2<S.tasks.length;i2++){
       var nd=subFind(S.tasks[i2].sub,sid2);
-      if(nd){nd.done=!nd.done;save();render();return;}
+      if(nd){nd.done=!nd.done;save();
+        var own=S.tasks[i2];
+        if(own.sheet==='doing'&&allSubsDone(own)){toDone(own);save();}
+        render();return;}
     }
     return;}
   var tr=ev.target.closest?ev.target.closest('[data-task]'):null;
   if(tr&&!ev.target.closest('.tbtn')){
     var ttid=tr.getAttribute('data-task');var tt3=byId(ttid);
+    if(filters.ck){openSubsModal(ttid);return;}
     if(tt3&&tt3.sub&&tt3.sub.length){openSubs[ttid]=!openSubs[ttid];window.__keepScroll=true;render();return;}
     openQuick(ttid);return;}
 });
@@ -1046,6 +1057,32 @@ function subHtml(arr,lvl){
 function subFlat(arr,out){out=out||[];(arr||[]).forEach(function(x){out.push(x);if(x.sub)subFlat(x.sub,out);});return out;}
 function allProjects(){
   var out=[];(S.projects||[]).forEach(function(pr){var g=S.groups.filter(function(x){return x.id===pr.gid;})[0];var sp=g?sphere(g.sid):null;out.push({id:pr.id,name:pr.name,sp:sp?sp.name:''});});return out;
+}
+function openSubsModal(id){
+  var t=byId(id);if(!t)return;
+  var old=document.getElementById('quick');if(old)old.parentNode.removeChild(old);
+  var d=document.createElement('div');d.id='quick';
+  d.style.cssText='position:fixed;inset:0;z-index:40;background:rgba(28,25,20,.35);display:flex;align-items:flex-end';
+  d.innerHTML='<div style="background:#fff;width:100%;border-radius:18px 18px 0 0;padding:14px 14px 20px">'+
+    '<div style="font-weight:800;font-size:16px;margin-bottom:8px">'+esc(t.title)+'</div>'+
+    '<label style="font-size:12px;color:var(--mut)">Подпункты</label>'+
+    '<div id="qSubs" style="max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px">'+(subHtml(t.sub,0)||'<div class="empty" style="padding:8px">Пока нет</div>')+'</div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px"><input id="qSubIn" placeholder="Новый подпункт" style="flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:14px"><button class="tbtn" id="qSubAdd" style="width:44px;height:42px;font-size:20px">+</button></div>'+
+    '<button id="qClose" style="width:100%;height:44px;margin-top:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button>'+
+    '</div>';
+  document.body.appendChild(d);
+  function close(){if(d.parentNode)d.parentNode.removeChild(d);}
+  function repaintSubs(){var box=document.getElementById('qSubs');if(box)box.innerHTML=subHtml(t.sub,0)||'<div class="empty" style="padding:8px">Пока нет</div>';}
+  d.addEventListener('click',function(ev){
+    if(ev.target&&ev.target.id==='qSubAdd'){
+      var v=(document.getElementById('qSubIn').value||'').trim();if(!v)return;
+      t.sub=t.sub||[];t.sub.push({id:uid(),title:v,done:false,sub:[]});save();
+      document.getElementById('qSubIn').value='';repaintSubs();render();return;}
+    var sbDone=ev.target.closest?ev.target.closest('[data-subdone]'):null;
+    if(sbDone){var n=subFind(t.sub,sbDone.getAttribute('data-subdone'));if(n){n.done=!n.done;save();repaintSubs();}return;}
+    if(ev.target&&ev.target.id==='qClose'){close();return;}
+    if(ev.target===d){close();return;}
+  });
 }
 function openQuick(id){
   var t=byId(id);if(!t)return;
@@ -1225,7 +1262,7 @@ document.addEventListener('click',function(ev){
   var fo=ev.target.closest?ev.target.closest('[data-fo]'):null;
   if(fo){
     var k=fo.getAttribute('data-fo');
-    if(k==='all'){filters.time='';filters.sphere='';filters.place='';filters.eis='';filters.reg=0;render();return;}
+    if(k==='all'){filters.time='';filters.sphere='';filters.place='';filters.eis='';filters.reg=0;filters.ck=0;render();return;}
     var sh=document.getElementById('fSheet'),hd=document.getElementById('fHead'),ls=document.getElementById('fList');
     hd.textContent={time:'Время',sphere:'Сфера',place:'Где',eis:'Матрица'}[k]||'Фильтр';
     ls.innerHTML=fltSheet(k);
@@ -1264,7 +1301,7 @@ function openHMenu(){
 
 
 document.addEventListener('click',function(ev){
-  if(ev.target.closest&&ev.target.closest('[data-fsteps]')){var t1=document.querySelector('.kcol[data-kcol="today"] .kcard');if(t1){openQuick(t1.getAttribute('data-task'));}return;}
+  if(ev.target.closest&&ev.target.closest('[data-fsteps]')){filters.ck=(filters.ck?0:1);render();return;}
   if(ev.target.closest&&ev.target.closest('[data-falarm]')){toast('Будильник пока в Часах');return;}
   if(ev.target.closest&&ev.target.closest('[data-fstar]')){toast('Главное');return;}
 },false);
