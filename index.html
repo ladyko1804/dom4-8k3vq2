@@ -98,9 +98,21 @@ nav button.on{color:var(--ink);background:var(--acc)}
 nav button span{display:block;font-size:17px;line-height:1.15}
 .empty{color:var(--mut);font-size:13px;padding:14px 4px}
 </style>
+<style>.tline{color:#a9b8ba;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre;letter-spacing:0}</style>
+<style>
+.kcol[data-kcol="all"] .grp-row{font-weight:700;font-size:14px}
+.kcol[data-kcol="all"] .task-row{padding-left:2px !important}
+.kcol[data-kcol="all"] .grp-row .chev{width:auto;font-size:12px;margin-right:3px;color:#6b7f80}
+.kcol[data-kcol="all"] .tplus .plusx{margin:0}
+.kcol[data-kcol="all"] .task-row{display:flex;align-items:center;gap:2px;white-space:nowrap}
+.kcol[data-kcol="all"] .grp-row{white-space:nowrap}
+.tline{line-height:1;display:inline-block}
+.kcol[data-kcol="all"] .tlvl{margin:0}
+.tline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;white-space:pre}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №173</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №178</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -295,51 +307,81 @@ function renderNav(){
 function treeHtml(){
   var h='<h2 class="sect">Все дела</h2>';
   var any=0;
-  S.spheres.forEach(function(sp){
+  /* дерево со «палочками»: префикс строится из │ ├ └ */
+  function pref(pfx,last){
+    return '<span class="tline">'+pfx+(last?'└ ':'├ ')+'</span>';
+  }
+  function nextPfx(pfx,last){return pfx+(last?'  ':'│ ');}
+  S.spheres.forEach(function(sp,si){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
     var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;}).filter(function(t){return !(sp.id==='s9'&&(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;}))));});
     var n=tasks.filter(function(t){return t.state!=='done';}).length+grps.length;
     if(n)any++;
-    var o=openSph[sp.id]!==false; /* по умолчанию раскрыто */
+    var o=openSph[sp.id]!==false;
+    var lastSph=(si===S.spheres.length-1);
     h+='<div class="sphere-plate'+(sp.light?' light':'')+'" style="background:'+sp.color+';'+(sp.light?'color:#1f1f1f;':'')+'" data-sph="'+sp.id+'">'+
        '<span class="chev">'+(o?'▾':'▸')+'</span>'+esc(sp.name)+'<span class="scnt">'+n+'</span></div>';
     if(!o)return;
+    var rootPfx='';
     h+='<div class="lvl1">';
-
-    grps.forEach(function(g){
-      var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
-      var go=openGrp[g.id]!==false;
-      h+='<div class="grp-row" style="border-left-color:'+sp.color+'" data-grp="'+g.id+'">'+
-         '<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
-         '<span class="gcnt">'+gt.length+'</span></div>';
-      if(go){
-        h+='<div class="lvl2">';
-        var prs=S.projects.filter(function(p){return p.gid===g.id;});
-        prs.forEach(function(pr){
-          var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
-          var po=openGrp['p'+pr.id]!==false;
-          var pd=subFlat(pr.sub,[]);
-          h+='<div class="grp-row proj" style="border-left-color:'+sp.color+'" data-proj="'+pr.id+'">'+
-             '<span class="projtri">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
-             '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
-          if(po){
-            h+='<div class="lvl3">';
-            if(pr.sub&&pr.sub.length)h+=subHtml(pr.sub,1);
-            kids.forEach(function(t){h+=taskRow(t,sp);});
-            h+='<button class="plusx" data-newtask="'+pr.id+'" style="color:'+sp.color+'" title="дело">+</button>';
-            h+='</div>';
-          }
-        });
-        gt.filter(function(t){return !t.proj;}).forEach(function(t){h+=taskRow(t,sp);});
-        h+='<button class="plusx" data-newproj="'+g.id+'" style="color:'+sp.color+'">+</button>';
-        h+='</div>';
+    /* соберём все строки этого уровня, чтобы знать последнюю */
+    var rowsLeft=[];
+    grps.forEach(function(g){rowsLeft.push({t:'g',g:g});});
+    tasks.filter(function(t){return !t.gid;}).forEach(function(t){rowsLeft.push({t:'k',k:t});});
+    rowsLeft.forEach(function(r,ri){
+      var last=(ri===rowsLeft.length-1);
+      var pfx=pref(rootPfx,last);
+      if(r.t==='g'){
+        var g=r.g;
+        var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
+        var go=openGrp[g.id]!==false;
+        h+='<div class="grp-row" style="border-left-color:transparent;background:transparent;padding:2px 4px;margin:0" data-grp="'+g.id+'">'+
+           pfx+'<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
+           '<span class="gcnt">'+gt.length+'</span></div>';
+        if(go){
+          var pfx2=nextPfx(rootPfx,last);
+          var prs=S.projects.filter(function(p){return p.gid===g.id;});
+          var kids2=gt.filter(function(t){return !t.proj;});
+          var items=[];
+          prs.forEach(function(pr){items.push({t:'p',p:pr});});
+          kids2.forEach(function(t){items.push({t:'k',k:t});});
+          items.forEach(function(it,ii){
+            var l2=(ii===items.length-1);
+            var p2=pref(pfx2,l2);
+            if(it.t==='p'){
+              var pr=it.p;
+              var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
+              var po=openGrp['p'+pr.id]!==false;
+              h+='<div class="grp-row proj" style="border-left-color:transparent;background:transparent;padding:2px 4px;margin:0" data-proj="'+pr.id+'">'+
+                 p2+'<span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
+                 '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
+              if(po){
+                var pfx3=nextPfx(pfx2,l2);
+                kids.forEach(function(t,ki){
+                  h+=treeTaskRow(t,sp,pref(pfx3,ki===kids.length-1));
+                });
+              }
+            }else{
+              h+=treeTaskRow(it.k,sp,p2);
+            }
+          });
+        }
+      }else{
+        h+=treeTaskRow(r.k,sp,pfx);
       }
     });
-    tasks.filter(function(t){return !t.gid;}).forEach(function(t){h+=taskRow(t,sp);});
     h+='</div>';
   });
   if(!any)h+='<div class="empty">Пока пусто — добавь первое дело в Инбоксе.</div>';
   return h;
+}
+function treeTaskRow(t,sp,pfx){
+  var spc=(sphere(t.sid)||{color:'#ccc'});
+  var done=(t.state==='done');
+  return '<div class="task-row'+(t.proj?'':' noproj')+'" style="--mk:'+spc.color+'" data-task="'+t.id+'">'+
+    pfx+'<span class="ttl" style="'+(done?'text-decoration:line-through;color:#8a9a9a':'')+'">'+esc(t.title)+'</span>'+
+    (t.sub&&t.sub.length?'<span class="stepin">≡'+t.sub.length+'</span>':'')+
+    '</div>';
 }
 function dlLabel(t){
   if(!t.deadline)return '';
@@ -404,6 +446,13 @@ function kanCols(){
 /* дерево «Все дела» — внутри белой колонки */
 function treeInCol(){
   var h='';
+  function pref(pfx,last){return '<span class="tline">'+(pfx||'')+(last?'└ ':'├ ')+'</span>';}
+  function nextPfx(pfx,last){return (pfx||'')+(last?'  ':'│ ');}
+  function rowG(label,color,chev,clickAttr,cnt,extraL){
+    return '<div class="grp-row" style="border-left-color:transparent;background:transparent;padding:1px 2px;margin:0;display:flex;align-items:center;gap:4px" '+clickAttr+'>'+
+      (chev||'')+'<span style="color:'+color+(extraL?'':'')+'">'+label+'</span>'+
+      '<span class="gcnt">'+(cnt==null?'':cnt)+'</span></div>';
+  }
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
     var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;}).filter(function(t){return !(sp.id==='s9'&&(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;}))));});
@@ -412,41 +461,54 @@ function treeInCol(){
     h+='<div class="sphere-plate'+(sp.light?' light':'')+'" style="background:'+sp.color+';'+(sp.light?'color:#1f1f1f;':'')+'" data-sph="'+sp.id+'">'+
        '<span class="chev">'+(o?'▾':'▸')+'</span>'+esc(sp.name)+(n?'<span class="scnt">'+n+'</span>':'')+'</div>';
     if(!o)return;
-    h+='<div class="lvl1">';
+    h+='<div class="tlvl">';
     if(sp.id==='s9'){
-      tasks.forEach(function(t){h+=taskRow(t,sp);});
-      h+='<button class="plusx" data-newsku="1" style="color:#1f1f1f">+</button>';
+      tasks.forEach(function(t,i2){h+=treeTaskRow(t,sp,pref('',i2===tasks.length-1));});
+      h+='<div class="tplus" style="padding-left:14px"><button class="plusx" data-newsku="1" style="color:#1f1f1f">+</button></div>';
       h+='</div>';
       return;
     }
-    grps.forEach(function(g){
-      var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
-      var go=openGrp[g.id]!==false;
-      h+='<div class="grp-row" style="border-left-color:'+sp.color+'" data-grp="'+g.id+'">'+
-         '<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
-         '<span class="gcnt">'+gt.length+'</span></div>';
-      if(go){
-        h+='<div class="lvl2">';
-        S.projects.filter(function(p){return p.gid===g.id;}).forEach(function(pr){
-          var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
-          var po=openGrp['p'+pr.id]!==false;
-          h+='<div class="grp-row proj" style="border-left-color:'+sp.color+'" data-proj="'+pr.id+'">'+
-             '<span class="projtri">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
-             '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
-          if(po){
-            h+='<div class="lvl3">';
-            kids.forEach(function(t){h+=taskRow(t,sp);});
-            h+='<button class="plusx" data-newtask="'+pr.id+'" style="color:'+sp.color+'" title="дело">+</button>';
-            h+='</div>';
-          }
-        });
-        gt.filter(function(t){return !t.proj;}).forEach(function(t){h+=taskRow(t,sp);});
-        h+='<button class="plusx" data-newproj="'+g.id+'" style="color:'+sp.color+'">+</button>';
-        h+='</div>';
+    /* собираем строки уровня сферы */
+    var items=[];
+    grps.forEach(function(g){items.push({t:'g',g:g});});
+    tasks.filter(function(t){return !t.gid;}).forEach(function(t){items.push({t:'k',k:t});});
+    items.forEach(function(it,ii){
+      var last=(ii===items.length-1), p1=pref('',last);
+      if(it.t==='g'){
+        var g=it.g;
+        var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
+        var go=openGrp[g.id]!==false;
+        h+=rowG(p1+'<span class="chev">'+(go?'▾':'▸')+'</span>'+esc(g.name),sp.color,null,'data-grp="'+g.id+'"',gt.length,false);
+        if(go){
+          var pfx2=nextPfx('',last);
+          var prs=S.projects.filter(function(p2){return p2.gid===g.id;});
+          var gk=gt.filter(function(t){return !t.proj;});
+          var items2=[];
+          prs.forEach(function(pr){items2.push({t:'p',p:pr});});
+          gk.forEach(function(t){items2.push({t:'k',k:t});});
+          items2.forEach(function(it2,jj){
+            var l2=(jj===items2.length-1), p2=pref(pfx2,l2);
+            if(it2.t==='p'){
+              var pr=it2.p;
+              var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
+              var po=openGrp['p'+pr.id]!==false;
+              h+=rowG(p2+esc(pr.name),sp.color,null,'data-proj="'+pr.id+'"',kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):''),true);
+              if(po){
+                var pfx3=nextPfx(pfx2,l2);
+                kids.forEach(function(t,kk){h+=treeTaskRow(t,sp,pref(pfx3,kk===kids.length-1));});
+                h+='<div class="tplus">'+pref(pfx3,kids.length===0)+'<button class="plusx" data-newtask="'+pr.id+'" style="color:'+sp.color+'" title="дело">+</button></div>';
+              }
+            }else{
+              h+=treeTaskRow(it2.k,sp,p2);
+            }
+          });
+          h+='<div class="tplus">'+pref(pfx2,items2.length===0)+'<button class="plusx" data-newproj="'+g.id+'" style="color:'+sp.color+'">+</button></div>';
+        }
+      }else{
+        h+=treeTaskRow(it.k,sp,p1);
       }
     });
-    tasks.filter(function(t){return !t.gid;}).forEach(function(t){h+=taskRow(t,sp);});
-    h+='<button class="plusx" data-newsg="'+sp.id+'" style="color:'+sp.color+'">+</button>';
+    h+='<div class="tplus">'+pref('',items.length===0)+'<button class="plusx" data-newsg="'+sp.id+'" style="color:'+sp.color+'">+</button></div>';
     h+='</div>';
   });
   h+=regTree();
