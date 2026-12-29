@@ -403,9 +403,14 @@ body[data-tab="cal"] .hbtns .hbfiller{width:34px !important;height:34px !importa
 body[data-hidebrand="1"] #topBtns .hbtns{display:none !important}
 body[data-hidebrand="1"] #topRow{justify-content:flex-start}
 </style>
+
+<style>
+.tic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:16px;height:16px;margin-top:2px}
+.tic .repic{width:15px;height:15px;margin:0}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №239</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №240</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -768,6 +773,7 @@ function treeInCol(){
     var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;}).filter(function(t){return !(sp.id==='s9'&&(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;}))));});
     var o=openSph[sp.id]!==false;
     h+='<div class="trow srow" data-sph="'+sp.id+'">'+fold(o)+tag(sp)+
+       '<span class="tic" style="color:'+(sp.light?'#1f1f1f':sp.color)+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
        '<span class="ttl sphname" style="color:'+(sp.light?'#1f1f1f':sp.color)+'">'+esc(sp.name).toUpperCase()+'</span>'+
        '<span class="gcnt">'+(grps.length+tasks.length)+'</span></div>';
     if(!o)return;
@@ -781,6 +787,7 @@ function treeInCol(){
       var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
       var go=openGrp[g.id]!==false;
       inner+='<div class="trow gnode" data-grp="'+g.id+'">'+fold(go)+tag(sp)+
+        '<span class="tic" style="color:'+sp.color+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
         '<span class="ttl" style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
         '<span class="gcnt">'+gt.length+'</span></div>';
       if(go){
@@ -820,6 +827,7 @@ function regTree(){
   var allOpen=(S.regAllOpen===true);
   function fold(v){return '<span class="twb">'+(v?'−':'+')+'</span>';}
   var h='<div class="trow srow" data-sph="__reg">'+fold(o)+
+    '<span class="tic" style="color:#3f5055">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
     '<span class="ttl sphname" style="color:#3f5055">РЕГУЛЯРНЫЕ ДЕЛА</span>'+
     (o?'<span class="chev2" data-regall="1" title="развернуть/свернуть всё" style="font-size:12px;margin-left:4px">'+(allOpen?'▾▾':'▸▸')+'</span>':'')+
     '<span class="gcnt">'+total+'</span></div>';
@@ -831,6 +839,7 @@ function regTree(){
     var go=allOpen||(openGrp['rg'+sp.id]===true);
     var cnt=gg.length+S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;}).length;
     h+='<div class="trow gnode" data-reggrp="'+sp.id+'">'+fold(go)+
+       '<span class="tic" style="color:'+sp.color+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
        '<span class="ttl" style="color:'+sp.color+'">'+esc(sp.name)+'</span>'+
        '<span class="gcnt">'+(cnt||'')+'</span></div>';
     if(go){
@@ -839,6 +848,7 @@ function regTree(){
         var rr=S.regs.filter(function(r){return r.gid===g.id;});
         var so=allOpen||(openGrp['rs'+g.id]===true);
         sub+='<div class="trow gnode" data-regg="'+g.id+'">'+fold(so)+
+             '<span class="tic" style="color:'+sp.color+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
              '<span class="ttl" style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
              '<span class="gcnt">'+rr.length+'</span></div>';
         if(so){
