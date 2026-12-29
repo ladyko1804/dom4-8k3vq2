@@ -61,7 +61,8 @@ body{background:var(--bg);color:var(--ink);font:15px/1.35 'Nunito',-apple-system
 .hbtns{margin-left:auto;display:flex;gap:3px;flex-wrap:nowrap}
 .hbtns button{width:32px;height:32px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
 #inboxBtn.on{background:var(--acc);border-color:var(--acc)}
-.brand .ver{font-weight:600;font-size:12px;color:var(--mut)}
+.brand .ver{font-weight:600;font-size:12px;color:var(--mut);margin-right:0}
+.brand .hbtns{margin-left:0 !important}
 h2.sect{font-size:17px;margin:6px 2px 10px}
 
 /* ---------- дерево ---------- */
@@ -304,9 +305,48 @@ body[data-tab="cal"] .hbtns #reloadBtn{display:none !important}
 body[data-tab="cal"] .hbtns .hbempty{display:none !important}
 body[data-tab="cal"] .ver{display:none !important}
 </style>
+
+<style>
+/* колонки: одинаковая высота, до панели вкладок с зазором */
+.kcol{height:auto !important;min-height:0 !important}
+.kwrap{display:flex;flex-direction:column}
+.kboard{max-height:none}
+.klist{flex:1 1 auto}
+/* высота задаётся JS-ом: var(--colh) */
+.kcol{height:var(--colh, calc(100vh - 190px)) !important;min-height:0 !important}
+</style>
+<script>
+(function(){
+  function fitCols(){
+    var nav=document.querySelector('nav');
+    if(!nav){return;}
+    var r=nav.getBoundingClientRect();
+    var top=document.querySelector('.kwrap');
+    var t=top?top.getBoundingClientRect().top:0;
+    var h=Math.max(300, Math.floor(r.top - t - 12));
+    document.documentElement.style.setProperty('--colh', h+'px');
+  }
+  window.addEventListener('resize',fitCols);
+  window.addEventListener('orientationchange',fitCols);
+  document.addEventListener('DOMContentLoaded',function(){fitCols();setInterval(fitCols,1500);});
+})();
+</script>
+
+<style>
+/* если строка не влезает — переносим на следующую */
+.kcol[data-kcol="all"] .trow{white-space:normal !important;align-items:flex-start !important;height:auto !important;min-height:26px;line-height:22px !important;padding:2px 2px !important}
+.kcol[data-kcol="all"] .trow .ttl{white-space:normal !important;word-break:break-word;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
+.kcol[data-kcol="all"] .trow .gcnt{flex:0 0 auto;padding-left:4px}
+.kcol[data-kcol="all"] .trow .twb,.kcol[data-kcol="all"] .trow .tbox{flex:0 0 auto;margin-top:3px}
+.kcol[data-kcol="all"] .trow .repic{margin-top:1px}
+/* карточки Сегодня — тоже перенос, если не влезает */
+.krow .ktitle{white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+.krow{align-items:flex-start}
+.krow .sq{margin-top:1px}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №225</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №226</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
