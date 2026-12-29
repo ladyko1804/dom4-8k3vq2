@@ -207,7 +207,7 @@ body[data-hidebrand="1"] #inboxBtn,body[data-hidebrand="1"] #reloadBtn{display:i
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg" src="logo_base.png" alt="С.Павлова"><img class="logotail" src="logo_tail.png" alt=""></span><span class="ver">· 4.0 №209</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg" src="logo_base.png" alt="С.Павлова"><img class="logotail" src="logo_tail.png" alt=""></span><span class="ver">· 4.0 №210</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -604,41 +604,46 @@ function treeInCol(){
   return h;
 }
 /* ---------- Регулярные дела: серая плашка, внутри группы = сферы ---------- */
+
 function regTree(){
   if(!S.regGroups)S.regGroups=[];
   if(!S.regs)S.regs=[];
-  var h='',o=(openSph['__reg']===true);
+  var o=(openSph['__reg']===true);
   var total=S.regs.length;
   var allOpen=(S.regAllOpen===true);
-  h+='<div class="sphere-plate" style="background:#9aa7ad" data-sph="__reg"><span class="chev">'+(o?'▾':'▸')+'</span>Регулярные дела'+(o?'<span class="chev2" data-regall="1" title="развернуть/свернуть всё" style="margin-left:auto;font-size:14px">'+(allOpen?'▾▾':'▸▸')+'</span>':'')+(total?'<span class="scnt">'+total+'</span>':'')+'</div>';
+  function fold(v){return '<span class="twb">'+(v?'−':'+')+'</span>';}
+  var h='<div class="trow srow" data-sph="__reg">'+fold(o)+
+    '<span class="ttl sphname" style="color:#3f5055">РЕГУЛЯРНЫЕ ДЕЛА</span>'+
+    (o?'<span class="chev2" data-regall="1" title="развернуть/свернуть всё" style="font-size:12px;margin-left:4px">'+(allOpen?'▾▾':'▸▸')+'</span>':'')+
+    '<span class="gcnt">'+total+'</span></div>';
   if(!o)return h;
-  h+='<div class="lvl1">';
+  h+='<div class="tbody">';
   S.spheres.forEach(function(sp){
     if(sp.id==='s9')return;
     var gg=S.regGroups.filter(function(g){return g.sid===sp.id;});
     var go=allOpen||(openGrp['rg'+sp.id]===true);
     var cnt=gg.length+S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;}).length;
-    h+='<div class="grp-row" style="border-left-color:'+sp.color+'" data-reggrp="'+sp.id+'">'+
-       '<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(sp.name)+'</span>'+
+    h+='<div class="trow gnode" data-reggrp="'+sp.id+'">'+fold(go)+
+       '<span class="ttl" style="color:'+sp.color+'">'+esc(sp.name)+'</span>'+
        '<span class="gcnt">'+(cnt||'')+'</span></div>';
     if(go){
-      h+='<div class="lvl2">';
+      var sub='';
       gg.forEach(function(g){
-        var sub=S.regs.filter(function(r){return r.gid===g.id;});
+        var rr=S.regs.filter(function(r){return r.gid===g.id;});
         var so=allOpen||(openGrp['rs'+g.id]===true);
-        h+='<div class="grp-row" style="border-left-color:'+sp.color+'" data-regg="'+g.id+'">'+
-           '<span class="chev">'+(so?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:700">'+esc(g.name)+'</span>'+
-           '<span class="gcnt">'+sub.length+'</span></div>';
+        sub+='<div class="trow gnode" data-regg="'+g.id+'">'+fold(so)+
+             '<span class="ttl" style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
+             '<span class="gcnt">'+rr.length+'</span></div>';
         if(so){
-          h+='<div class="lvl3">';
-          sub.forEach(function(r){h+=regRow(r);});
-          h+='<button class="plusx" data-newreg="'+g.id+'" style="color:'+sp.color+'" title="дело">+</button>';
-          h+='</div>';
+          var deep='';
+          rr.forEach(function(r){deep+=regRow(r);});
+          deep+='<div class="trow tplus"><button class="plusx" data-newreg="'+g.id+'" style="color:'+sp.color+'" title="дело">+</button></div>';
+          sub+='<div class="tbody">'+deep+'</div>';
         }
       });
-      S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;}).forEach(function(r){h+=regRow(r);});
-      h+='<button class="plusx" data-newregg="'+sp.id+'" style="color:'+sp.color+'" title="подгруппа">+</button>';
-      h+='</div>';
+      S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;}).forEach(function(r){sub+=regRow(r);});
+      sub+='<div class="trow tplus"><button class="plusx" data-newregg="'+sp.id+'" style="color:'+sp.color+'" title="подгруппа">+</button></div>';
+      h+='<div class="tbody">'+sub+'</div>';
     }
   });
   h+='</div>';
@@ -647,9 +652,10 @@ function regTree(){
 function regRow(r){
   var sp=sphere(r.sid)||{color:'#9aa7ad'};
   var rep=repLabel(r)||'';
-  return '<div class="task-row" style="--mk:'+sp.color+'" data-reg="'+r.id+'">'+
-    '<span class="ttl">'+(r.icon?'⟳ ':'⟳ ')+esc(r.title)+'</span>'+
-    '<span style="margin-left:auto;font-size:11px;color:var(--mut)">'+rep+'</span></div>';
+  return '<div class="trow" data-reg="'+r.id+'">'+
+    '<span class="tbox" style="border-color:'+sp.color+';color:'+sp.color+';font-size:10px">⟳</span>'+
+    '<span class="ttl">'+esc(r.title)+'</span>'+
+    (rep?'<span class="gcnt">'+rep+'</span>':'')+'</div>';
 }
 function repLabel(r){
   var p=r.period||{};
