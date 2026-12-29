@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №164</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №166</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -151,7 +151,25 @@ function regDue(r,tk){
   if(p.k==='year'){if(!p.date)return false;var q=p.date.split('-');return d.getDate()==+q[2]&&(d.getMonth()+1)==+q[1];}
   return false;
 }
+function dedupRegs(){
+  if(!S.regs)return;
+  var seen={},out=[];
+  S.regs.forEach(function(r){
+    var k=(r.sid||'')+'|'+(r.gid||'')+'|'+(r.title||'').trim().toLowerCase();
+    if(seen[k])return;seen[k]=1;out.push(r);
+  });
+  if(out.length!==S.regs.length)S.regs=out;
+}
+function dedupRegTasks(){
+  var seen={},out=[];
+  S.tasks.forEach(function(t){
+    if(t.repeat&&t.regId){var k=(t.regId||'')+'|'+(t.day||'');if(seen[k])return;seen[k]=1;}
+    out.push(t);
+  });
+  if(out.length!==S.tasks.length)S.tasks=out;
+}
 function regMaterialize(){
+  dedupRegs();dedupRegTasks();
   if(!S.regs||!S.regs.length)return;
   var before=JSON.stringify(S.tasks);
   var tk=todayKey();
@@ -378,7 +396,7 @@ var MONN=['январь','февраль','март','апрель','май','и
 function kanCols(){
   return [
     {k:'all',name:'Все дела',items:null},
-    {k:'today',name:'Сегодня',items:S.tasks.filter(function(x){return sheetOf(x)==='today';}).sort(function(a,b){var ao=(typeof a.ord==='number')?a.ord:1e9,bo=(typeof b.ord==='number')?b.ord:1e9;if(ao!==bo)return ao-bo;return (a.created||0)-(b.created||0);})},
+    {k:'today',name:'Сегодня',items:(function(){var tk=todayKey(),seen={};return S.tasks.filter(function(x){if(sheetOf(x)!=='today')return false;if(x.repeat&&x.regId){if(x.day&&x.day!==tk)return false;if(seen[x.regId])return false;seen[x.regId]=1;}return true;});})().sort(function(a,b){var ao=(typeof a.ord==='number')?a.ord:1e9,bo=(typeof b.ord==='number')?b.ord:1e9;if(ao!==bo)return ao-bo;return (a.created||0)-(b.created||0);})},
     {k:'run',name:'Делаю',items:S.tasks.filter(function(x){return sheetOf(x)==='doing';})},
     {k:'done',name:'Сделано',items:S.tasks.filter(function(x){return sheetOf(x)==='done'||x.state==='done';})}
   ];
