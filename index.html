@@ -244,9 +244,36 @@ body[data-hidebrand="1"] #inboxBtn,body[data-hidebrand="1"] #reloadBtn{display:i
 .sq .repic{width:15px;height:15px}
 .tbox .repic{width:13px;height:13px}
 </style>
+
+<style>
+body[data-hidebrand="1"] #topBtns .hbtns{gap:6px !important;align-items:center;flex:0 0 auto;margin-left:0 !important}
+body[data-hidebrand="1"] #topBtns .hbtns button{width:38px !important;height:38px !important;min-width:38px;border-radius:12px !important;font-size:19px !important;display:inline-flex;align-items:center;justify-content:center}
+body[data-hidebrand="1"] #topBtns .hbtns button.hbempty{visibility:hidden}
+body[data-hidebrand="1"] #topBar .fbtn{flex:1 1 0;min-width:0;height:38px;border-radius:12px}
+</style>
+
+<style>
+body[data-hidebrand="1"] #topBtns .hbtns{gap:4px !important}
+body[data-hidebrand="1"] #topBtns .hbtns button{width:34px !important;height:34px !important;min-width:34px;font-size:17px !important}
+body[data-hidebrand="1"] #topBar .fbtn{height:34px !important;border-radius:10px}
+body[data-hidebrand="1"] #topRow{gap:6px !important}
+</style>
+
+<style>
+body[data-hidebrand="1"] #topBtns .hbtns button.hbempty{display:none !important}
+body[data-hidebrand="1"] #topBtns .hbtns button{width:38px !important;height:38px !important;min-width:38px;font-size:19px !important}
+body[data-hidebrand="1"] #topBar .fbtn{height:38px !important;border-radius:12px;flex:1 1 0;min-width:0}
+</style>
+
+<style>
+body[data-hidebrand="1"] #topBar .fbtn{height:34px !important}
+body[data-hidebrand="1"] #topBtns .hbtns button{width:34px !important;height:34px !important;min-width:34px;font-size:17px !important}
+body[data-hidebrand="1"] #topRow{gap:5px !important}
+body[data-hidebrand="1"] #topDate{font-size:17px;white-space:nowrap}
+</style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №217</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver">· 4.0 №222</span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -436,6 +463,15 @@ function renderNav(){
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-tab')===tab?'on':'');
   var ib=document.getElementById('inboxBtn');if(ib)ib.className=(tab==='inbox'?'on':'');
+  try{
+    var hb=document.querySelector('.brand .hbtns')||document.querySelector('#topBtns .hbtns');
+    var tb2=document.getElementById('topBtns');var br=document.querySelector('.brand');
+    if(hb&&tb2&&br){
+      var hide=(tab==='today'||tab==='doing'||tab==='done');
+      if(hide&&hb.parentNode!==tb2)tb2.appendChild(hb);
+      if(!hide&&hb.parentNode!==br)br.appendChild(hb);
+    }
+  }catch(e){}
 }
 
 /* ---------- Все дела: дерево ---------- */
@@ -1622,7 +1658,8 @@ document.addEventListener('click',function(ev){
 
 <style>
 body[data-hidebrand="1"] .brand{display:none}
-body[data-hidebrand="1"] .brand .hbtns{display:none}
+body[data-hidebrand="1"] .brand .hbtns{display:flex}
+body[data-hidebrand="1"] #topBtns .hbtns{display:flex}
 body[data-hidebrand="1"] .brand .ver{display:none}
 #topDate{display:none;font-size:20px;font-weight:800;color:var(--ink);align-self:center}
 body[data-hidebrand="1"] #topRow{display:flex !important;width:100%}
