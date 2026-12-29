@@ -107,12 +107,15 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 .kcol[data-kcol="all"] .task-row{display:flex;align-items:center;gap:2px;white-space:nowrap}
 .kcol[data-kcol="all"] .grp-row{white-space:nowrap}
 .tline{line-height:1;display:inline-block}
+.tbox{flex:0 0 17px;width:17px;height:17px;border:1.6px solid #b3c0c1;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#1f3a00;background:#fff;margin-right:3px}
+.tbox.on{background:#8fd400;border-color:#6ba600}
+.kcol[data-kcol="all"] .task-row.tchk::before{display:none !important}
 .kcol[data-kcol="all"] .tlvl{margin:0}
 .tline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;white-space:pre}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №178</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №179</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -377,9 +380,10 @@ function treeHtml(){
 }
 function treeTaskRow(t,sp,pfx){
   var spc=(sphere(t.sid)||{color:'#ccc'});
-  var done=(t.state==='done');
-  return '<div class="task-row'+(t.proj?'':' noproj')+'" style="--mk:'+spc.color+'" data-task="'+t.id+'">'+
-    pfx+'<span class="ttl" style="'+(done?'text-decoration:line-through;color:#8a9a9a':'')+'">'+esc(t.title)+'</span>'+
+  var done=(t.state==='done'||t.sheet==='done');
+  return '<div class="task-row tchk'+(t.proj?'':' noproj')+(done?' done':'')+'" style="--mk:'+spc.color+'" data-task="'+t.id+'">'+
+    pfx+'<span class="tbox'+(done?' on':'')+'" data-tchk="'+t.id+'">'+(done?'✓':'')+'</span>'+
+    '<span class="ttl" style="'+(done?'text-decoration:line-through;color:#8a9a9a':'')+'">'+esc(t.title)+'</span>'+
     (t.sub&&t.sub.length?'<span class="stepin">≡'+t.sub.length+'</span>':'')+
     '</div>';
 }
@@ -1455,6 +1459,17 @@ document.addEventListener('click',function(ev){
   var b=ev.target.closest?ev.target.closest('[data-newsku]'):null;
   if(b){var nm=prompt('Что купить');if(nm&&nm.trim()){S.tasks.push({id:uid(),title:nm.trim(),sheet:'all',sid:'s9',created:Date.now()});save();render();}return;}
 },false);
+
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('[data-tchk]'):null;
+  if(!b)return;
+  ev.stopPropagation();
+  var t=byId(b.getAttribute('data-tchk'));if(!t)return;
+  var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};
+  if(t.state==='done'||t.sheet==='done'){t.state='new';t.sheet='all';t.doneAt=null;t.keepDone=false;}
+  else{t.state='done';t.sheet='done';t.doneAt=Date.now();t.keepDone=true;try{snd('dogbark');}catch(e){}}
+  pushUndo(t,p);save();window.__keepScroll=true;window.__colLock=true;render();setTimeout(function(){window.__colLock=false;},400);
+},true);
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
