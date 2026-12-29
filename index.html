@@ -100,7 +100,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №142</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800"></div><div id="topBar" style="display:flex;gap:4px"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №143</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -166,6 +166,11 @@ function regMaterialize(){
     }
   });
   if(JSON.stringify(S.tasks)!==before)save();
+}
+function restartDay(){
+  var tk=todayKey();
+  if(S.regSkip){Object.keys(S.regSkip).forEach(function(k){if(k.indexOf('|'+tk)>0)delete S.regSkip[k];});}
+  S.day='';rollDay();save();render();try{toast('День перезапущен');}catch(e){}
 }
 function rollDay(){
   var tk=todayKey();
@@ -1241,7 +1246,7 @@ function openHMenu(){
   var ex=document.getElementById('hMenu');if(ex){ex.parentNode.removeChild(ex);return;}
   var d=document.createElement('div');d.id='hMenu';
   d.style.cssText='position:fixed;right:10px;top:52px;z-index:90;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:6px;min-width:190px;font-size:14px';
-  var items=[['inboxBtn','📥 Инбокс'],['anBtn','📊 Аналитика'],['saveBtn','💾 Сохранить в файл'],['loadBtn','📂 Загрузить из файла'],['copyBtn','📋 Копировать в буфер'],['reloadBtn','🔄 Обновить']];
+  var items=[['restartDayBtn','🔄 Перезапустить день'],['inboxBtn','📥 Инбокс'],['anBtn','📊 Аналитика'],['saveBtn','💾 Сохранить в файл'],['loadBtn','📂 Загрузить из файла'],['copyBtn','📋 Копировать в буфер'],['reloadBtn','🔄 Обновить']];
   items.forEach(function(it){
     var b=document.createElement('button');b.textContent=it[1];
     b.style.cssText='display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;font:inherit;border-radius:10px';
@@ -1262,6 +1267,10 @@ document.addEventListener('click',function(ev){
 document.addEventListener('click',function(ev){
   var rb=ev.target.closest?ev.target.closest('[data-freg]'):null;
   if(rb){filters.reg=(filters.reg+1)%3;render();return;}
+},false);
+
+document.addEventListener('click',function(ev){
+  if(ev.target&&ev.target.id==='restartDayBtn'){try{restartDay();}catch(e){}return;}
 },false);
 </script>
 
