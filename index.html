@@ -108,9 +108,11 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 .kcol[data-kcol="all"] .grp-row{white-space:nowrap}
 .tbody{margin-left:11px;border-left:1.6px solid #bccaca;padding-left:9px}
 .kcol[data-kcol="all"] .task-row,.kcol[data-kcol="all"] .grp-row{border-left:0 !important}
-.kcol[data-kcol="all"] .tbody>.task-row::before,.kcol[data-kcol="all"] .tbody>.grp-row::before{content:'';display:inline-block;width:9px;height:0;border-top:1.6px solid #bccaca;position:relative;left:-9px;margin-right:0;flex:0 0 9px}
-.kcol[data-kcol="all"] .tbody>.task-row{padding-left:0 !important}
-.kcol[data-kcol="all"] .tbody>.grp-row{padding-left:0 !important}
+.kcol[data-kcol="all"] .tbody{margin-left:11px;padding-left:12px;position:relative}
+.kcol[data-kcol="all"] .tbody::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.6px;background:#bccaca}
+.kcol[data-kcol="all"] .tbody>.task-row,.kcol[data-kcol="all"] .tbody>.grp-row,.kcol[data-kcol="all"] .tbody>.tplus{position:relative;padding-left:2px !important;margin-left:0 !important}
+.kcol[data-kcol="all"] .tbody>.task-row::before,.kcol[data-kcol="all"] .tbody>.grp-row::before,.kcol[data-kcol="all"] .tbody>.tplus::before{content:'';display:block;position:absolute;left:-12px;top:50%;width:12px;height:1.6px;background:#bccaca;z-index:2}
+.kcol[data-kcol="all"] .tbody>*:last-child::after{content:'';position:absolute;left:-12px;top:50%;bottom:0;width:1.6px;background:#bccaca}
 .tbox{flex:0 0 17px;width:17px;height:17px;border:1.6px solid #b3c0c1;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#1f3a00;background:#fff;margin-right:3px}
 .tbox.on{background:#8fd400;border-color:#6ba600}
 .kcol[data-kcol="all"] .task-row::before{display:none !important}
@@ -120,7 +122,7 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №184</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №186</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -466,7 +468,7 @@ function treeInCol(){
       (t.sub&&t.sub.length?'<span class="stepin">≡'+t.sub.length+'</span>':'')+'</div>';
   }
   function plus(kind,val,color,title){
-    return '<button class="plusx" data-'+kind+'="'+val+'" style="color:'+color+'" title="'+(title||'')+'">+</button>';
+    return '<div class="tplus" style="padding:2px 0"><button class="plusx" data-'+kind+'="'+val+'" style="color:'+color+'" title="'+(title||'')+'">+</button></div>';
   }
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
