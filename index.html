@@ -98,7 +98,7 @@ nav button.on{color:var(--ink);background:var(--acc)}
 nav button span{display:block;font-size:17px;line-height:1.15}
 .empty{color:var(--mut);font-size:13px;padding:14px 4px}
 </style>
-<style>.tline{color:#a9b8ba;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre;letter-spacing:0}</style>
+<style>.tline{color:#a9b8ba;line-height:1.05;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre;letter-spacing:0}</style>
 <style>
 .kcol[data-kcol="all"] .grp-row{font-weight:700;font-size:14px}
 .kcol[data-kcol="all"] .task-row{padding-left:2px !important}
@@ -106,16 +106,21 @@ nav button span{display:block;font-size:17px;line-height:1.15}
 .kcol[data-kcol="all"] .tplus .plusx{margin:0}
 .kcol[data-kcol="all"] .task-row{display:flex;align-items:center;gap:2px;white-space:nowrap}
 .kcol[data-kcol="all"] .grp-row{white-space:nowrap}
-.tline{line-height:1;display:inline-block}
+.tbody{margin-left:11px;border-left:1.6px solid #bccaca;padding-left:9px}
+.kcol[data-kcol="all"] .task-row,.kcol[data-kcol="all"] .grp-row{border-left:0 !important}
+.kcol[data-kcol="all"] .tbody>.task-row::before,.kcol[data-kcol="all"] .tbody>.grp-row::before{content:'';display:inline-block;width:9px;height:0;border-top:1.6px solid #bccaca;position:relative;left:-9px;margin-right:0;flex:0 0 9px}
+.kcol[data-kcol="all"] .tbody>.task-row{padding-left:0 !important}
+.kcol[data-kcol="all"] .tbody>.grp-row{padding-left:0 !important}
 .tbox{flex:0 0 17px;width:17px;height:17px;border:1.6px solid #b3c0c1;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#1f3a00;background:#fff;margin-right:3px}
 .tbox.on{background:#8fd400;border-color:#6ba600}
-.kcol[data-kcol="all"] .task-row.tchk::before{display:none !important}
+.kcol[data-kcol="all"] .task-row::before{display:none !important}
+.kcol[data-kcol="all"] .task-row.noproj::before{display:none !important}
 .kcol[data-kcol="all"] .tlvl{margin:0}
-.tline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;white-space:pre}
+.tline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;white-space:pre;letter-spacing:-0.02em}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №179</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div></div><div class="brand"><img class="logoimg" src="logo.png" alt="С.Павлова"><span class="ver">· 4.0 №182</span><span class="hbtns"><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button></span></div>
 <main id="main"></main>
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -450,12 +455,18 @@ function kanCols(){
 /* дерево «Все дела» — внутри белой колонки */
 function treeInCol(){
   var h='';
-  function pref(pfx,last){return '<span class="tline">'+(pfx||'')+(last?'└ ':'├ ')+'</span>';}
-  function nextPfx(pfx,last){return (pfx||'')+(last?'  ':'│ ');}
-  function rowG(label,color,chev,clickAttr,cnt,extraL){
-    return '<div class="grp-row" style="border-left-color:transparent;background:transparent;padding:1px 2px;margin:0;display:flex;align-items:center;gap:4px" '+clickAttr+'>'+
-      (chev||'')+'<span style="color:'+color+(extraL?'':'')+'">'+label+'</span>'+
-      '<span class="gcnt">'+(cnt==null?'':cnt)+'</span></div>';
+  function box(inner){return '<div class="tbody">'+inner+'</div>';}
+  function node(cls,attrs,html){return '<div class="tnode '+cls+'" '+attrs+'>'+html+'</div>';}
+  function taskNode(t,sp){
+    var spc=sp||{color:'#ccc'};
+    var done=(t.state==='done'||t.sheet==='done');
+    return '<div class="task-row tchk'+(t.proj?'':' noproj')+(done?' done':'')+'" style="--mk:'+spc.color+'" data-task="'+t.id+'">'+
+      '<span class="tbox'+(done?' on':'')+'" data-tchk="'+t.id+'">'+(done?'✓':'')+'</span>'+
+      '<span class="ttl" style="'+(done?'text-decoration:line-through;color:#8a9a9a':'')+'">'+esc(t.title)+'</span>'+
+      (t.sub&&t.sub.length?'<span class="stepin">≡'+t.sub.length+'</span>':'')+'</div>';
+  }
+  function plus(kind,val,color,title){
+    return '<button class="plusx" data-'+kind+'="'+val+'" style="color:'+color+'" title="'+(title||'')+'">+</button>';
   }
   S.spheres.forEach(function(sp){
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
@@ -465,55 +476,42 @@ function treeInCol(){
     h+='<div class="sphere-plate'+(sp.light?' light':'')+'" style="background:'+sp.color+';'+(sp.light?'color:#1f1f1f;':'')+'" data-sph="'+sp.id+'">'+
        '<span class="chev">'+(o?'▾':'▸')+'</span>'+esc(sp.name)+(n?'<span class="scnt">'+n+'</span>':'')+'</div>';
     if(!o)return;
-    h+='<div class="tlvl">';
+    var inner='';
     if(sp.id==='s9'){
-      tasks.forEach(function(t,i2){h+=treeTaskRow(t,sp,pref('',i2===tasks.length-1));});
-      h+='<div class="tplus" style="padding-left:14px"><button class="plusx" data-newsku="1" style="color:#1f1f1f">+</button></div>';
-      h+='</div>';
+      tasks.forEach(function(t){inner+=taskNode(t,sp);});
+      inner+=plus('newsku','1','#1f1f1f');
+      h+=box(inner);
       return;
     }
-    /* собираем строки уровня сферы */
-    var items=[];
-    grps.forEach(function(g){items.push({t:'g',g:g});});
-    tasks.filter(function(t){return !t.gid;}).forEach(function(t){items.push({t:'k',k:t});});
-    items.forEach(function(it,ii){
-      var last=(ii===items.length-1), p1=pref('',last);
-      if(it.t==='g'){
-        var g=it.g;
-        var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
-        var go=openGrp[g.id]!==false;
-        h+=rowG(p1+'<span class="chev">'+(go?'▾':'▸')+'</span>'+esc(g.name),sp.color,null,'data-grp="'+g.id+'"',gt.length,false);
-        if(go){
-          var pfx2=nextPfx('',last);
-          var prs=S.projects.filter(function(p2){return p2.gid===g.id;});
-          var gk=gt.filter(function(t){return !t.proj;});
-          var items2=[];
-          prs.forEach(function(pr){items2.push({t:'p',p:pr});});
-          gk.forEach(function(t){items2.push({t:'k',k:t});});
-          items2.forEach(function(it2,jj){
-            var l2=(jj===items2.length-1), p2=pref(pfx2,l2);
-            if(it2.t==='p'){
-              var pr=it2.p;
-              var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
-              var po=openGrp['p'+pr.id]!==false;
-              h+=rowG(p2+esc(pr.name),sp.color,null,'data-proj="'+pr.id+'"',kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):''),true);
-              if(po){
-                var pfx3=nextPfx(pfx2,l2);
-                kids.forEach(function(t,kk){h+=treeTaskRow(t,sp,pref(pfx3,kk===kids.length-1));});
-                h+='<div class="tplus">'+pref(pfx3,kids.length===0)+'<button class="plusx" data-newtask="'+pr.id+'" style="color:'+sp.color+'" title="дело">+</button></div>';
-              }
-            }else{
-              h+=treeTaskRow(it2.k,sp,p2);
-            }
-          });
-          h+='<div class="tplus">'+pref(pfx2,items2.length===0)+'<button class="plusx" data-newproj="'+g.id+'" style="color:'+sp.color+'">+</button></div>';
-        }
-      }else{
-        h+=treeTaskRow(it.k,sp,p1);
+    grps.forEach(function(g){
+      var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
+      var go=openGrp[g.id]!==false;
+      inner+='<div class="grp-row gnode" style="border-left-color:transparent;background:transparent" data-grp="'+g.id+'">'+
+        '<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
+        '<span class="gcnt">'+gt.length+'</span></div>';
+      if(go){
+        var sub='';
+        S.projects.filter(function(p2){return p2.gid===g.id;}).forEach(function(pr){
+          var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
+          var po=openGrp['p'+pr.id]!==false;
+          sub+='<div class="grp-row proj pnode" style="border-left-color:transparent;background:transparent" data-proj="'+pr.id+'">'+
+            '<span class="projtri">'+(po?'▾':'▸')+'</span><span style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
+            '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
+          if(po){
+            var kk='';
+            kids.forEach(function(t){kk+=taskNode(t,sp);});
+            kk+=plus('newtask',pr.id,sp.color,'дело');
+            sub+=box(kk);
+          }
+        });
+        gt.filter(function(t){return !t.proj;}).forEach(function(t){sub+=taskNode(t,sp);});
+        sub+=plus('newproj',g.id,sp.color);
+        inner+=box(sub);
       }
     });
-    h+='<div class="tplus">'+pref('',items.length===0)+'<button class="plusx" data-newsg="'+sp.id+'" style="color:'+sp.color+'">+</button></div>';
-    h+='</div>';
+    tasks.filter(function(t){return !t.gid;}).forEach(function(t){inner+=taskNode(t,sp);});
+    inner+=plus('newsg',sp.id,sp.color);
+    h+=box(inner);
   });
   h+=regTree();
   return h;
