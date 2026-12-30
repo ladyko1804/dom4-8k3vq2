@@ -926,9 +926,70 @@ body[data-tab="all"] .brand .hbtns .hbempty{width:var(--ds-tap-ctl) !important;h
 html body main#main.anmode{overflow-y:auto !important;height:calc(100dvh - var(--ds-hdr-h) - var(--ds-nav-h)) !important;display:block !important;padding:0 10px calc(var(--ds-nav-h) + 20px) !important}
 </style><style id="ds-plus-dots-eq">
 .kcol[data-kcol="all"] .addplus,.kcol[data-kcol="all"] .nodots{width:20px !important;height:20px !important;min-width:20px !important;flex:0 0 20px !important;font-size:15px !important;line-height:18px !important}
+</style><style id="ds-taps">
+/* тап-зоны в дереве: + и ⋯ 26×26, строки чуть выше */
+.kcol[data-kcol="all"] .addplus,.kcol[data-kcol="all"] .nodots{width:26px !important;height:26px !important;min-width:26px !important;flex:0 0 26px !important;font-size:17px !important;line-height:22px !important;opacity:.85}
+.kcol[data-kcol="all"] li.node>.row{min-height:26px !important;padding-top:2px !important;padding-bottom:2px !important}
+.kcol[data-kcol="all"] ul.tree ul>.row::before{top:calc(var(--cy,12px) - .5px)}
+</style><style id="ds-colstretch">
+.kcol[data-kcol="all"] .klist{padding-bottom:34px !important}
+</style><style id="ds-inbox2">
+#main .inboxwrap{background:#fff;border:1.5px solid #2e9db0;border-radius:var(--ds-radius);padding:0 0 8px;min-height:0;flex:1 1 auto;display:flex;flex-direction:column;overflow-y:auto}
+#main .inboxadd{padding:10px 10px 8px}
+#main .inboxlist{padding:0 2px 8px}
+</style><style id="ds-font-lift">
+.kcol[data-kcol="all"] .label{font-size:15px !important}
+.kcol[data-kcol="all"] .count{font-size:12px !important}
+.kcol .ktitle,.inboxlabel{font-size:16px !important}
+.kcol .khead{font-size:14px !important}
+</style><style id="ds-sheet">
+.imenuOverlay{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.sheetBox{background:#fff;border-radius:16px 16px 0 0;padding:14px;display:flex;flex-direction:column;gap:8px;width:100%;max-width:420px}
+.sheetBox h4{margin:0 0 4px;font-size:15px;color:var(--ds-ink)}
+.sheetBox button{height:46px;border-radius:12px;border:1px solid var(--ds-line);background:#fff;font-size:15px;color:var(--ds-ink)}
+.sheetBox .shtCancel{color:var(--ds-mut)}
+.ibStep{display:flex;flex-direction:column;gap:6px}
+.ibStep label{font-size:12px;color:var(--ds-mut)}
+.ibStep select{height:42px;border-radius:10px;border:1.5px solid var(--ds-line);font-size:15px;padding:0 8px;background:#fff}
+.ibStep .shtOk{background:#2e9db0;border-color:#2e9db0;color:#fff;font-weight:700}
+.inboxfoot{display:flex;justify-content:center;padding:6px 0 2px}
+</style><style id="ds-tsec">
+.tsec{border:1.5px solid #dbe6ea;border-radius:12px;background:#fff;margin:0 0 8px}
+.tsecHead{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:pointer}
+.tsecName{font-size:15px;font-weight:700;color:var(--ds-ink)}
+.tsecCnt{font-size:12px;color:var(--ds-mut);margin-left:auto}
+.tsecArr{font-size:12px;color:var(--ds-mut)}
+.tsecBody{padding:0 2px 6px}
+</style><style id="ds-reghead">
+.reghead{display:flex;align-items:center;gap:6px;background:#8a949b;color:#fff;border-radius:8px;padding:0 6px 0 8px;margin:2px 0 4px;min-height:32px;box-sizing:border-box}
+.reghlabel{font-weight:800;font-size:15px;letter-spacing:.2px;line-height:1}
+.reghcnt{margin-left:auto;font-size:12px;opacity:.9}
+</style><style id="ds-collapse">
+#collapseBtn{font-size:17px}
+</style><style id="ds-hit">
+.kcol[data-kcol="all"] li.node>.row .check{position:relative}
+.kcol[data-kcol="all"] li.node>.row .check::after{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px}
+</style><style id="ds-ibnew">
+.ibNew{display:flex;gap:6px}
+.ibNew input{flex:1 1 auto;height:40px;border-radius:10px;border:1.5px solid var(--ds-line);padding:0 8px;font-size:14px}
+.ibNew button{height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--ds-line);background:#fff;font-size:14px}
+</style><style id="ds-rtree-plain">
+/* Регулярные дела: внутри — только цветной текст, без плашек/фона/рамок */
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row{background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important}
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row .label,
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row .toggle,
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row .count,
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row .addplus,
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row .nodots{background:transparent !important;color:var(--sph) !important;border-color:var(--sph) !important;opacity:1 !important}
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row .count{opacity:.85 !important}
+</style><style id="ds-rtree-rep">
+/* значок регулярности отдельным элементом; квадратик — контур цвета сферы */
+html body .kcol[data-kcol="all"] ul.rtree li.node.task>.row .tbox{color:var(--sph) !important;border-color:var(--sph) !important;background:transparent !important}
+html body .kcol[data-kcol="all"] ul.rtree li.node.task>.row .repicw{width:16px;height:16px;flex:0 0 16px;display:inline-flex;align-items:center;justify-content:center;color:var(--sph) !important}
+html body .kcol[data-kcol="all"] ul.rtree li.node.task>.row .repicw .repic{width:100%;height:100%;color:var(--sph) !important}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№325</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№348</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1068,7 +1129,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function uid(){return 'x'+Math.random().toString(36).slice(2,9);}
 function byId(id){for(var i=0;i<S.tasks.length;i++)if(S.tasks[i].id===id)return S.tasks[i];return null;}
 function sphere(id){for(var i=0;i<S.spheres.length;i++)if(S.spheres[i].id===id)return S.spheres[i];return null;}
-function toast(msg){var d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:12px;right:12px;bottom:120px;z-index:30;background:#23303a;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px';document.body.appendChild(d);}d.textContent=msg;d.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(function(){d.style.display='none';},2500);}
+function toast(msg){var d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:12px;right:12px;bottom:120px;z-index:30;background:#23303a;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px';document.body.appendChild(d);}d.textContent=msg;d.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(function(){d.style.display='none';},3000);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 /* ================= просмотр ================= */
@@ -1084,7 +1145,7 @@ function showUndo(){
   var el=document.getElementById('undoBar');if(!el)return;
   if(!S.undo.length){el.style.display='none';return;}
   el.style.display='flex';el.querySelector('span').textContent='↩ '+ (byId(S.undo[S.undo.length-1].id)||{title:''}).title.slice(0,26);
-  clearTimeout(window.__ut);window.__ut=setTimeout(function(){var b=document.getElementById('undoBar');if(b)b.style.display='none';},3000);
+  clearTimeout(window.__ut);window.__ut=setTimeout(function(){var b=document.getElementById('undoBar');if(b)b.style.display='none';},4000);
 }
 function doUndo(){
   if(!S.undo.length)return;
@@ -1144,7 +1205,7 @@ function treeHtml(){
     var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;}).filter(function(t){return !(sp.id==='s9'&&(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;}))));});
     var n=tasks.filter(function(t){return t.state!=='done';}).length+grps.length;
     if(n)any++;
-    var o=openSph[sp.id]!==false;
+    var o=(openSph[sp.id]===true);
     var lastSph=(si===S.spheres.length-1);
     h+='<div class="sphere-plate'+(sp.light?' light':'')+'" style="background:'+sp.color+';'+(sp.light?'color:#1f1f1f;':'')+'" data-sph="'+sp.id+'">'+
        '<span class="chev">'+(o?'▾':'▸')+'</span>'+esc(sp.name)+'<span class="scnt">'+n+'</span></div>';
@@ -1161,7 +1222,7 @@ function treeHtml(){
       if(r.t==='g'){
         var g=r.g;
         var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
-        var go=openGrp[g.id]!==false;
+        var go=(openGrp[g.id]===true);
         h+='<div class="grp-row" style="border-left-color:transparent;background:transparent;padding:2px 4px;margin:0" data-grp="'+g.id+'">'+
            pfx+'<span class="chev">'+(go?'▾':'▸')+'</span><span style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
            '<span class="gcnt">'+gt.length+'</span></div>';
@@ -1178,7 +1239,7 @@ function treeHtml(){
             if(it.t==='p'){
               var pr=it.p;
               var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
-              var po=openGrp['p'+pr.id]!==false;
+              var po=(openGrp['p'+pr.id]===true);
               h+='<div class="grp-row proj" style="border-left-color:transparent;background:transparent;padding:2px 4px;margin:0" data-proj="'+pr.id+'">'+
                  p2+'<span style="color:'+sp.color+'">'+esc(pr.name)+'</span>'+
                  '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
@@ -1253,13 +1314,13 @@ function subListHtml(arr,lvl,sp){
 function inboxHtml(){
   var h='<div class="inboxwrap">';
   h+='<div class="inboxadd"><input id="inNew" class="inboxinput" placeholder="Что пришло в голову?"><button class="inboxplus" id="inAdd" aria-label="Добавить">+</button></div>';
-  var list=S.tasks.filter(function(t){return !t.sid;});
+  var list=S.tasks.filter(function(t){return !t.sid&&!t.gid&&!t.proj&&(t.sheet||'all')==='all'&&t.state!=='done'&&t.sheet!=='done';});
   if(!list.length)h+='<div class="kempty">Пока пусто</div>';
   h+='<div class="inboxlist">';
   list.forEach(function(t){
     h+='<div class="inboxrow" data-task="'+t.id+'"><span class="inboxlabel">'+esc(t.title)+'</span><button class="inboxmore" data-imenu="'+t.id+'" aria-label="действия">⋯</button></div>';
   });
-  h+='</div></div>';
+  h+='</div><div class="inboxfoot"><button class="inboxplus" id="inAdd2" aria-label="Добавить">+</button></div></div>';
   return h;
 }
 var calY=new Date().getFullYear(),calM=new Date().getMonth(),calSel=null;
@@ -1296,29 +1357,29 @@ function treeMetrics(){
 
 function treeInCol(){
   function tog(open,id){return '<button class="toggle" type="button" aria-expanded="'+(open?'true':'false')+'" title="свернуть/развернуть">'+(open?'−':'+')+'</button>';}
-  function chk(id,done){return '<span class="check" role="checkbox" aria-checked="'+(done?'true':'false')+'" data-tchk="'+id+'" tabindex="-1">'+(done?'✓':'')+'</span>';}
+  function chk(id,done){return '<span class="check" role="checkbox" aria-checked="'+(done?'true':'false')+'" data-tchk="'+id+'" tabindex="-1" onclick="return window.__tchkClick(event)">'+(done?'✓':'')+'</span>';}
   function cnt(n){return '<span class="count">'+n+'</span>';}
   var out='<ul class="tree" role="tree" aria-label="Все дела">';
-  S.spheres.forEach(function(sp){
+  S.spheres.filter(function(x){return x.id!=='s9';}).forEach(function(sp){
     var col=sp.color;
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
     var allTasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;});
     var s9=sp.id==='s9';
     var tasks=s9?allTasks.filter(function(t){return !(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;})));}):allTasks;
-    var o=openSph[sp.id]!==false;
+    var o=(openSph[sp.id]===true);
     out+='<li class="node sphere" role="treeitem" aria-level="1" aria-expanded="'+(o?'true':'false')+'" style="--sph:'+col+'" data-sphli="'+sp.id+'" data-togrow="sph:'+sp.id+'">';
     out+='<div class="row">'+tog(o,sp.id)+'<span class="label sph">'+esc(sp.name).toUpperCase()+'</span>'+cnt(grps.length+tasks.length)+'<button class="addplus" data-addgrp="'+sp.id+'" title="Новая группа" aria-label="Новая группа">+</button>'+'<button class="nodots" data-nmenu="sph:'+sp.id+'" aria-label="действия">⋯</button></div>';
     if(o){
       out+='<ul>';
       grps.forEach(function(g){
         var gt=allTasks.filter(function(t){return t.gid===g.id;});
-        var go=openGrp[g.id]!==false;
+        var go=(openGrp[g.id]===true);
         out+='<li class="node group" role="treeitem" aria-level="2" aria-expanded="'+(go?'true':'false')+'" data-grpli="'+g.id+'" data-togrow="grp:'+g.id+'"><div class="row">'+tog(go,g.id)+'<span class="label grp">'+esc(g.name)+'</span>'+cnt(gt.length)+'<button class="addplus" data-addproj="'+g.id+'" title="Новый проект" aria-label="Новый проект">+</button>'+'<button class="nodots" data-nmenu="grp:'+g.id+'" aria-label="действия">⋯</button></div>';
         if(go){
           out+='<ul>';
           S.projects.filter(function(p2){return p2.gid===g.id;}).forEach(function(pr){
             var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
-            var po=openGrp['p'+pr.id]!==false;
+            var po=(openGrp['p'+pr.id]===true);
             var dl=pr.deadline?'<span class="dl">срок '+pr.deadline.split('-').reverse().join('.')+'</span>':'';
             out+='<li class="node project" role="treeitem" aria-level="3" aria-expanded="'+(po?'true':'false')+'" data-projli="'+pr.id+'" data-togrow="prj:'+pr.id+'"><div class="row">'+tog(po,'p'+pr.id)+chk(pr.id,!!pr.done)+'<span class="label prj">'+esc(pr.name)+'</span>'+dl+cnt(kids.length)+'<button class="addplus" data-addtask="'+pr.id+'" title="Новое дело" aria-label="Новое дело">+</button>'+'<button class="nodots" data-nmenu="prj:'+pr.id+'" aria-label="действия">⋯</button></div>';
             if(po){
@@ -1348,57 +1409,69 @@ function treeInCol(){
     out+='</li>';
   });
   out+='</ul>';
-  // регулярные — отдельным блоком ниже (как было)
   out+=regTree();
+  out+=buyTree();
   return out;
+}
+function buyTree(){
+  var sp=S.spheres.filter(function(x){return x.id==='s9';})[0];
+  if(!sp)return '';
+  var kids=S.tasks.filter(function(t){return t.sid==='s9'&&!t.repeat&&!t.regId&&!t.extra&&!(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;})));});
+  var o=(openSph['s9']===true);
+  var h='<ul class="tree buyzone"><li class="node sphere" role="treeitem" aria-level="1" aria-expanded="'+(o?'true':'false')+'" style="--sph:#ffffff" data-sphli="s9" data-togrow="sph:s9">';
+  h+='<div class="row"><button class="toggle" type="button" aria-expanded="'+(o?'true':'false')+'">'+(o?'−':'+')+'</button><span class="label sph">КУПИТЬ</span><span class="count">'+kids.length+'</span><button class="addplus" data-newsku="1" title="Что купить" aria-label="Что купить">+</button><button class="nodots" data-nmenu="sph:s9" aria-label="действия">⋯</button></div>';
+  if(o){
+    h+='<ul>';
+    kids.forEach(function(t){
+      h+='<li class="node task" role="treeitem" aria-level="4"><div class="row"><span class="check" role="checkbox" aria-checked="false" data-tchk="'+t.id+'" tabindex="-1"></span><span class="label tsk">'+esc(t.title)+'</span><button class="nodots" data-nmenu="tsk:'+t.id+'" aria-label="действия">⋯</button></div></li>';
+    });
+    h+='</ul>';
+  }
+  h+='</li></ul>';
+  return h;
 }
 
 function regTree(){
   if(!S.regGroups)S.regGroups=[];
   if(!S.regs)S.regs=[];
-  var o=(openSph['__reg']===true);
-  var total=S.regs.length;
-  var allOpen=(S.regAllOpen===true);
-  function fold(v){return '<span class="twb">'+(v?'−':'+')+'</span>';}
-  var h='<div class="trow srow" data-sph="__reg">'+fold(o)+
-    '<span class="tic" style="color:#3f5055">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
-    '<span class="ttl sphname" style="color:#3f5055">РЕГУЛЯРНЫЕ ДЕЛА</span>'+
-    (o?'<span class="chev2" data-regall="1" title="развернуть/свернуть всё" style="font-size:12px;margin-left:4px">'+(allOpen?'▾▾':'▸▸')+'</span>':'')+
-    '<span class="gcnt">'+total+'</span></div>';
-  if(!o)return h;
-  h+='<div class="tbody">';
+  function fold(key,open){return '<button class="toggle" data-rtog="'+key+'" aria-expanded="'+(open?'true':'false')+'">'+(open?'−':'+')+'</button>';}
+  var totalReg=S.regs.length;
+  var ro=(openSph['__reg']);
+  var h='<div class="reghead"><span class="reghlabel">РЕГУЛЯРНЫЕ ДЕЛА</span><span class="reghcnt">'+totalReg+'</span></div>';
+  if(ro===false)return h;
+  h+='<ul class="tree rtree">';
   S.spheres.forEach(function(sp){
     if(sp.id==='s9')return;
     var gg=S.regGroups.filter(function(g){return g.sid===sp.id;});
-    var go=allOpen||(openGrp['rg'+sp.id]===true);
-    var cnt=gg.length+S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;}).length;
-    h+='<div class="trow gnode" data-reggrp="'+sp.id+'">'+fold(go)+
-       '<span class="tic" style="color:'+sp.color+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
-       '<span class="ttl" style="color:'+sp.color+'">'+esc(sp.name)+'</span>'+
-       '<span class="gcnt">'+(cnt||'')+'</span></div>';
-    if(go){
-      var sub='';
+    var direct=S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;});
+    if(!gg.length&&!direct.length)return;
+    var so=(openSph['rg'+sp.id]===true);
+    h+='<li class="node sphere reg" aria-level="1" style="--sph:'+sp.color+'">';
+    h+='<div class="row" data-rtogrow="rg:'+sp.id+'">'+fold('rg:'+sp.id,so)+'<span class="label sph">'+esc(sp.name).toUpperCase()+'</span><span class="count">'+(gg.length+direct.length)+'</span><button class="addplus" data-addregg="'+sp.id+'" title="Новая группа" aria-label="Новая группа">+</button><button class="nodots" data-nmenu="rsph:'+sp.id+'" aria-label="действия">⋯</button></div>';
+    if(so){
+      h+='<ul>';
       gg.forEach(function(g){
         var rr=S.regs.filter(function(r){return r.gid===g.id;});
-        var so=allOpen||(openGrp['rs'+g.id]===true);
-        sub+='<div class="trow gnode" data-regg="'+g.id+'">'+fold(so)+
-             '<span class="tic" style="color:'+sp.color+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
-             '<span class="ttl" style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
-             '<span class="gcnt">'+rr.length+'</span></div>';
-        if(so){
-          var deep='';
-          rr.forEach(function(r){deep+=regRow(r);});
-          deep+='<div class="trow tplus"><button class="plusx" data-newreg="'+g.id+'" style="color:'+sp.color+'" title="дело">+</button></div>';
-          sub+='<div class="tbody">'+deep+'</div>';
+        var go=(openGrp['rs'+g.id]===true);
+        h+='<li class="node group reg" aria-level="2"><div class="row" data-rtogrow="rs:'+g.id+'">'+fold('rs:'+g.id,go)+'<span class="label grp">'+esc(g.name)+'</span><span class="count">'+rr.length+'</span><button class="addplus" data-addregd="'+g.id+'" title="Новое дело" aria-label="Новое дело">+</button></div>';
+        if(go){
+          h+='<ul>';
+          rr.forEach(function(r){h+=regRowNode(r);});
+          h+='</ul>';
         }
+        h+='</li>';
       });
-      S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;}).forEach(function(r){sub+=regRow(r);});
-      sub+='<div class="trow tplus"><button class="plusx" data-newregg="'+sp.id+'" style="color:'+sp.color+'" title="подгруппа">+</button></div>';
-      h+='<div class="tbody">'+sub+'</div>';
+      direct.forEach(function(r){h+=regRowNode(r);});
+      h+='</ul>';
     }
+    h+='</li>';
   });
-  h+='</div>';
+  h+='</ul>';
   return h;
+}
+function regRowNode(r){
+  var rep=repLabel(r)||'';
+  return '<li class="node task reg" aria-level="3"><div class="row"><span class="tbox rbox" data-reg="'+r.id+'"></span><span class="repicw">'+REP_SVG+'</span><span class="label tsk">'+esc(r.title)+'</span>'+(rep?'<span class="count">'+rep+'</span>':'')+'<button class="nodots" data-nmenu="reg:'+r.id+'" aria-label="действия">⋯</button></div></li>';
 }
 function regRow(r){
   var sp=sphere(r.sid)||{color:'#9aa7ad'};
@@ -1410,14 +1483,14 @@ function regRow(r){
 }
 function repLabel(r){
   var p=r.period||{};
-  if(p.k==='day')return 'ежедневно';
-  if(p.k==='days')return (p.n||2)+'× в день';
-  if(p.k==='week'){var ds=p.days||[];var nm=['пн','вт','ср','чт','пт','сб','вс'];return ds.map(function(d){return nm[d];}).join(', ');}
-  if(p.k==='month')return 'раз в месяц'+(p.day?' ('+p.day+' числа)':'');
-  if(p.k==='ndays')return 'раз в '+(p.n||1)+' дн';
-  if(p.k==='quarter')return 'раз в квартал';
-  if(p.k==='half')return 'раз в полгода';
-  if(p.k==='year')return 'раз в год'+(p.date?' ('+p.date.split('-').reverse().slice(0,2).join('.')+')':'');
+  if(p.k==='day')return '1/д';
+  if(p.k==='days')return (p.n||2)+'/д';
+  if(p.k==='week'){var ds=p.days||[];var nm=['пн','вт','ср','чт','пт','сб','вс'];return (ds.length||1)+'/нед'+(ds.length?' · '+ds.map(function(d){return nm[d];}).join(','):'');}
+  if(p.k==='month')return (p.n||1)+'/мес'+(p.day?' · '+p.day+' ч.':'');
+  if(p.k==='ndays')return '1/'+((p.n||1)+'дн');
+  if(p.k==='quarter')return (p.n||1)+'/кв';
+  if(p.k==='half')return (p.n||1)+'/6м';
+  if(p.k==='year')return (p.n||1)+'/год'+(p.date?' · '+p.date.split('-').reverse().slice(0,2).join('.'):'');
   return '';
 }
 
@@ -1488,11 +1561,13 @@ function kanHtml(){
   h+='<div class="kboard"><div class="kcols">';
   cols.forEach(function(c){
     var cnt=(c.items?c.items.length:0);
-    var headName=(c.k==='today'?'':c.name);
+    var headName='';
     h+='<div class="kwrap">';
     h+='<section class="kcol" data-kcol="'+c.k+'"><div class="khead"><b>'+headName+'</b>'+(c.items?'<span class="kcnt">'+cnt+'</span>':'')+'</div>';
     h+='<div class="klist"'+(c.k==='all'?' role="tree" aria-label="Все дела"':'')+'>';
-    if(c.k==='all'){
+    if(c.k==='today'){
+      h+=todaySections(c.items);
+    }else if(c.k==='all'){
       h+=treeInCol();
     }else if(c.k==='done'){
       var doneItems0=c.items.filter(fltOk);
@@ -1517,20 +1592,6 @@ function kanHtml(){
            '<div class="kmeta"><span class="ktimer" data-timer="'+t.id+'">'+fmtHMS(taskElapsed(t))+'</span> '+
            '<button class="tbtn" data-pause="'+t.id+'">'+(t.startAt?'⏸':'▶')+'</button> '+
            '<button class="tbtn stop" data-finish="'+t.id+'">■</button></div></div>';
-      });
-    }else{
-      var doneItems=c.items.filter(fltOk);
-      if(!doneItems.length)h+='<div class="kempty">Сегодня ещё ничего не сделано</div>';
-      doneItems.forEach(function(t){
-        var sp=sphere(t.sid)||{color:'#ccc'};
-        var dl=dlLabel(t)||'';
-        var tm=(t.plan?'⏰ '+t.plan+' мин':'');
-        h+='<div class="kcard" data-task="'+t.id+'">'+
-           '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+(t.star?' sqstar':'')+'">'+(t.star?'<span class="starin">★</span>':'')+'</span>'+repIcon(t)+
-           '<span class="ktitle">'+esc(t.title)+'</span>'+(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
-           (t.sub&&t.sub.length?'<span class="rchevs" style="margin-left:auto;font-size:22px;line-height:1;color:#4a6a6c;padding:0 4px">'+(openSubs[t.id]===true?'▾':'▸')+'</span>':'')+'</div>'+
-           '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div>'+
-           (t.sub&&t.sub.length&&openSubs[t.id]===true?('<div class="rsubs">'+t.sub.map(function(sx){return '<div class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0 4px 28px;font-size:13px"><span style="width:14px;height:14px;border:1.5px solid #bbb;border-radius:4px;display:inline-block'+(sx.done?';background:#b6fb07;border-color:#8bb800':'')+'"></span><span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></div>';}).join('')+'</div>'):'')+'</div>';
       });
     }
     h+='</div><button class="kadd" data-kadd="'+c.k+'" title="'+(c.k==='all'?'Новая сфера':'Новое дело')+'">+</button></section></div>';
@@ -1843,19 +1904,22 @@ document.getElementById('loadBtn').addEventListener('click',function(){
   inp.click();
 });
 document.getElementById('saveBtn').addEventListener('click',function(){
+  if(!ydToken()){
+    toast('Нужен токен Яндекса — открою окно');
+    askDiskToken('Токен не найден. Вставь OAuth-токен Диска — сохраню его в этом браузере и отправлю файл на Диск.');
+    return;
+  }
+  toast('Сохраняю на Диск…');
   try{
-    var txt=JSON.stringify(S,null,1);
-    if(navigator.share){ // «Поделиться» → можно выбрать Диск/Недавние
-      var f=new File([txt],'С.Павлова_данные.json',{type:'application/json'});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){
-        navigator.share({files:[f],title:'С.Павлова — данные'}).then(function(){toast('Файл отправлен');}).catch(function(){});
-        return;
-      }
-    }
-    var blob=new Blob([txt],{type:'application/json'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='С.Павлова_данные.json';document.body.appendChild(a);a.click();document.body.removeChild(a);
-    toast('Сохранено в Загрузки');
-  }catch(e){}
+    ydUpload().then(function(name){
+      toast('Сохранено на Диск ✓ /МойАгентбэкап/С.Павлова/'+name);
+    }).catch(function(e){
+      var msg=(e&&e.message)||'ошибка';
+      toast('Ошибка: '+msg);
+      if(/401|403|токен|unauthor/i.test(msg)) setDiskToken('');
+      if(/401|403|unauthor/i.test(msg)) askDiskToken('Токен Яндекс.Диска истёк или отозван ('+msg+'). Вставь новый.');
+    });
+  }catch(e){toast('Ошибка: '+((e&&e.message)||'не удалось отправить'));}
 });
 document.getElementById('reloadBtn').addEventListener('click',function(){try{regMaterialize();save();}catch(e){}
   var b=this; if(b.dataset.busy) return; b.dataset.busy='1'; b.style.opacity='.45';
@@ -1944,7 +2008,7 @@ function moveGroupOrTask(id){
   render();
 }
 document.getElementById('main').addEventListener('click',function(ev){
-  if(ev.target.id==='inAdd'){var el=document.getElementById('inNew');var v=(el&&el.value||'').trim();if(!v)return;S.tasks.push({id:uid(),title:v,sheet:'all',sid:'',created:Date.now()});save();render();return;}
+  if(ev.target.id==='inAdd'||ev.target.id==='inAdd2'){var el=document.getElementById('inNew');var v=(el&&el.value||'').trim();if(!v)return;S.tasks.push({id:uid(),title:v,sheet:'all',sid:'',created:Date.now()});save();render();return;}
   var as=ev.target.closest?ev.target.closest('[data-assign]'):null;
   if(as){var t=byId(as.getAttribute('data-assign'));if(t)openSpherePick(t);return;}
   var ka=ev.target.closest?ev.target.closest('[data-kadd]'):null;
@@ -1963,7 +2027,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var fb=ev.target.closest?ev.target.closest('[data-finish]'):null;
   if(fb){var t2=byId(fb.getAttribute('data-finish'));if(t2){t2.accMs=taskElapsed(t2);t2.startAt=null;toDone(t2);render();}return;}
   var sp=ev.target.closest?ev.target.closest('[data-sph]'):null;
-  if(sp){var id=sp.getAttribute('data-sph');if(id==='__reg'){openSph['__reg']=!(openSph['__reg']===true);}else{openSph[id]=(openSph[id]===false);}window.__keepScroll=true;render();return;}
+  if(sp){var id=sp.getAttribute('data-sph');if(id==='__reg'){openSph['__reg']=!(openSph['__reg']===true);}else{openSph[id]=(openSph[id]!==true);}window.__keepScroll=true;render();return;}
   var rgg=ev.target.closest?ev.target.closest('[data-reggrp]'):null;
   if(rgg){var idr=rgg.getAttribute('data-reggrp');openGrp['rg'+idr]=(openGrp['rg'+idr]===false);window.__keepScroll=true;render();return;}
   var rgp=ev.target.closest?ev.target.closest('[data-regg]'):null;
@@ -2336,7 +2400,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('click',function(ev){
   var b=ev.target.closest?ev.target.closest('[data-tchk]'):null;
   if(!b)return;
-  ev.stopPropagation();
+  ev.stopPropagation();ev.preventDefault();
   var t=byId(b.getAttribute('data-tchk'));if(!t)return;
   var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};
   if(t.state==='done'||t.sheet==='done'){t.state='new';t.sheet='all';t.doneAt=null;t.keepDone=false;}
@@ -2396,22 +2460,18 @@ document.addEventListener('click',function(ev){
   var key=row.getAttribute('data-togrow').split(':');
   var kind=key[0],id=key[1];
   if(kind==='sph'){
-    var isOpen=openSph[id]!==false;
+    var isOpen=(openSph[id]===true);
     if(isOpen){
       // всё развёрнуто? если да — свернуть сферу; иначе раскрыть группы полностью
-      var grps=S.groups.filter(function(g){return g.sid===id;});
-      var allOpen=grps.every(function(g){return openGrp[g.id]!==false;});
-      if(allOpen){openSph[id]=false;} else {grps.forEach(function(g){openGrp[g.id]=true;});openSph[id]=true;}
-    } else {openSph[id]=true;}
+      openSph[id] = false;
+    } else { openSph[id] = true; }
   } else if(kind==='grp'){
-    var go=openGrp[id]!==false;
+    var go=(openGrp[id]===true);
     if(go){
-      var prs=S.projects.filter(function(x){return x.gid===id;});
-      var allOpen2=prs.every(function(x){return openGrp['p'+x.id]!==false;});
-      if(allOpen2 && prs.length){openGrp[id]=false;} else {prs.forEach(function(x){openGrp['p'+x.id]=true;});openGrp[id]=true;}
-    } else {openGrp[id]=true;}
+      openGrp[id] = false;
+    } else { openGrp[id] = true; }
   } else if(kind==='prj'){
-    openGrp['p'+id]=(openGrp['p'+id]===false);
+    openGrp['p'+id]=(openGrp['p'+id]!==true);
   }
   window.__keepScroll=true;render();
 },false);
@@ -2446,7 +2506,8 @@ document.addEventListener('click',function(ev){
   var key=el.getAttribute('data-nmenu').split(':');
   var kind=key[0],id=key[1];
   var d=document.createElement('div');d.className='imenuOverlay';
-  d.innerHTML='<div class="imenuBox"><button data-nm="ren">Переименовать</button><button data-nm="del">Удалить</button><button data-nm="cancel">Отмена</button></div>';
+  var delBtn=(kind==='sph')?'':'<button data-nm="del">Удалить</button>';
+  d.innerHTML='<div class="imenuBox"><button data-nm="ren">Переименовать</button>'+delBtn+'<button data-nm="cancel">Отмена</button></div>';
   document.body.appendChild(d);
   d.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('[data-nm]'):null;
@@ -2457,27 +2518,293 @@ document.addEventListener('click',function(ev){
       if(kind==='grp'){var g=S.groups.filter(function(x){return x.id===id;})[0];if(!g)return;var nm2=prompt('Переименовать группу',g.name);if(nm2&&nm2.trim()){g.name=nm2.trim();save();render();}}
       if(kind==='prj'){var pr=S.projects.filter(function(x){return x.id===id;})[0];if(!pr)return;var nm3=prompt('Переименовать проект',pr.name);if(nm3&&nm3.trim()){pr.name=nm3.trim();save();render();}}
       if(kind==='tsk'){var t=byId(id);if(!t)return;var nm4=prompt('Переименовать дело',t.title);if(nm4&&nm4.trim()){t.title=nm4.trim();save();render();}}
+      if(kind==='reg'){var rr=(S.regs||[]).filter(function(x){return x.id===id;})[0];if(!rr)return;var nm5=prompt('Переименовать регулярное дело',rr.title);if(nm5&&nm5.trim()){rr.title=nm5.trim();save();render();}}
     } else if(act==='del'){
-      if(kind==='sph'){if(!confirm('Удалить сферу со всем содержимым?'))return;
-        S.spheres=S.spheres.filter(function(x){return x.id!==id;});
-        S.groups=S.groups.filter(function(x){return x.sid!==id;});
-        S.tasks=S.tasks.filter(function(x){return x.sid!==id;});
-      }
-      if(kind==='grp'){if(!confirm('Удалить группу с проектами и делами?'))return;
+      if(kind==='sph')return;
+      if(!confirm('Точно удалить?'))return;
+      if(kind==='grp'){
         var pids=S.projects.filter(function(x){return x.gid===id;}).map(function(x){return x.id;});
         S.projects=S.projects.filter(function(x){return x.gid!==id;});
         S.tasks=S.tasks.filter(function(x){return x.gid!==id && pids.indexOf(x.proj)<0;});
         S.groups=S.groups.filter(function(x){return x.id!==id;});
       }
-      if(kind==='prj'){if(!confirm('Удалить проект с делами?'))return;
+      if(kind==='prj'){
         S.projects=S.projects.filter(function(x){return x.id!==id;});
         S.tasks=S.tasks.filter(function(x){return x.proj!==id;});
       }
       if(kind==='tsk'){S.tasks=S.tasks.filter(function(x){return x.id!==id;});}
+      if(kind==='reg'){S.regs=(S.regs||[]).filter(function(x){return x.id!==id;});}
       save();render();
     }
   });
 },true);
+
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('.rtree .toggle'):null;
+  if(b){ev.stopPropagation();var k=b.getAttribute('data-rtog');
+    if(k.indexOf('rg:')===0){var id=k.slice(3);openSph['rg'+id]=!openSph['rg'+id];}
+    else if(k.indexOf('rs:')===0){var id2=k.slice(3);openGrp['rs'+id2]=!openGrp['rs'+id2];}
+    render();return;}
+  var row=ev.target.closest?ev.target.closest('.rtree [data-rtogrow]'):null;
+  if(row){var kk=row.getAttribute('data-rtogrow');
+    if(kk.indexOf('rg:')===0){var i3=kk.slice(3);openSph['rg'+i3]=!openSph['rg'+i3];}
+    else if(kk.indexOf('rs:')===0){var i4=kk.slice(3);openGrp['rs'+i4]=!openGrp['rs'+i4];}
+    render();return;}
+},true);
+
+/* ---------- Инбокс: распределение ---------- */
+function ibSheet(title,html){
+  var d=document.createElement('div');d.className='imenuOverlay';
+  d.innerHTML='<div class="sheetBox"><h4>'+esc(title)+'</h4>'+html+'<button class="shtCancel">Отмена</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(e){
+    if(e.target===d||e.target.classList.contains('shtCancel'))d.remove();
+  });
+  return d;
+}
+function ibOpenFor(t){
+  var d=document.createElement('div');d.className='imenuOverlay';
+  d.innerHTML='<div class="sheetBox"><h4>'+esc(t.title.slice(0,40))+'</h4>'+
+    '<button data-ib="proj">Проект</button>'+
+    '<button data-ib="reg">Регулярное</button>'+
+    '<button data-ib="buy">Купить</button>'+
+    '<button data-ib="plain">Просто дело</button>'+
+    '<button class="shtCancel">Отмена</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(e){
+    if(e.target===d||e.target.classList.contains('shtCancel')){d.remove();return;}
+    var b=e.target.closest?e.target.closest('[data-ib]'):null;if(!b)return;
+    var act=b.getAttribute('data-ib');d.remove();
+    ibRoute(t,act);
+  });
+}
+function ibRoute(t,act){
+  if(act==='buy'){
+    if(!confirm('Отправить в список "Купить"?'))return;
+    var tb=byId(t.id);if(!tb)return;tb.sid='s9';tb.sheet='all';delete tb.proj;delete tb.gid;save();render();return;
+  }
+  if(act==='plain'){
+    var d=ibSheet(t.title,'<button data-pl="today">На сегодня</button><button data-pl="date">На дату</button>');
+    d.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-pl]'):null;if(!b)return;
+      var k=b.getAttribute('data-pl');d.remove();
+      var tt=byId(t.id);if(!tt)return;
+      if(k==='today'){tt.sheet='today';tt.state='new';save();render();}
+      else{
+        var ds=prompt('Дата (ГГГГ-ММ-ДД)',new Date().toISOString().slice(0,10));
+        if(!ds)return;tt.sheet='today';tt.deadline=ds;save();render();
+      }
+    });
+    return;
+  }
+  var sphs=(S.spheres||[]).filter(function(x){return x.id!=='s9';});
+  if(!sphs.length){alert('Сначала заведи сферу');return;}
+  if(act==='proj'){
+    var html='<div class="ibStep"><label>Сфера</label><select id="ibSph">'+sphs.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('')+'</select>'+
+      '<label>Группа</label><select id="ibGrp"></select>'+
+      '<label>Проект</label><select id="ibPrj"></select>'+
+      '<div class="ibNew"><input id="ibNewName" placeholder="или новый проект / группа"><button id="ibNewBtn" type="button">Создать</button></div>'+
+      '<button class="shtOk" id="ibOk">Добавить</button></div>';
+    var d2=ibSheet('В проект',html);
+    function fillGrp(){
+      var sid=document.getElementById('ibSph').value;
+      var gs=S.groups.filter(function(g){return g.sid===sid;});
+      var gsel=document.getElementById('ibGrp');
+      gsel.innerHTML=gs.map(function(g){return '<option value="'+g.id+'">'+esc(g.name)+'</option>';}).join('')||'<option value="">— нет групп —</option>';
+      fillPrj();
+    }
+    function fillPrj(){
+      var gid=document.getElementById('ibGrp').value;
+      var ps=S.projects.filter(function(x){return x.gid===gid;});
+      var psel=document.getElementById('ibPrj');
+      psel.innerHTML=ps.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('')||'<option value="">— нет проектов —</option>';
+    }
+    fillGrp();
+    d2.addEventListener('change',function(e){
+      if(e.target.id==='ibSph')fillGrp();
+      else if(e.target.id==='ibGrp')fillPrj();
+    });
+    d2.addEventListener('click',function(e){
+      var nb=e.target.closest?e.target.closest('#ibNewBtn'):null;if(!nb)return;
+      var nm=(document.getElementById('ibNewName').value||'').trim();if(!nm)return;
+      var sid=document.getElementById('ibSph').value;
+      var gid=document.getElementById('ibGrp').value;
+      if(!gid){
+        var g={id:uid(),sid:sid,name:nm};S.groups.push(g);gid=g.id;
+      } else {
+        S.projects.push({id:uid(),gid:gid,name:nm,sub:[],deadline:null});
+      }
+      save();fillGrp();if(S.projects.length)document.getElementById('ibGrp').value=gid;
+      fillPrj();
+    });
+    d2.addEventListener('click',function(e){
+      var bb=(e.target.closest?e.target.closest('#ibOk'):null);if(!bb)return;
+      var sid=document.getElementById('ibSph').value;
+      var gid=document.getElementById('ibGrp').value;
+      var pid=document.getElementById('ibPrj').value;
+      if(!pid){alert('Нет проекта — создай проект в этой группе');return;}
+      var tid=t.id;
+      for(var k=0;k<S.tasks.length;k++){if(S.tasks[k].id===tid){S.tasks[k].sid=sid;S.tasks[k].gid=gid;S.tasks[k].proj=pid;S.tasks[k].sheet='all';}}
+      save();d2.remove();render();
+    });
+    return;
+  }
+  if(act==='reg'){
+    var html2='<div class="ibStep"><label>Сфера</label><select id="ibSph">'+sphs.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>';}).join('')+'</select>'+
+      '<label>Периодичность</label><select id="ibKind"><option value="day">1/д — каждый день</option><option value="week">по дням недели</option><option value="month">1/мес</option><option value="ndays">раз в N дней</option></select>'+
+      '<button class="shtOk" id="ibOk2">Добавить</button></div>';
+    var d3=ibSheet('Регулярное',html2);
+    d3.addEventListener('click',function(e){
+      var bb2=(e.target.closest?e.target.closest('#ibOk2'):null);if(!bb2)return;
+      var sid=document.getElementById('ibSph').value;
+      var kind=document.getElementById('ibKind').value;
+      if(!S.regs)S.regs=[];
+      S.regs.push({id:uid(),title:t.title,sid:sid,gid:null,period:{k:kind,day:1,n:2,days:[1,3]}});
+      S.tasks=S.tasks.filter(function(x){return x.id!==t.id;});
+      save();d3.remove();render();
+    });
+    return;
+  }
+}
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('.inboxrow'):null;
+  if(!el)return;
+  if(ev.target.closest('.inboxmore'))return;
+  var t=byId(el.getAttribute('data-task'));if(!t)return;
+  ibOpenFor(t);
+},true);
+
+if(!window.openTodaySec)window.openTodaySec={proj:true,reg:true,buy:true};
+function todaySections(items){
+  if(!window.openTodaySec)window.openTodaySec={proj:true,reg:true,buy:true};
+  var proj=[],reg=[],buy=[];
+  (items||[]).filter(function(t){return !!t&&fltOk(t);}).forEach(function(t){
+    if(!t)return;
+    if(t.repeat||t.regId)reg.push(t);
+    else if(t.sid==='s9')buy.push(t);
+    else proj.push(t);
+  });
+  function card(t){
+    var f=(typeof t.fact==='number'&&t.fact>0)?(t.fact+' мин'):'';
+    var dl=dlLabel(t)||'';
+    return '<div class="kcard krow2" data-task="'+t.id+'"><div class="krow">'+
+      '<span class="sq'+(t.repeat?' sqrep':'')+'"></span>'+repIcon(t)+
+      '<span class="ktitle">'+esc(t.title)+'</span>'+
+      (t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
+      ((f||dl)?'<span class="kfact" style="margin-left:auto;white-space:nowrap;flex:0 0 auto">'+(f||dl)+'</span>':'')+
+      '</div></div>';
+  }
+  function sec(key,name,arr){
+    arr=arr||[];
+    var o=(window.openTodaySec[key]!==false);
+    var h='<div class="tsec" data-ts="'+key+'"><div class="tsecHead" data-tsth="'+key+'"><span class="tsecName">'+name+'</span><span class="tsecCnt">'+arr.length+'</span><span class="tsecArr">'+(o?'▾':'▸')+'</span></div>';
+    if(o){
+      h+='<div class="tsecBody">';
+      if(!arr.length)h+='<div class="kempty">Пусто</div>';
+      arr.forEach(function(t){h+=card(t);});
+      h+='</div>';
+    }
+    h+='</div>';
+    return h;
+  }
+  return sec('proj','Проекты',proj)+sec('reg','Регулярные',reg)+sec('buy','Купить',buy);
+}
+document.addEventListener('click',function(ev){
+  var hd=ev.target.closest?ev.target.closest('[data-tsth]'):null;
+  if(!hd)return;
+  var k=hd.getAttribute('data-tsth');
+  window.openTodaySec[k]=!(window.openTodaySec[k]!==false);
+  render();
+},true);
+
+/* ---------- Свернуть/развернуть всё ---------- */
+var allCollapsed=false;
+function setAllOpen(v){
+  (S.spheres||[]).forEach(function(sp){openSph[sp.id]=v;});
+  (S.groups||[]).forEach(function(g){openGrp[g.id]=v;});
+  (S.projects||[]).forEach(function(pr){openGrp['p'+pr.id]=v;});
+  (S.groups||[]).forEach(function(g){openGrp['rs'+g.id]=v;});
+  openSph['__reg']=v;openSph['s9']=v;
+}
+document.getElementById('collapseBtn').addEventListener('click',function(){
+  allCollapsed=!allCollapsed;
+  setAllOpen(!allCollapsed);
+  save();render();
+});
+
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('.rtree .addplus'):null;
+  if(!el)return;
+  ev.stopPropagation();
+  if(el.hasAttribute('data-addregg')){
+    var sid=el.getAttribute('data-addregg');
+    var nm=prompt('Название группы');
+    if(nm&&nm.trim()){if(!S.regGroups)S.regGroups=[];S.regGroups.push({id:uid(),sid:sid,name:nm.trim()});save();render();}
+    return;
+  }
+  if(el.hasAttribute('data-addregd')){
+    var gid=el.getAttribute('data-addregd');
+    var g=(S.regGroups||[]).filter(function(x){return x.id===gid;})[0];
+    var nm2=prompt('Название дела');
+    if(nm2&&nm2.trim()){if(!S.regs)S.regs=[];S.regs.push({id:uid(),title:nm2.trim(),sid:g?g.sid:'',gid:gid,period:{k:'day',n:1,day:1,days:[1]}});S.regs.forEach(function(r){if(!r.gid)r.gid=gid;});save();render();}
+    return;
+  }
+},true);
+
+window.__tchkClick=function(ev){
+  ev.stopPropagation();ev.preventDefault();
+  var el=ev.currentTarget||ev.target.closest('[data-tchk]');
+  if(!el)return false;
+  var t=byId(el.getAttribute('data-tchk'));if(!t)return false;
+  var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.fact};
+  if(t.state==='done'||t.sheet==='done'){t.state='new';t.sheet='all';t.doneAt=null;t.keepDone=false;}
+  else{t.state='done';t.sheet='done';t.doneAt=Date.now();t.keepDone=true;try{snd('dogbark');}catch(e){}}
+  pushUndo(t,p);save();render();
+  return false;
+};
+
+/* ---------- Прямое сохранение на Яндекс.Диск (как в 3.0) ---------- */
+function ydToken(){try{return localStorage.getItem('ya_disk_token')||''}catch(e){return ''}}
+function ydUpload(){
+  var d=new Date(),p=function(n){return (n<10?'0':'')+n;};
+  var name='SPavlova_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'.json';
+  var dir='/МойАгентбэкап/С.Павлова';
+  var tok=ydToken();
+  var H={Authorization:'OAuth '+tok};
+  function jerr(r,what){
+    return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||'';}catch(e){m=t.slice(0,120);}throw new Error(what+' ['+r.status+'] '+(m||''));});
+  }
+  return fetch('https://cloud-api.yandex.net/v1/disk/resources?path='+encodeURIComponent(dir),{method:'PUT',headers:H})
+    .then(function(r){ if(r.status===409||r.ok) return null; return jerr(r,'папка'); })
+    .then(function(){return fetch('https://cloud-api.yandex.net/v1/disk/resources/upload?overwrite=true&path='+encodeURIComponent(dir+'/'+name),{headers:H});})
+    .then(function(r){ if(!r.ok) return jerr(r,'ссылка'); return r.json(); })
+    .then(function(j){
+      if(!j||!j.href) throw new Error('нет ссылки на загрузку');
+      return fetch(j.href,{method:'PUT',body:JSON.stringify(S)});
+    })
+    .then(function(r){ if(!r.ok) throw new Error('загрузка ['+r.status+']'); return name; });
+}
+function setDiskToken(v){
+  try{localStorage.setItem('ya_disk_token',v||'');}catch(e){}
+}
+function askDiskToken(reason){
+  var cur=ydToken();
+  var d=document.createElement('div');d.className='imenuOverlay';
+  d.innerHTML='<div class="sheetBox"><h4>Токен Яндекс.Диска</h4>'+
+    '<div style="font-size:13px;color:var(--ds-mut)">'+(reason||'')+'</div>'+
+    '<input id="ydTokIn" placeholder="OAuth-токен Диска" value="'+(cur?cur.replace(/&/g,'&amp;').replace(/"/g,'&quot;'):'')+'" style="height:44px;border-radius:10px;border:1.5px solid var(--ds-line);padding:0 10px;font-size:14px">'+
+    '<button class="shtOk" id="ydTokOk">Сохранить токен</button>'+
+    '<button class="shtCancel">Отмена</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(e){
+    if(e.target===d||e.target.classList.contains('shtCancel')){d.remove();return;}
+    if(e.target.id==='ydTokOk'){
+      var v=(document.getElementById('ydTokIn').value||'').trim();
+      setDiskToken(v);d.remove();
+      toast(v?'Токен сохранён':'Токен очищен');
+    }
+  });
+}
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
