@@ -885,9 +885,50 @@ main#main{padding-bottom:10px !important}
 .kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .label{color:#111 !important}
 .kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .toggle{color:#111 !important;border-color:#111 !important}
 .kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .count{color:#111 !important;opacity:.8}
+</style><style id="ds-inbox">
+.inboxwrap{display:flex;flex-direction:column;min-height:0}
+.inboxadd{display:flex;gap:8px;padding:10px 10px 8px}
+.inboxinput{flex:1 1 auto;height:44px;border-radius:12px;border:1.5px solid var(--ds-line);padding:0 12px;font-size:15px;background:#fff}
+.inboxplus{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ds-line);background:#fff;font-size:22px;line-height:1;color:var(--ds-ink);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.inboxlist{display:flex;flex-direction:column;padding:0 10px 10px}
+.inboxrow{display:flex;align-items:center;gap:6px;min-height:22px;padding:3px 2px;border-bottom:1px solid var(--ds-line)}
+.inboxlabel{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.4;color:var(--ds-ink);overflow-wrap:anywhere;word-break:break-word}
+.inboxmore{width:26px;height:26px;min-width:26px;border:0;background:transparent;color:var(--ds-mut);font-size:18px;line-height:1;padding:0;border-radius:6px}
+</style><style id="ds-addplus">
+/* «+» добавления: маленький, без рамки, в конце строки */
+.kcol[data-kcol="all"] .addplus{width:18px;height:18px;min-width:18px;min-height:0;flex:0 0 18px;margin:0 0 0 4px;padding:0;
+  border:0;background:transparent;color:var(--sph,var(--ds-mut));font-size:16px;line-height:14px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;opacity:.7;border-radius:4px}
+.kcol[data-kcol="all"] .addplus:hover{opacity:1}
+.kcol[data-kcol="all"] li.node.sphere>.row .addplus{color:#fff !important}
+.kcol[data-kcol="all"] li.node.group>.row .addplus{color:#1b2a2e !important}
+.kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .addplus{color:#111 !important}
+</style><style id="ds-imenu">
+.imenuOverlay{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:60}
+.imenuBox{background:#fff;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:200px}
+.imenuBox button{height:44px;border-radius:10px;border:1px solid var(--ds-line);background:#fff;font-size:15px;color:var(--ds-ink)}
+</style><style id="ds-nodots">
+.kcol[data-kcol="all"] .nodots{width:18px;height:18px;min-width:18px;min-height:0;flex:0 0 18px;margin:0;padding:0;border:0;background:transparent;
+  color:var(--sph,var(--ds-mut));font-size:14px;line-height:14px;opacity:.55;display:inline-flex;align-items:center;justify-content:center}
+.kcol[data-kcol="all"] li.node.sphere>.row .nodots{color:#fff !important}
+.kcol[data-kcol="all"] li.node.group>.row .nodots{color:#1b2a2e !important}
+.kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .nodots{color:#111 !important}
+</style><style id="ds-hdr-ctl">
+body[data-tab="all"] .brand .hbtns button,
+body[data-tab="all"] .brand .hbtns .hbempty{width:var(--ds-tap-ctl) !important;height:var(--ds-tap-ctl) !important;min-width:var(--ds-tap-ctl) !important;min-height:0 !important;font-size:16px !important;border-radius:var(--ds-radius-sm) !important}
+</style><style id="ds-an-pad">
+#main h2.sect + div, #main .anwrap{padding-bottom:60px}
+</style><style id="ds-s9-grid">
+.kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row{padding-left:0 !important;margin-left:-2px !important;margin-right:2px !important}
+</style><style id="ds-itogi">
+#main.anmode{overflow-y:auto !important;padding-bottom:calc(var(--ds-nav-h) + 16px) !important;display:block !important;height:auto !important}
+</style><style id="ds-itogi2">
+html body main#main.anmode{overflow-y:auto !important;height:calc(100dvh - var(--ds-hdr-h) - var(--ds-nav-h)) !important;display:block !important;padding:0 10px calc(var(--ds-nav-h) + 20px) !important}
+</style><style id="ds-plus-dots-eq">
+.kcol[data-kcol="all"] .addplus,.kcol[data-kcol="all"] .nodots{width:20px !important;height:20px !important;min-width:20px !important;flex:0 0 20px !important;font-size:15px !important;line-height:18px !important}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№314</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№325</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1208,16 +1249,17 @@ function subListHtml(arr,lvl,sp){
   return h;
 }
 
-/* ---------- Инбокс ---------- */
+/* ---------- Инбокс: простой список нераспределённых ---------- */
 function inboxHtml(){
-  var h='<h2 class="sect">Инбокс</h2>';
+  var h='<div class="inboxwrap">';
+  h+='<div class="inboxadd"><input id="inNew" class="inboxinput" placeholder="Что пришло в голову?"><button class="inboxplus" id="inAdd" aria-label="Добавить">+</button></div>';
   var list=S.tasks.filter(function(t){return !t.sid;});
-  h+='<div style="display:flex;gap:8px;margin-bottom:8px"><input id="inNew" placeholder="Что пришло в голову?" style="flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:15px"><button class="tbtn" id="inAdd" style="width:44px;height:44px;font-size:20px">+</button></div>';
-  if(!list.length)h+='<div class="empty">Мысль → сфера → уезжает в «Все дела».</div>';
+  if(!list.length)h+='<div class="kempty">Пока пусто</div>';
+  h+='<div class="inboxlist">';
   list.forEach(function(t){
-    h+='<div class="task-row" data-task="'+t.id+'"><span class="ttl">'+esc(t.title)+'</span>'+
-       '<button class="tbtn" data-assign="'+t.id+'" style="margin-left:auto;width:auto;padding:0 10px;font-size:12px">сфера ▾</button></div>';
+    h+='<div class="inboxrow" data-task="'+t.id+'"><span class="inboxlabel">'+esc(t.title)+'</span><button class="inboxmore" data-imenu="'+t.id+'" aria-label="действия">⋯</button></div>';
   });
+  h+='</div></div>';
   return h;
 }
 var calY=new Date().getFullYear(),calM=new Date().getMonth(),calSel=null;
@@ -1264,26 +1306,26 @@ function treeInCol(){
     var s9=sp.id==='s9';
     var tasks=s9?allTasks.filter(function(t){return !(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;})));}):allTasks;
     var o=openSph[sp.id]!==false;
-    out+='<li class="node sphere" role="treeitem" aria-level="1" aria-expanded="'+(o?'true':'false')+'" style="--sph:'+col+'" data-sphli="'+sp.id+'">';
-    out+='<div class="row">'+tog(o,sp.id)+'<span class="label sph">'+esc(sp.name).toUpperCase()+'</span>'+cnt(grps.length+tasks.length)+'</div>';
+    out+='<li class="node sphere" role="treeitem" aria-level="1" aria-expanded="'+(o?'true':'false')+'" style="--sph:'+col+'" data-sphli="'+sp.id+'" data-togrow="sph:'+sp.id+'">';
+    out+='<div class="row">'+tog(o,sp.id)+'<span class="label sph">'+esc(sp.name).toUpperCase()+'</span>'+cnt(grps.length+tasks.length)+'<button class="addplus" data-addgrp="'+sp.id+'" title="Новая группа" aria-label="Новая группа">+</button>'+'<button class="nodots" data-nmenu="sph:'+sp.id+'" aria-label="действия">⋯</button></div>';
     if(o){
       out+='<ul>';
       grps.forEach(function(g){
         var gt=allTasks.filter(function(t){return t.gid===g.id;});
         var go=openGrp[g.id]!==false;
-        out+='<li class="node group" role="treeitem" aria-level="2" aria-expanded="'+(go?'true':'false')+'" data-grpli="'+g.id+'"><div class="row">'+tog(go,g.id)+'<span class="label grp">'+esc(g.name)+'</span>'+cnt(gt.length)+'</div>';
+        out+='<li class="node group" role="treeitem" aria-level="2" aria-expanded="'+(go?'true':'false')+'" data-grpli="'+g.id+'" data-togrow="grp:'+g.id+'"><div class="row">'+tog(go,g.id)+'<span class="label grp">'+esc(g.name)+'</span>'+cnt(gt.length)+'<button class="addplus" data-addproj="'+g.id+'" title="Новый проект" aria-label="Новый проект">+</button>'+'<button class="nodots" data-nmenu="grp:'+g.id+'" aria-label="действия">⋯</button></div>';
         if(go){
           out+='<ul>';
           S.projects.filter(function(p2){return p2.gid===g.id;}).forEach(function(pr){
             var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
             var po=openGrp['p'+pr.id]!==false;
             var dl=pr.deadline?'<span class="dl">срок '+pr.deadline.split('-').reverse().join('.')+'</span>':'';
-            out+='<li class="node project" role="treeitem" aria-level="3" aria-expanded="'+(po?'true':'false')+'" data-projli="'+pr.id+'"><div class="row">'+tog(po,'p'+pr.id)+chk(pr.id,!!pr.done)+'<span class="label prj">'+esc(pr.name)+'</span>'+dl+cnt(kids.length)+'</div>';
+            out+='<li class="node project" role="treeitem" aria-level="3" aria-expanded="'+(po?'true':'false')+'" data-projli="'+pr.id+'" data-togrow="prj:'+pr.id+'"><div class="row">'+tog(po,'p'+pr.id)+chk(pr.id,!!pr.done)+'<span class="label prj">'+esc(pr.name)+'</span>'+dl+cnt(kids.length)+'<button class="addplus" data-addtask="'+pr.id+'" title="Новое дело" aria-label="Новое дело">+</button>'+'<button class="nodots" data-nmenu="prj:'+pr.id+'" aria-label="действия">⋯</button></div>';
             if(po){
               out+='<ul>';
               kids.forEach(function(t){
                 var d=(t.state==='done'||t.sheet==='done');
-                out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span></div></li>';
+                out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span><button class="nodots" data-nmenu="tsk:'+t.id+'" aria-label="действия">⋯</button></div></li>';
               });
               out+='</ul>';
             }
@@ -1291,7 +1333,7 @@ function treeInCol(){
           });
           gt.filter(function(t){return !t.proj;}).forEach(function(t){
             var d=(t.state==='done'||t.sheet==='done');
-            out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span></div></li>';
+            out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span><button class="nodots" data-nmenu="tsk:'+t.id+'" aria-label="действия">⋯</button></div></li>';
           });
           out+='</ul>';
         }
@@ -1299,7 +1341,7 @@ function treeInCol(){
       });
       tasks.filter(function(t){return !t.gid;}).forEach(function(t){
         var d=(t.state==='done'||t.sheet==='done');
-        out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span></div></li>';
+        out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span><button class="nodots" data-nmenu="tsk:'+t.id+'" aria-label="действия">⋯</button></div></li>';
       });
       out+='</ul>';
     }
@@ -1776,7 +1818,7 @@ document.addEventListener('scroll',function(ev){
   }
 },true);
 document.getElementById('inboxBtn').addEventListener('click',function(){tab='inbox';renderNav();render();});
-document.getElementById('anBtn').addEventListener('click',function(){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';});
+document.getElementById('anBtn').addEventListener('click',function(){document.getElementById('main').classList.add('anmode');document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px;padding-bottom:80px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';});
 document.getElementById('copyBtn').addEventListener('click',function(){
   try{
     var txt=JSON.stringify(S);
@@ -1828,7 +1870,9 @@ document.getElementById('reloadBtn').addEventListener('click',function(){try{reg
 document.getElementById('nav').addEventListener('click',function(ev){
   var b=ev.target.closest?ev.target.closest('button[data-tab]'):null;
   if(!b)return;
-  tab=b.getAttribute('data-tab');window.__scrollToTab=true;render();
+  tab=b.getAttribute('data-tab');window.__scrollToTab=true;
+  try{renderNav();}catch(e){}
+  render();
 });
 
 document.getElementById('undoBtn').addEventListener('click',doUndo);
@@ -1900,7 +1944,7 @@ function moveGroupOrTask(id){
   render();
 }
 document.getElementById('main').addEventListener('click',function(ev){
-  if(ev.target.id==='inAdd'){var v=(document.getElementById('inNew').value||'').trim();if(!v)return;S.tasks.push({id:uid(),title:v,sheet:'all',sid:'',created:Date.now()});save();render();return;}
+  if(ev.target.id==='inAdd'){var el=document.getElementById('inNew');var v=(el&&el.value||'').trim();if(!v)return;S.tasks.push({id:uid(),title:v,sheet:'all',sid:'',created:Date.now()});save();render();return;}
   var as=ev.target.closest?ev.target.closest('[data-assign]'):null;
   if(as){var t=byId(as.getAttribute('data-assign'));if(t)openSpherePick(t);return;}
   var ka=ev.target.closest?ev.target.closest('[data-kadd]'):null;
@@ -1909,7 +1953,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var ab=ev.target.closest?ev.target.closest('[data-analytics]'):null;
   if(ab){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';return;}
   var bb=ev.target.closest?ev.target.closest('[data-back]'):null;
-  if(bb){render();return;}
+  if(bb){document.getElementById('main').classList.remove('anmode');render();return;}
   var cb=ev.target.closest?ev.target.closest('[data-cal]'):null;
   if(cb){var dir=parseInt(cb.getAttribute('data-cal'),10);calM+=dir;if(calM<0){calM=11;calY--;}if(calM>11){calM=0;calY++;}render();return;}
   var cd=ev.target.closest?ev.target.closest('[data-calday]'):null;
@@ -2316,6 +2360,124 @@ document.addEventListener('click',function(ev){
   var mo=new MutationObserver(function(){try{treeMetrics();}catch(e){}});
   mo.observe(m,{childList:true,subtree:true});
 })();
+
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('.addplus'):null;
+  if(!el)return;
+  ev.stopPropagation();
+  var nm,id;
+  if(el.hasAttribute('data-addgrp')){
+    id=el.getAttribute('data-addgrp');nm=prompt('Название группы');
+    if(nm&&nm.trim()){S.groups.push({id:uid(),sid:id,name:nm.trim()});save();render();}
+    return;
+  }
+  if(el.hasAttribute('data-addproj')){
+    id=el.getAttribute('data-addproj');nm=prompt('Название проекта');
+    if(nm&&nm.trim()){S.projects.push({id:uid(),gid:id,name:nm.trim(),sub:[],deadline:null});save();render();}
+    return;
+  }
+  if(el.hasAttribute('data-addtask')){
+    id=el.getAttribute('data-addtask');nm=prompt('Название дела');
+    if(nm&&nm.trim()){
+      var pr=S.projects.filter(function(x){return x.id===id;})[0];if(!pr)return;
+      var g=S.groups.filter(function(x){return x.id===pr.gid;})[0]||{};
+      S.tasks.push({id:uid(),title:nm.trim(),sid:g.sid||'',gid:pr.gid,proj:pr.id,sheet:'all',created:Date.now()});
+      save();render();
+    }
+    return;
+  }
+},true);
+
+document.addEventListener('click',function(ev){
+  var ck=ev.target.closest?ev.target.closest('.check,.addplus,.toggle'):null;
+  if(ck)return;
+  var row=ev.target.closest?ev.target.closest('[data-togrow]'):null;
+  if(!row)return;
+  var key=row.getAttribute('data-togrow').split(':');
+  var kind=key[0],id=key[1];
+  if(kind==='sph'){
+    var isOpen=openSph[id]!==false;
+    if(isOpen){
+      // всё развёрнуто? если да — свернуть сферу; иначе раскрыть группы полностью
+      var grps=S.groups.filter(function(g){return g.sid===id;});
+      var allOpen=grps.every(function(g){return openGrp[g.id]!==false;});
+      if(allOpen){openSph[id]=false;} else {grps.forEach(function(g){openGrp[g.id]=true;});openSph[id]=true;}
+    } else {openSph[id]=true;}
+  } else if(kind==='grp'){
+    var go=openGrp[id]!==false;
+    if(go){
+      var prs=S.projects.filter(function(x){return x.gid===id;});
+      var allOpen2=prs.every(function(x){return openGrp['p'+x.id]!==false;});
+      if(allOpen2 && prs.length){openGrp[id]=false;} else {prs.forEach(function(x){openGrp['p'+x.id]=true;});openGrp[id]=true;}
+    } else {openGrp[id]=true;}
+  } else if(kind==='prj'){
+    openGrp['p'+id]=(openGrp['p'+id]===false);
+  }
+  window.__keepScroll=true;render();
+},false);
+
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('[data-imenu]'):null;
+  if(!el)return;
+  ev.stopPropagation();
+  var id=el.getAttribute('data-imenu');
+  var t=byId(id);if(!t)return;
+  var d=document.createElement('div');
+  d.className='imenuOverlay';
+  d.innerHTML='<div class="imenuBox">'+
+    '<button data-im="ren">Переименовать</button>'+
+    '<button data-im="del">Удалить</button>'+
+    '<button data-im="cancel">Отмена</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-im]'):null;
+    if(!b && e.target!==d)return;
+    var act=b?b.getAttribute('data-im'):'cancel';
+    d.remove();
+    if(act==='ren'){var nm=prompt('Новое название',t.title);if(nm&&nm.trim()){t.title=nm.trim();save();render();}}
+    else if(act==='del'){S.tasks=S.tasks.filter(function(x){return x.id!==id;});save();render();}
+  });
+},true);
+
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('[data-nmenu]'):null;
+  if(!el)return;
+  ev.stopPropagation();
+  var key=el.getAttribute('data-nmenu').split(':');
+  var kind=key[0],id=key[1];
+  var d=document.createElement('div');d.className='imenuOverlay';
+  d.innerHTML='<div class="imenuBox"><button data-nm="ren">Переименовать</button><button data-nm="del">Удалить</button><button data-nm="cancel">Отмена</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-nm]'):null;
+    var act=b?b.getAttribute('data-nm'):'cancel';
+    d.remove();
+    if(act==='ren'){
+      if(kind==='sph'){var sp=S.spheres.filter(function(x){return x.id===id;})[0];if(!sp)return;var nm=prompt('Переименовать сферу',sp.name);if(nm&&nm.trim()){sp.name=nm.trim();save();render();}}
+      if(kind==='grp'){var g=S.groups.filter(function(x){return x.id===id;})[0];if(!g)return;var nm2=prompt('Переименовать группу',g.name);if(nm2&&nm2.trim()){g.name=nm2.trim();save();render();}}
+      if(kind==='prj'){var pr=S.projects.filter(function(x){return x.id===id;})[0];if(!pr)return;var nm3=prompt('Переименовать проект',pr.name);if(nm3&&nm3.trim()){pr.name=nm3.trim();save();render();}}
+      if(kind==='tsk'){var t=byId(id);if(!t)return;var nm4=prompt('Переименовать дело',t.title);if(nm4&&nm4.trim()){t.title=nm4.trim();save();render();}}
+    } else if(act==='del'){
+      if(kind==='sph'){if(!confirm('Удалить сферу со всем содержимым?'))return;
+        S.spheres=S.spheres.filter(function(x){return x.id!==id;});
+        S.groups=S.groups.filter(function(x){return x.sid!==id;});
+        S.tasks=S.tasks.filter(function(x){return x.sid!==id;});
+      }
+      if(kind==='grp'){if(!confirm('Удалить группу с проектами и делами?'))return;
+        var pids=S.projects.filter(function(x){return x.gid===id;}).map(function(x){return x.id;});
+        S.projects=S.projects.filter(function(x){return x.gid!==id;});
+        S.tasks=S.tasks.filter(function(x){return x.gid!==id && pids.indexOf(x.proj)<0;});
+        S.groups=S.groups.filter(function(x){return x.id!==id;});
+      }
+      if(kind==='prj'){if(!confirm('Удалить проект с делами?'))return;
+        S.projects=S.projects.filter(function(x){return x.id!==id;});
+        S.tasks=S.tasks.filter(function(x){return x.proj!==id;});
+      }
+      if(kind==='tsk'){S.tasks=S.tasks.filter(function(x){return x.id!==id;});}
+      save();render();
+    }
+  });
+},true);
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
