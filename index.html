@@ -835,9 +835,59 @@ main#main{padding-bottom:10px !important}
 .kcol[data-kcol="all"] ul.tree>li>.row{padding-left:0 !important}
 </style><style id="ds-tree-empty-ul">
 .kcol[data-kcol="all"] ul.tree ul:empty{display:none}
+</style><style id="ds-tree-center">
+/* 1-3: единое центрирование и рамки квадратиков */
+.kcol[data-kcol="all"] .node>.row{align-items:center !important}
+.kcol[data-kcol="all"] .check,.kcol[data-kcol="all"] .toggle{box-sizing:border-box !important;margin-top:0 !important;margin-bottom:0 !important;align-self:center !important}
+.kcol[data-kcol="all"] .check{border:2px solid var(--sph) !important}
+.kcol[data-kcol="all"] .toggle{border:1px solid var(--sph) !important}
+/* 4: toggle у проекта и check у дела на своих осях — фиксированные margin */
+.kcol[data-kcol="all"] .node.project>.row>.toggle{margin:0 2px 0 0 !important}
+.kcol[data-kcol="all"] .node.project>.row>.check{margin:0 !important}
+.kcol[data-kcol="all"] .node.task>.row>.check{margin:0 !important}
+/* 5: нижний отступ, чтобы последняя строка не перекрывалась кнопкой «+» */
+.kcol[data-kcol="all"] .klist{padding-bottom:8px}
+</style><style id="ds-tree-task-indent">
+/* дело внутри проекта — глубже проекта на шаг: check ≥ 85, текст ≥ 107 */
+.kcol[data-kcol="all"] ul.tree li.node.project>ul>li.node.task>.row{padding-left:20px !important}
+.kcol[data-kcol="all"] ul.tree li.node.project>ul>li.node.task>.row::before{left:-16px !important;width:36px !important}
+</style><style id="ds-tree-plates">
+/* Плашки: сфера — цветная, группа — бледная; без сдвига осей и без карточек вокруг строк */
+.kcol[data-kcol="all"] li.node.sphere>.row,
+.kcol[data-kcol="all"] li.node.group>.row{
+  border-radius:8px; padding-top:3px !important; padding-bottom:3px !important;
+  padding-right:6px !important; padding-left:0 !important;
+  margin:1px 0 !important; box-sizing:border-box;
+}
+.kcol[data-kcol="all"] li.node.sphere>.row{background:var(--sph) !important}
+.kcol[data-kcol="all"] li.node.sphere>.row .label{color:#fff !important}
+.kcol[data-kcol="all"] li.node.sphere>.row .toggle{color:#fff !important;border-color:#fff !important;background:transparent !important}
+.kcol[data-kcol="all"] li.node.sphere>.row .count{color:#fff !important;opacity:.85}
+.kcol[data-kcol="all"] li.node.group>.row{background:color-mix(in srgb, var(--sph) 25%, #fff) !important}
+.kcol[data-kcol="all"] li.node.group>.row .label{color:#1b2a2e !important}
+.kcol[data-kcol="all"] li.node.group>.row .toggle{color:#1b2a2e !important;border-color:#1b2a2e !important}
+.kcol[data-kcol="all"] li.node.group>.row .count{color:#1b2a2e !important;opacity:.7}
+/* проект и дело — без плашки */
+.kcol[data-kcol="all"] li.node.project>.row,
+.kcol[data-kcol="all"] li.node.task>.row{background:transparent !important;border-radius:0 !important;margin:0 !important}
+.kcol[data-kcol="all"] li.node.project>.row .label{color:var(--sph) !important}
+.kcol[data-kcol="all"] li.node.task>.row .label{color:var(--sph) !important}
+</style><style id="ds-tree-plates2">
+/* все сферы — цветная плашка без обводки; текст белый/контрастный */
+.kcol[data-kcol="all"] li.node.sphere>.row{border:0 !important;box-shadow:none !important;background:var(--sph) !important}
+.kcol[data-kcol="all"] li.node.sphere>.row .label,
+.kcol[data-kcol="all"] li.node.sphere>.row .toggle,
+.kcol[data-kcol="all"] li.node.sphere>.row .count{color:#fff !important}
+.kcol[data-kcol="all"] li.node.sphere>.row .toggle{border-color:#fff !important;background:transparent !important}
+</style><style id="ds-s9-outline">
+/* КУПИТЬ: белая плашка с чёрной окантовкой, тёмный текст */
+.kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row{background:#fff !important;border:2px solid #8a8a8a !important;box-sizing:border-box !important}
+.kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .label{color:#111 !important}
+.kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .toggle{color:#111 !important;border-color:#111 !important}
+.kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .count{color:#111 !important;opacity:.8}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№300</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№314</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1208,7 +1258,7 @@ function treeInCol(){
   function cnt(n){return '<span class="count">'+n+'</span>';}
   var out='<ul class="tree" role="tree" aria-label="Все дела">';
   S.spheres.forEach(function(sp){
-    var col=(sp.light?'#1f1f1f':sp.color);
+    var col=sp.color;
     var grps=S.groups.filter(function(g){return g.sid===sp.id;});
     var allTasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;});
     var s9=sp.id==='s9';
