@@ -987,9 +987,25 @@ html body .kcol[data-kcol="all"] ul.rtree li.node>.row .count{opacity:.85 !impor
 html body .kcol[data-kcol="all"] ul.rtree li.node.task>.row .tbox{color:var(--sph) !important;border-color:var(--sph) !important;background:transparent !important}
 html body .kcol[data-kcol="all"] ul.rtree li.node.task>.row .repicw{width:16px;height:16px;flex:0 0 16px;display:inline-flex;align-items:center;justify-content:center;color:var(--sph) !important}
 html body .kcol[data-kcol="all"] ul.rtree li.node.task>.row .repicw .repic{width:100%;height:100%;color:var(--sph) !important}
+</style><style id="ds-notoggle">
+/* левые +/− убраны визуально (место сохранено — оси и шаг 16 не ломаются) */
+html body .kcol[data-kcol="all"] ul.tree li.node>.row>.toggle{visibility:hidden !important}
+</style><style id="ds-font2">
+html body .kcol[data-kcol="all"] ul.tree li.node>.row>.label{font-size:16.5px !important}
+html body .kcol[data-kcol="all"] ul.rtree li.node>.row>.label{font-size:16px !important}
+html body .kcol[data-kcol="all"] ul.tree li.node>.row>.count{font-size:12.5px !important}
+</style><style id="ds-sph-height">
+html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row{min-height:32px !important}
+</style><style id="ds-align-reghead">
+html body .kcol[data-kcol="all"] .reghead{padding-left:20px !important;box-sizing:border-box !important}
+</style><style id="ds-buy-text">
+/* у КУПИТЬ цвет сферы белый — дочерние строки/чекбоксы делаем тёмными */
+html body .kcol[data-kcol="all"] ul.buyzone li.node.task>.row .label,
+html body .kcol[data-kcol="all"] ul.buyzone li.node.task>.row .nodots{color:#111 !important}
+html body .kcol[data-kcol="all"] ul.buyzone li.node.task>.row .check{color:#111 !important;border-color:#8a8a8a !important}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№348</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№354</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1016,8 +1032,8 @@ if(!S.spheres.length){
     {id:'s8',name:'Имущество',color:'#bf8b64'},
     {id:'s3',name:'Карьера',color:'#74c0d0'},
     {id:'s4',name:'Саморазвитие',color:'#fb8b25'},
-    {id:'s5',name:'Здоровье',color:'#b7d34b'},
-    {id:'s6',name:'Радость',color:'#fede6f'},
+    {id:'s5',name:'Здоровье',color:'#61a02a'},
+    {id:'s6',name:'Радость',color:'#e0a800'},
     {id:'s7',name:'Отношения',color:'#b463bf'},
     {id:'s9',name:'Купить',color:'#ffffff',light:true}
   ];
@@ -1418,7 +1434,7 @@ function buyTree(){
   if(!sp)return '';
   var kids=S.tasks.filter(function(t){return t.sid==='s9'&&!t.repeat&&!t.regId&&!t.extra&&!(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;})));});
   var o=(openSph['s9']===true);
-  var h='<ul class="tree buyzone"><li class="node sphere" role="treeitem" aria-level="1" aria-expanded="'+(o?'true':'false')+'" style="--sph:#ffffff" data-sphli="s9" data-togrow="sph:s9">';
+  var h='<ul class="tree buyzone"><li class="node sphere" role="treeitem" aria-level="1" aria-expanded="'+(o?'true':'false')+'" style="--sph:#ffffff" data-sphli="s9" data-buytog="1">';
   h+='<div class="row"><button class="toggle" type="button" aria-expanded="'+(o?'true':'false')+'">'+(o?'−':'+')+'</button><span class="label sph">КУПИТЬ</span><span class="count">'+kids.length+'</span><button class="addplus" data-newsku="1" title="Что купить" aria-label="Что купить">+</button><button class="nodots" data-nmenu="sph:s9" aria-label="действия">⋯</button></div>';
   if(o){
     h+='<ul>';
@@ -1436,15 +1452,14 @@ function regTree(){
   if(!S.regs)S.regs=[];
   function fold(key,open){return '<button class="toggle" data-rtog="'+key+'" aria-expanded="'+(open?'true':'false')+'">'+(open?'−':'+')+'</button>';}
   var totalReg=S.regs.length;
-  var ro=(openSph['__reg']);
-  var h='<div class="reghead"><span class="reghlabel">РЕГУЛЯРНЫЕ ДЕЛА</span><span class="reghcnt">'+totalReg+'</span></div>';
-  if(ro===false)return h;
+  var ro=(openSph['__reg']===true);
+  var h='<div class="reghead" data-reghead="1" style="cursor:pointer"><span class="reghlabel">РЕГУЛЯРНЫЕ ДЕЛА</span><span class="reghcnt">'+totalReg+'</span></div>';
+  if(!ro)return h;
   h+='<ul class="tree rtree">';
   S.spheres.forEach(function(sp){
     if(sp.id==='s9')return;
     var gg=S.regGroups.filter(function(g){return g.sid===sp.id;});
     var direct=S.regs.filter(function(r){return r.sid===sp.id&&!r.gid;});
-    if(!gg.length&&!direct.length)return;
     var so=(openSph['rg'+sp.id]===true);
     h+='<li class="node sphere reg" aria-level="1" style="--sph:'+sp.color+'">';
     h+='<div class="row" data-rtogrow="rg:'+sp.id+'">'+fold('rg:'+sp.id,so)+'<span class="label sph">'+esc(sp.name).toUpperCase()+'</span><span class="count">'+(gg.length+direct.length)+'</span><button class="addplus" data-addregg="'+sp.id+'" title="Новая группа" aria-label="Новая группа">+</button><button class="nodots" data-nmenu="rsph:'+sp.id+'" aria-label="действия">⋯</button></div>';
@@ -1841,7 +1856,11 @@ function snd(name){
 }
 try{['ball','dogbark'].forEach(function(n){setTimeout(function(){if(!__sndPool[n]){__sndPool[n]=new Audio(n+'.mp3');__sndPool[n].preload='auto';}},400);});}catch(e){}
 
-function render(){
+function render(){try{if(S.spheres){S.spheres.forEach(function(x){
+  if(x.id==='s5'&&/^#b7d34b$/i.test(x.color||''))x.color='#61a02a';
+  if(x.id==='s6'&&/^#fede6f$/i.test(x.color||''))x.color='#e0a800';
+});}}catch(e){}
+
   renderNav();
   
   try{regMaterialize();}catch(e){}
@@ -2805,6 +2824,21 @@ function askDiskToken(reason){
     }
   });
 }
+
+document.addEventListener('click',function(ev){
+  var rh=ev.target.closest?ev.target.closest('[data-reghead]'):null;
+  if(!rh)return;
+  openSph['__reg']=!(openSph['__reg']===true);
+  render();
+},true);
+
+document.addEventListener('click',function(ev){
+  var li=ev.target.closest?ev.target.closest('.buyzone [data-buytog]'):null;
+  if(!li)return;
+  if(ev.target.closest('.addplus,.nodots'))return;
+  openSph['s9']=!(openSph['s9']===true);
+  render();
+},true);
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
