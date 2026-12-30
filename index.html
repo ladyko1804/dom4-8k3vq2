@@ -270,7 +270,7 @@ body[data-hidebrand="1"] #topBar .fbtn{height:38px !important;border-radius:12px
 body[data-hidebrand="1"] #topBar .fbtn{height:34px !important}
 body[data-hidebrand="1"] #topBtns .hbtns button{width:34px !important;height:34px !important;min-width:34px;font-size:17px !important}
 body[data-hidebrand="1"] #topRow{gap:5px !important}
-body[data-hidebrand="1"] #topDate{font-size:17px;white-space:nowrap}
+body[data-hidebrand="1"] #topDate{font-size:var(--ds-fs-3) !important;white-space:nowrap;font-weight:800}
 </style>
 
 <style>
@@ -293,7 +293,7 @@ body[data-hidebrand="1"] #topDate{font-size:17px;white-space:nowrap}
 </style>
 
 <style>
-body[data-tab="cal"] .hbtns{margin-left:0 !important;gap:6px !important}
+body[data-tab="cal"] .hbtns{margin-left:0 !important;gap:3px !important;flex-wrap:nowrap !important;overflow:hidden}
 body[data-tab="cal"] .hbtns::after{content:none}
 body[data-tab="cal"] .hbtns #inboxBtn,
 body[data-tab="cal"] .hbtns #reloadBtn,
@@ -410,7 +410,7 @@ body[data-hidebrand="1"] #topRow{justify-content:flex-start}
 </style>
 
 <style>
-.kcol[data-kcol="all"] .trow .ttl::before{content:"◄";display:inline-block;color:#6b7f80;font-size:10px;line-height:1;margin-right:4px;transform:translateY(-1px);opacity:.85}
+ .kcol[data-kcol="all"] .trow .ttl::before{content:none !important;display:none !important}
 .kcol[data-kcol="all"] .trow.srow .ttl::before{font-size:11px}
 .kcol[data-kcol="all"] .trow.tplus .ttl::before{content:none}
 </style>
@@ -452,6 +452,7 @@ body{box-sizing:border-box}
   --ds-radius-sm:10px;
   --ds-tap:44px;          /* минимальная зона нажатия */
   --ds-tap-hdr:44px;      /* кнопки шапки отдельно */
+  --ds-tap-ctl:36px;--ds-check:18px;      /* компактные кнопки фильтров (исключение) */
   --ds-row-line:1.4;      /* межстрочный интервал строк с переносом */
   --ds-hdr-h:56px;        /* высота шапки */
   --ds-nav-h:58px;        /* высота нижней панели */
@@ -475,7 +476,7 @@ body{overflow-y:hidden !important;height:100vh !important;height:100dvh !importa
 .calbox{padding:0 var(--ds-pad) !important;margin:0 !important}
 
 /* ---------- ШАПКА: фиксированная высота, логотип фикс. размера ---------- */
-.brand,#topRow{min-height:var(--ds-hdr-h);height:auto;flex-wrap:wrap;
+body .brand,body #topRow{min-height:var(--ds-hdr-h) !important;height:var(--ds-hdr-h) !important;max-height:var(--ds-hdr-h) !important;flex-wrap:nowrap !important;
   display:flex;align-items:center !important;padding:0 var(--ds-pad) !important;gap:var(--ds-gap) !important;overflow:hidden}
 .brand{justify-content:flex-start !important}
 .logoWrap{height:36px !important;width:70.6px !important;flex:0 0 70.6px !important;position:relative !important}
@@ -489,7 +490,7 @@ body .brand .hbtns button,body .brand .hbtns .hbfiller,body #topBtns .hbtns butt
 body .brand .hbtns button.hbempty,body #topBtns .hbtns button.hbempty{width:0 !important;min-width:0 !important;background:transparent !important;border:0 !important}
 body .brand .hbtns .hbfiller,body #topBtns .hbtns .hbfiller,body[data-tab="cal"] .hbtns .hbfiller{height:var(--ds-tap-hdr) !important;min-height:var(--ds-tap-hdr) !important;max-height:var(--ds-tap-hdr) !important;width:var(--ds-tap-hdr) !important;min-width:var(--ds-tap-hdr) !important;flex:0 0 var(--ds-tap-hdr) !important}
 body .brand .hbtns .hbfiller,body #topBtns .hbtns .hbfiller{visibility:hidden}
-html body[data-hidebrand="1"] #topBar .fbtn,html body #topBar .fbtn,html body .fbtn{height:var(--ds-tap) !important;min-height:var(--ds-tap) !important;width:var(--ds-tap) !important;min-width:var(--ds-tap) !important;border-radius:var(--ds-radius-sm) !important}
+html body[data-hidebrand="1"] #topBar .fbtn,html body #topBar .fbtn,html body .fbtn{height:var(--ds-tap-ctl) !important;min-height:var(--ds-tap-ctl) !important;width:var(--ds-tap-ctl) !important;min-width:var(--ds-tap-ctl) !important;max-width:var(--ds-tap-ctl) !important;flex:0 0 var(--ds-tap-ctl) !important;border-radius:var(--ds-radius-sm) !important;padding:0 !important;font-size:var(--ds-fs-3) !important}
 .plusx,.kadd,.tbtn,nav button{min-height:var(--ds-tap) !important;min-width:var(--ds-tap) !important}
 .plusx{display:inline-flex;align-items:center;justify-content:center;width:var(--ds-tap);height:var(--ds-tap);flex:0 0 var(--ds-tap)}
 .kcol[data-kcol="all"] .tbox{width:20px !important;height:20px !important;flex:0 0 20px !important;border-radius:5px !important;font-size:13px !important}
@@ -514,7 +515,7 @@ html body .calbox .tbtn{width:var(--ds-tap) !important;height:var(--ds-tap) !imp
 nav{height:var(--ds-nav-h);min-height:var(--ds-nav-h);padding:4px 6px calc(4px + env(safe-area-inset-bottom)) !important}
 nav button{font-size:11px !important;border-radius:var(--ds-radius-sm) !important;padding:4px 4px !important;min-height:var(--ds-tap) !important}
 main#main{box-sizing:border-box}
-.verfoot{position:fixed;left:0;right:0;bottom:var(--ds-nav-h);text-align:center;font-size:10px;line-height:1.1;color:var(--ds-mut);pointer-events:none;z-index:5;background:transparent}
+
 
 /* ---------- кнопка «+» всегда внизу списка ---------- */
 .kcol .kadd{margin-top:auto !important;width:100% !important;min-height:var(--ds-tap) !important;border-radius:var(--ds-radius-sm) !important}
@@ -528,16 +529,316 @@ main#main{box-sizing:border-box}
 
 <style>
 /* скролл внутри списка колонки (.klist) — main фиксирован */
-html body main#main{overflow:hidden !important;height:calc(100dvh - var(--ds-hdr-h)) !important;display:flex;flex-direction:column;padding-bottom:calc(var(--ds-nav-h) + 12px) !important}
+html body main#main{overflow:hidden !important;height:calc(100dvh - var(--ds-hdr-h) - var(--ds-nav-h)) !important;display:flex;flex-direction:column;padding-bottom:10px !important}
 .kboard{overflow-x:auto;overflow-y:hidden;flex:1 1 auto;min-height:0;display:flex}
 .kwrap{height:100%;display:flex;flex-direction:column}.kcol{height:100% !important;flex:1 1 auto;min-height:0 !important}
 html body .kcol .klist{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 </style>
-</head>
+
+<style id="ds-stubs">
+/* пустые кнопки-заглушки = --ds-tap-ctl (36px), как фильтры на Сегодня */
+body .brand .hbtns button.hbempty,
+body #topBtns .hbtns button.hbempty{
+  width:var(--ds-tap-ctl) !important;height:var(--ds-tap-ctl) !important;
+  min-width:var(--ds-tap-ctl) !important;min-height:var(--ds-tap-ctl) !important;
+  flex:0 0 var(--ds-tap-ctl) !important;border-radius:var(--ds-radius-sm) !important;
+  border:1.5px solid var(--line) !important;background:#fff !important;visibility:visible !important;
+  pointer-events:none !important;font-size:0 !important;opacity:.55}
+/* Календарь: логотип убрать, 4 заглушки 36x36 */
+body[data-tab="cal"] .brand .logoWrap{display:none !important}
+body[data-tab="cal"] .brand .hbtns .hbfiller{
+  display:inline-flex !important;visibility:visible !important;
+  width:var(--ds-tap-ctl) !important;height:var(--ds-tap-ctl) !important;
+  min-width:var(--ds-tap-ctl) !important;min-height:var(--ds-tap-ctl) !important;
+  flex:0 0 var(--ds-tap-ctl) !important;border-radius:var(--ds-radius-sm) !important;
+  border:1.5px solid var(--line) !important;background:#fff !important;opacity:.55;pointer-events:none}
+body[data-tab="cal"] .brand{align-items:center !important}
+/* логотип не обрезается сверху */
+.logoWrap{overflow:visible !important}
+.logoWrap .logoimg{top:0 !important}
+/* пустое состояние по центру */
+.kempty{display:flex;align-items:center;justify-content:center;text-align:center;min-height:140px;padding:16px 12px;width:100%;font-size:14px;color:var(--ds-mut)}
+/* строки «Сегодня» плотнее */
+.kcol[data-kcol="today"] .kcard{padding:4px 8px !important}
+.kcol[data-kcol="today"] .krow{min-height:26px !important;gap:6px !important;align-items:center !important}
+.kcol[data-kcol="today"] .krow .ktitle{font-size:15px !important;line-height:1.25 !important}
+.kcol[data-kcol="today"] .kmeta{margin-top:0 !important;line-height:1.15 !important;font-size:11px !important}
+.kcol[data-kcol="today"] .sq{width:18px !important;height:18px !important;flex:0 0 18px !important;margin-top:0 !important}
+.kcol[data-kcol="today"] .klist{gap:4px !important}
+</style>
+
+<style id="ds-ver">
+.ver2{display:flex;flex-direction:column;justify-content:center;line-height:1.05;font-size:var(--ds-fs-3);color:var(--ds-mut);flex:0 0 auto;margin-right:2px}
+.ver2 b{font-weight:700;font-size:var(--ds-fs-3)}
+.ver2 i{font-style:normal;font-weight:600;font-size:var(--ds-fs-3)}
+body[data-tab="cal"] .ver2{display:none}
+/* колонка вниз до навигации */
+main#main{padding-bottom:10px !important}
+.kcol{height:100% !important}
+.kboard{flex:1 1 auto;min-height:0}
+/* кнопка + прижата к низу колонки */
+.kcol .kadd{margin-top:auto !important}
+</style>
+
+<style id="ds-done">
+/* «Сделано» — тот же компонент строки, что «Сегодня»; отличие только зелёный квадрат с ✓ */
+.kcol[data-kcol="done"] .klist{gap:4px !important}
+.kcol[data-kcol="done"] .kcard{padding:4px 8px !important;border:0 !important;border-bottom:1px solid var(--ds-line) !important;border-radius:0 !important;background:transparent !important}
+.kcol[data-kcol="done"] .krow{min-height:26px !important;gap:6px !important;align-items:center !important}
+.kcol[data-kcol="done"] .krow .ktitle{font-size:15px !important;line-height:1.25 !important}
+.kcol[data-kcol="done"] .kmeta{margin-top:0 !important;line-height:1.15 !important;font-size:11px !important}
+.kcol[data-kcol="done"] .sq{width:18px !important;height:18px !important;flex:0 0 18px !important;margin-top:0 !important;border-radius:4px !important}
+.sq.sqdone{background:#b6fb07;border:1.5px solid #8bb800;color:#243200;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+</style>
+
+<style id="ds-rep">
+.repicw{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;margin:0 2px 0 0}
+.repicw .repic{width:15px;height:15px;margin:0}
+.kcol[data-kcol="today"] .krow,.kcol[data-kcol="done"] .krow,.kcol[data-kcol="run"] .krow{min-height:26px;gap:6px;align-items:center}
+.kcol[data-kcol="run"] .kcard{padding:4px 8px !important;border:0 !important;border-bottom:1px solid var(--ds-line) !important;border-radius:0 !important;background:transparent !important}
+.kcol[data-kcol="run"] .krow .ktitle{font-size:15px !important;line-height:1.25 !important}
+.kcol[data-kcol="run"] .klist{gap:4px !important}
+.sq.sqrun{width:18px;height:18px;flex:0 0 18px;border-radius:4px;border:1.5px solid var(--line);background:#fff;display:inline-block}
+</style>
+
+<style id="ds-rep2">
+.repicw{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;margin:0 2px 0 0;color:var(--ds-ink)}
+.repicw .repic{width:15px;height:15px;margin:0}
+</style>
+
+<style id="ds-tree">
+/* ---------- ИЕРАРХИЧЕСКОЕ ДЕРЕВО «ВСЕ ДЕЛА» ---------- */
+.kcol[data-kcol="all"] .trow{display:flex;align-items:center;gap:4px;min-height:26px;line-height:var(--ds-row-line);padding:1px 2px;white-space:normal}
+.kcol[data-kcol="all"] .tbody{position:relative;margin:0 0 0 8px;padding:0 0 0 14px;
+  border-left:1px dotted var(--sphc,var(--ds-line))}
+.kcol[data-kcol="all"] .tbody>.trow{position:relative}
+.kcol[data-kcol="all"] .tbody>.trow::before{content:"";position:absolute;left:-14px;top:50%;width:12px;border-top:1px dotted var(--sphc,var(--ds-line))}
+.kcol[data-kcol="all"] .tbody>.trow:last-child::after{content:"";position:absolute;left:-15px;top:50%;bottom:-1px;width:1px;background:#fff}
+.kcol[data-kcol="all"] .trow .ttl{color:var(--sphc,var(--ds-ink))}
+.kcol[data-kcol="all"] .trow.srow .ttl{font-weight:800;letter-spacing:.3px}
+.kcol[data-kcol="all"] .trow.gnode .ttl{font-weight:700;font-size:var(--ds-fs-2)}
+.kcol[data-kcol="all"] .trow.pnode .ttl{font-weight:600}
+.kcol[data-kcol="all"] .trow .tbox{border-color:var(--sphc,var(--ds-line))}
+.kcol[data-kcol="all"] .trow .twb{color:var(--sphc,var(--ds-mut));border-color:var(--sphc,var(--ds-line))}
+.kcol[data-kcol="all"] .trow .plusx{color:var(--sphc,var(--ds-mut)) !important;border-color:var(--sphc,var(--ds-line))}
+.kcol[data-kcol="all"] .trow .repicw{color:var(--sphc,var(--ds-ink))}
+.kcol[data-kcol="all"] .trow .gcnt{color:var(--sphc,var(--ds-mut))}
+.kcol[data-kcol="all"] .trow .tic{display:none}
+</style>
+
+<style id="ds-tree2">
+/* ЕДИНЫЙ ШАГ ОТСТУПА 16px НА УРОВЕНЬ */
+.kcol[data-kcol="all"] .tbody{margin-left:0 !important;padding-left:16px !important}
+.kcol[data-kcol="all"] .tbody .tbody{margin-left:0 !important;padding-left:16px !important}
+/* квадратик: один контур, цвет сферы; выполненный — залит цветом с галочкой */
+.kcol[data-kcol="all"] .tbox{width:16px !important;height:16px !important;flex:0 0 16px !important;
+  border:1.5px solid var(--sphc,var(--ds-line)) !important;border-radius:3px !important;background:#fff !important;
+  color:var(--sphc,var(--ds-ink)) !important;font-size:11px !important;line-height:14px !important;
+  display:inline-flex !important;align-items:center;justify-content:center;box-shadow:none !important;outline:0 !important}
+.kcol[data-kcol="all"] .tbox.on{background:#b6fb07 !important;border-color:#8bb800 !important;color:#1f2b00 !important}
+/* раскрыватель: квадратик, цвет сферы, отделён от текста */
+.kcol[data-kcol="all"] .twb{width:16px !important;height:16px !important;flex:0 0 16px !important;box-sizing:border-box;
+  border:1px solid var(--sphc,var(--ds-line)) !important;border-radius:3px !important;background:#fff !important;
+  color:var(--sphc,var(--ds-mut)) !important;font-size:12px !important;line-height:13px !important;text-align:center;
+  margin-right:4px !important;display:inline-block;vertical-align:middle}
+/* «+» в конце строки родителя */
+.kcol[data-kcol="all"] .trow .plusx{margin-left:auto !important;width:22px !important;height:22px !important;min-width:22px !important;min-height:22px !important;
+  border:1px solid var(--sphc,var(--ds-line)) !important;border-radius:4px !important;background:#fff !important;
+  color:var(--sphc,var(--ds-mut)) !important;font-size:14px !important;line-height:18px !important;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 !important;opacity:.9}
+.kcol[data-kcol="all"] .trow .plusx:hover{opacity:1}
+/* уровни: типографика */
+.kcol[data-kcol="all"] .trow.srow .ttl{font-weight:800 !important;letter-spacing:.4px !important;font-size:var(--ds-fs-2) !important}
+.kcol[data-kcol="all"] .trow.gnode .ttl{font-weight:700 !important;font-size:var(--ds-fs-2) !important}
+.kcol[data-kcol="all"] .trow.pnode .ttl{font-weight:600 !important;font-size:var(--ds-fs-2) !important}
+.kcol[data-kcol="all"] .trow .ttl{font-size:var(--ds-fs-2) !important;color:var(--sphc,var(--ds-ink)) !important}
+/* линии пунктирные в цвет сферы — одна установка */
+.kcol[data-kcol="all"] .tbody{border-left:1px dotted var(--sphc,var(--ds-line)) !important}
+.kcol[data-kcol="all"] .tbody>.trow::before{border-top:1px dotted var(--sphc,var(--ds-line)) !important}
+.kcol[data-kcol="all"] .tbody>.trow:last-child::after{background:#fff !important}
+.kcol[data-kcol="all"] .trow .tic{display:none !important}
+.kcol[data-kcol="all"] .trow .gcnt{color:var(--sphc,var(--ds-mut)) !important;font-weight:600}
+.kcol[data-kcol="all"] .trow{padding:2px 2px !important;min-height:24px}
+</style>
+
+<style id="ds-star">
+.sq{width:18px;height:18px;flex:0 0 18px}
+.sq.sqstar{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.starin{display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#f0a400;font-weight:700}
+.krow .ktitle .star{display:none}
+</style>
+
+<style id="ds-tree3">
+/* + — маленький, без рамки */
+.kcol[data-kcol="all"] .trow .plusx{width:auto !important;min-width:0 !important;height:auto !important;min-height:0 !important;
+  border:0 !important;background:transparent !important;border-radius:0 !important;padding:0 2px !important;
+  color:var(--sphc,var(--ds-mut)) !important;font-size:15px !important;line-height:1 !important;font-weight:600;opacity:.75;margin:0 0 0 2px !important}
+.kcol[data-kcol="all"] .trow .plusx:hover{opacity:1}
+.kcol[data-kcol="all"] .plusx{min-height:0 !important;min-width:0 !important}
+/* счётчик — мелкий серый справа, без рамки */
+.kcol[data-kcol="all"] .trow .gcnt{font-size:11px !important;color:var(--ds-mut) !important;border:0 !important;background:transparent !important;
+  margin-left:auto !important;padding:0 2px 0 0 !important;font-weight:500 !important;min-width:0 !important}
+/* раскрыватель — тонкий контур, без заливки, 14px; чекбокс — толще и с закруглением */
+.kcol[data-kcol="all"] .foot,.kcol[data-kcol="all"] .twb{width:14px !important;height:14px !important;flex:0 0 14px !important;
+  border:1px solid var(--sphc,var(--ds-mut)) !important;border-radius:2px !important;background:transparent !important;
+  color:var(--sphc,var(--ds-mut)) !important;font-size:11px !important;line-height:12px !important;margin-right:4px !important}
+.kcol[data-kcol="all"] .tbox{width:16px !important;height:16px !important;flex:0 0 16px !important;
+  border:2px solid var(--sphc,var(--ds-ink)) !important;border-radius:4px !important;background:#fff !important}
+/* строки: чекбокс/раскрыватель не сдвигаются при переносе текста */
+.kcol[data-kcol="all"] .trow{align-items:flex-start !important}
+.kcol[data-kcol="all"] .trow .ttl{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.kcol[data-kcol="all"] .trow .twb,.kcol[data-kcol="all"] .trow .tbox{margin-top:2px}
+/* сферы/группы — заголовки, без вида кнопки */
+.kcol[data-kcol="all"] .trow.srow,.kcol[data-kcol="all"] .trow.gnode{border:0 !important;background:transparent !important;box-shadow:none !important}
+/* линии: непрерывный пунктир до конца поддерева */
+.kcol[data-kcol="all"] .tbody{border-left:1px dotted var(--sphc,var(--ds-line)) !important;position:relative}
+.kcol[data-kcol="all"] .tbody>.trow::before{border-top:1px dotted var(--sphc,var(--ds-line)) !important}
+.kcol[data-kcol="all"] .tbody>.trow:last-child::after{display:none !important}
+</style>
+
+<style id="ds-tree4">
+/* --- чекбокс: единый размер как на Сегодня (--ds-check 18px) --- */
+.kcol[data-kcol="all"] .tbox{width:var(--ds-check) !important;height:var(--ds-check) !important;flex:0 0 var(--ds-check) !important;
+  border:2px solid var(--sphc,var(--ds-ink)) !important;border-radius:4px !important;background:#fff !important;
+  font-size:12px !important;line-height:15px !important}
+/* раскрыватель — отдельный, меньше */
+.kcol[data-kcol="all"] .twb{width:14px !important;height:14px !important;flex:0 0 14px !important;
+  border:1px solid var(--sphc,var(--ds-mut)) !important;border-radius:2px !important;background:transparent !important;
+  color:var(--sphc,var(--ds-mut)) !important;font-size:11px !important;line-height:13px !important}
+/* --- начертания: сфера жирный капс > группа жирный > проект medium > дело regular --- */
+.kcol[data-kcol="all"] .trow.srow .ttl{font-weight:800 !important;letter-spacing:.4px !important}
+.kcol[data-kcol="all"] .trow.gnode .ttl{font-weight:700 !important}
+.kcol[data-kcol="all"] .trow.pnode .ttl{font-weight:600 !important}
+.kcol[data-kcol="all"] .trow .ttl{font-weight:400 !important}
+/* --- плотность строк дерева --- */
+.kcol[data-kcol="all"] .trow{min-height:0 !important;padding:1px 2px !important;margin:0 !important;line-height:var(--ds-row-line) !important;align-items:center !important}
+.kcol[data-kcol="all"] .trow .ttl{font-size:14px !important;line-height:1.4 !important}
+.kcol[data-kcol="all"] .trow+.trow{margin-top:0 !important}
+.kcol[data-kcol="all"] .tlist{gap:0 !important}
+.kcol[data-kcol="all"] .tbody>.trow{margin:0 !important}
+/* «+» слева, после раскрывателя: маленький, без рамки */
+.kcol[data-kcol="all"] .trow .plusx{width:auto !important;min-width:0 !important;height:auto !important;min-height:0 !important;
+  border:0 !important;background:transparent !important;border-radius:0 !important;padding:0 1px !important;margin:0 2px 0 0 !important;
+  color:var(--sphc,var(--ds-mut)) !important;font-size:13px !important;line-height:1 !important;font-weight:600;opacity:.7}
+.kcol[data-kcol="all"] .trow .plusx:hover{opacity:1}
+.kcol[data-kcol="all"] .trow .gcnt{margin-left:auto !important}
+</style>
+
+<style id="ds-tree5">
+/* «+» — одна вертикаль: раскрыватель 14px, + маленький без рамки, потом чекбокс/текст */
+.kcol[data-kcol="all"] .trow{gap:3px !important;align-items:center !important;padding:0 2px !important;min-height:0 !important}
+.kcol[data-kcol="all"] .trow .twb,.kcol[data-kcol="all"] .trow .tbox{flex:0 0 auto !important}
+.kcol[data-kcol="all"] .trow .plusx{width:12px !important;min-width:12px !important;text-align:center;opacity:.55}
+/* жёсткие вертикали уровней: 0 / 16 / 32 / 48 */
+.kcol[data-kcol="all"] .tbody{padding-left:16px !important;margin-left:0 !important}
+/* плотность */
+.kcol[data-kcol="all"] .trow .ttl{font-weight:400 !important;font-size:14px !important;line-height:1.4 !important}
+.kcol[data-kcol="all"] .trow.srow .ttl{font-weight:800 !important}
+.kcol[data-kcol="all"] .trow.gnode .ttl{font-weight:700 !important}
+.kcol[data-kcol="all"] .trow.pnode .ttl{font-weight:600 !important}
+.kcol[data-kcol="all"] .klist{gap:0 !important;line-height:1 !important}
+</style>
+
+<style id="ds-tree6">
+.kcol[data-kcol="all"] .trow{min-height:22px !important;padding:1px 2px !important;align-items:center !important;overflow:visible !important}
+.kcol[data-kcol="all"] .trow .ttl{line-height:1.35 !important;font-size:14px !important}
+.kcol[data-kcol="all"] .klist{display:flex;flex-direction:column;gap:0 !important}
+</style>
+
+
+
+
+
+
+<style id="ds-ul-tree">
+/* ==== дерево ul/li: ОДНА вертикаль на ul::before, ОДИН отвод на li::before ==== */
+.kcol[data-kcol="all"] ul.tree,.kcol[data-kcol="all"] ul.tree ul{list-style:none;margin:0;padding:0}
+.kcol[data-kcol="all"] ul.tree ul{position:relative;margin-left:0;padding-left:16px}
+.kcol[data-kcol="all"] ul.tree ul>li{position:relative}
+/* единственная вертикальная линия ветки: до центра последнего ребёнка */
+.kcol[data-kcol="all"] ul.tree ul::before{content:"";position:absolute;left:0;top:0;height:var(--ulh,100%);
+  border-left:1px dotted var(--sph)}
+/* единственный горизонтальный отвод: от вертикали к левому краю квадратика, по центру квадратика */
+.kcol[data-kcol="all"] ul.tree ul>li>.row::before{content:"";position:absolute;left:-16px;width:15px;
+  top:calc(var(--cy,10px) - .5px);border-top:1px dotted var(--sph)}
+.kcol[data-kcol="all"] ul.tree ul>li>.row{position:relative}
+/* убираем любые вторые линии */
+.kcol[data-kcol="all"] ul.tree ul>li::before,.kcol[data-kcol="all"] ul.tree ul>li::after{display:none !important}
+/* строка */
+.kcol[data-kcol="all"] .node>.row{display:flex;align-items:flex-start;gap:4px;min-height:22px;padding:1px 2px;line-height:1.4}
+.kcol[data-kcol="all"] .node>.row .label{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:break-word;
+  font-size:14px;line-height:1.4;color:var(--sph);font-weight:400;padding-top:1px}
+.kcol[data-kcol="all"] .node.sphere>.row .label{font-weight:800;letter-spacing:.4px}
+.kcol[data-kcol="all"] .node.group>.row .label{font-weight:700}
+.kcol[data-kcol="all"] .node.project>.row .label{font-weight:600}
+/* toggle 14px */
+.kcol[data-kcol="all"] .toggle{width:14px;height:14px;min-width:14px;min-height:0;flex:0 0 14px;margin:3px 2px 0 0;padding:0;
+  border:1px solid var(--sph);border-radius:2px;background:transparent;color:var(--sph);font-size:10px;line-height:12px;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+/* check 18px — одинаковый у проекта и дела */
+.kcol[data-kcol="all"] .check{width:var(--ds-check);height:var(--ds-check);min-width:var(--ds-check);flex:0 0 var(--ds-check);
+  margin:1px 0 0;padding:0;border:2px solid var(--sph);border-radius:4px;background:#fff;color:var(--sph);
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;box-sizing:border-box}
+.kcol[data-kcol="all"] .check[aria-checked="true"]{background:#b6fb07;border-color:#8bb800;color:#1f2b00}
+/* счётчик: по центру блока */
+.kcol[data-kcol="all"] .count{margin-left:auto;flex:0 0 auto;font-size:11px;color:var(--ds-mut);
+  align-self:center;padding:0 0 0 4px}
+.kcol[data-kcol="all"] .dl{font-size:11px;color:var(--ds-mut);align-self:center;padding:0 4px 0 0;flex:0 0 auto}
+</style>
+<style id="ds-ul-tree4">
+/* убираем возможные вторые вертикали и отступы у псевдоэлементов строк */
+.kcol[data-kcol="all"] ul.tree ul::after{content:none !important}
+.kcol[data-kcol="all"] ul.tree li::before,.kcol[data-kcol="all"] ul.tree li::after{content:none !important}
+.kcol[data-kcol="all"] ul.tree ul>li>.row::before{left:-16px;width:16px}
+.kcol[data-kcol="all"] .toggle{margin-top:0 !important;align-self:center !important}
+.kcol[data-kcol="all"] .check{margin-top:0 !important;align-self:center !important}
+</style><style id="ds-ul-tree5">
+/* одна вертикаль на уровень: линии соседних уровней не рядом */
+.kcol[data-kcol="all"] ul.tree ul{position:relative}
+.kcol[data-kcol="all"] ul.tree ul::before{border-left:1px dotted var(--sph);left:0}
+/* отвод строго на одной высоте --cy у всех строк */
+.kcol[data-kcol="all"] ul.tree ul>li>.row::before{top:calc(50% - .5px)}
+/* псевдоэлементы-заглушки, чтобы не было вторых линий */
+.kcol[data-kcol="all"] ul.tree ul::after{content:none !important}
+.kcol[data-kcol="all"] ul.tree li::before,.kcol[data-kcol="all"] ul.tree li::after{content:none !important}
+.kcol[data-kcol="all"] .node>.row{align-items:center !important}
+.kcol[data-kcol="all"] .node>.row .label{padding-top:0 !important}
+</style><style id="ds-ul-tree6">
+/* вложенный список сдвинут на шаг уровня (16px) от строки родителя, вертикаль НЕ совпадает с квадратиком */
+.kcol[data-kcol="all"] ul.tree ul{margin-left:16px !important;padding-left:0 !important;position:relative}
+.kcol[data-kcol="all"] ul.tree ul>li>.row{padding-left:16px !important;position:relative}
+.kcol[data-kcol="all"] ul.tree ul>li>.row::before{left:0 !important;width:16px !important;top:calc(50% - .5px) !important}
+.kcol[data-kcol="all"] ul.tree ul::before{left:0 !important;top:0 !important}
+</style><style id="ds-ul-tree7">
+/* обрезаем вертикаль ul ровно на центре последнего li */
+.kcol[data-kcol="all"] ul.tree ul::before{height:var(--ulh,auto)}
+
+</style><style id="ds-ul-tree8">
+.kcol[data-kcol="all"] ul.tree ul::before{height:var(--ulh,100%)}
+</style><style id="ds-tree-fix1">
+.kcol[data-kcol="all"] ul.tree ul{margin-left:0 !important;padding-left:16px !important}
+.kcol[data-kcol="all"] ul.tree ul>li>.row{padding-left:0 !important}
+.kcol[data-kcol="all"] ul.tree>li>.row{padding-left:0 !important}
+/* отвод: left 0, width 16 — но квадратик теперь на left 0 внутри row, поэтому отступ даём у row через margin? нет:
+   строка ребёнка начинается там, где её ul (margin 16), а отвод идёт от вертикали ul (left 0) на 16px вправо до квадратика.
+   Чтобы квадратик был на 16 от начала row, отвод должен занимать left 0 width 16, а квадратик — начинаться на 16 → нужен padding-left 16 у row.
+   Спека говорит padding-left:0 — тогда отвод должен быть width 0. Противоречие.
+   Решение: row{position:relative} + ::before{left:-16px;width:16px} (отвод снаружи строки), padding-left:0. Тогда квадратик на left:0 строки,
+   а вертикаль ul слева от row на 16px (т.к. ul имеет padding-left:16? нет, padding 0). Ставим ul{padding-left:16px;margin-left:0} —
+   тогда вертикаль на ul::before x=0, дети сдвинуты на 16. Это эквивалент и шаг 16. */
+</style><style id="ds-tree-fix2">
+.kcol[data-kcol="all"] ul.tree ul{margin-left:0 !important;padding-left:16px !important}
+.kcol[data-kcol="all"] ul.tree ul>li>.row{padding-left:0 !important}
+.kcol[data-kcol="all"] ul.tree ul>li>.row>*:first-child{margin-left:0 !important}
+.kcol[data-kcol="all"] ul.tree ul>li>.row::before{left:-16px !important;width:16px !important}
+.kcol[data-kcol="all"] ul.tree>li>.row>*:first-child{margin-left:0 !important}
+.kcol[data-kcol="all"] ul.tree>li>.row{padding-left:0 !important}
+</style><style id="ds-tree-empty-ul">
+.kcol[data-kcol="all"] ul.tree ul:empty{display:none}
+</style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№300</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button class="hbempty" tabindex="-1" aria-hidden="true"></button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
-<div id="verFoot" class="verfoot">· 4.0 №261</div>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
 <nav id="nav">
@@ -881,70 +1182,84 @@ function kanCols(){
 }
 /* дерево «Все дела» — внутри белой колонки */
 
-function treeInCol(){
-  var h='';
-  function fold(open){return '<span class="twb">'+(open?'−':'+')+'</span>';}
-  function tag(sp){return '';}
-  function taskNode(t,sp){
-    var done=(t.state==='done'||t.sheet==='done');
-    return '<div class="trow" data-task="'+t.id+'">'+
-      '<span class="tbox'+(done?' on':'')+'" data-tchk="'+t.id+'">'+(done?'✓':'')+'</span>'+
-      '<span class="ttl" style="'+(done?'text-decoration:line-through;color:#8a9a9a':'')+'">'+esc(t.title)+'</span>'+
-      (t.sub&&t.sub.length?'<span class="stepin">≡'+t.sub.length+'</span>':'')+'</div>';
+
+
+function treeMetrics(){
+  var all=document.querySelectorAll('#main ul.tree ul');
+  for(var i=0;i<all.length;i++){
+    var ul=all[i];
+    var li=ul.lastElementChild;
+    if(!li)continue;
+    var row=li.querySelector(':scope>.row');
+    if(!row)continue;
+    var sq=row.querySelector('.toggle')||row.querySelector('.check');
+    var cb=sq?sq.getBoundingClientRect():row.getBoundingClientRect();
+    var cy=sq?(cb.top+cb.height/2-row.getBoundingClientRect().top):(row.getBoundingClientRect().height/2);
+    if(sq)row.style.setProperty('--cy',(cy+.5)+'px');
+    var u=ul.getBoundingClientRect();
+    var h=(cb.top+cb.height/2)-u.top;
+    ul.style.setProperty('--ulh',Math.max(0,h)+'px');
   }
-  function plus(kind,val,color,title){
-    return '<div class="trow tplus"><button class="plusx" data-'+kind+'="'+val+'" style="color:'+color+'" title="'+(title||'')+'">+</button></div>';
-  }
-  S.spheres.forEach(function(sp){
-    var grps=S.groups.filter(function(g){return g.sid===sp.id;});
-    var tasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;}).filter(function(t){return !(sp.id==='s9'&&(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;}))));});
-    var o=openSph[sp.id]!==false;
-    h+='<div class="trow srow" data-sph="'+sp.id+'">'+fold(o)+tag(sp)+
-       '<span class="tic" style="color:'+(sp.light?'#1f1f1f':sp.color)+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
-       '<span class="ttl sphname" style="color:'+(sp.light?'#1f1f1f':sp.color)+'">'+esc(sp.name).toUpperCase()+'</span>'+
-       '<span class="gcnt">'+(grps.length+tasks.length)+'</span></div>';
-    if(!o)return;
-    var inner='';
-    if(sp.id==='s9'){
-      tasks.forEach(function(t){inner+=taskNode(t,sp);});
-      inner+=plus('newsku','1','#1f1f1f');
-      h+='<div class="tbody">'+inner+'</div>';return;
-    }
-    grps.forEach(function(g){
-      var gt=S.tasks.filter(function(t){return t.gid===g.id&&!t.repeat&&!t.extra;});
-      var go=openGrp[g.id]!==false;
-      inner+='<div class="trow gnode" data-grp="'+g.id+'">'+fold(go)+tag(sp)+
-        '<span class="tic" style="color:'+sp.color+'">'+'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.95 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>'+'</span>'+
-        '<span class="ttl" style="color:'+sp.color+'">'+esc(g.name)+'</span>'+
-        '<span class="gcnt">'+gt.length+'</span></div>';
-      if(go){
-        var sub='';
-        S.projects.filter(function(p2){return p2.gid===g.id;}).forEach(function(pr){
-          var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
-          var po=openGrp['p'+pr.id]!==false;
-          sub+='<div class="trow pnode" data-proj="'+pr.id+'">'+fold(po)+tag(sp)+
-            '<span class="ttl" style="color:'+sp.color+';font-weight:800">'+esc(pr.name)+'</span>'+
-            '<span class="gcnt">'+kids.length+(pr.deadline?' · срок '+pr.deadline.split('-').reverse().join('.'):'')+'</span></div>';
-          if(po){
-            var kk='';
-            kids.forEach(function(t){kk+=taskNode(t,sp);});
-            kk+=plus('newtask',pr.id,sp.color,'дело');
-            sub+='<div class="tbody">'+kk+'</div>';
-          }
-        });
-        gt.filter(function(t){return !t.proj;}).forEach(function(t){sub+=taskNode(t,sp);});
-        sub+=plus('newproj',g.id,sp.color);
-        inner+='<div class="tbody">'+sub+'</div>';
-      }
-    });
-    tasks.filter(function(t){return !t.gid;}).forEach(function(t){inner+=taskNode(t,sp);});
-    inner+=plus('newsg',sp.id,sp.color);
-    h+='<div class="tbody">'+inner+'</div>';
-  });
-  h+=regTree();
-  return h;
 }
-/* ---------- Регулярные дела: серая плашка, внутри группы = сферы ---------- */
+
+function treeInCol(){
+  function tog(open,id){return '<button class="toggle" type="button" aria-expanded="'+(open?'true':'false')+'" title="свернуть/развернуть">'+(open?'−':'+')+'</button>';}
+  function chk(id,done){return '<span class="check" role="checkbox" aria-checked="'+(done?'true':'false')+'" data-tchk="'+id+'" tabindex="-1">'+(done?'✓':'')+'</span>';}
+  function cnt(n){return '<span class="count">'+n+'</span>';}
+  var out='<ul class="tree" role="tree" aria-label="Все дела">';
+  S.spheres.forEach(function(sp){
+    var col=(sp.light?'#1f1f1f':sp.color);
+    var grps=S.groups.filter(function(g){return g.sid===sp.id;});
+    var allTasks=S.tasks.filter(function(t){return t.sid===sp.id&&!t.repeat&&!t.regId&&!t.extra;});
+    var s9=sp.id==='s9';
+    var tasks=s9?allTasks.filter(function(t){return !(t.state==='done'||t.sheet==='done'||(t.sub&&t.sub.length&&t.sub.every(function(x){return x.done;})));}):allTasks;
+    var o=openSph[sp.id]!==false;
+    out+='<li class="node sphere" role="treeitem" aria-level="1" aria-expanded="'+(o?'true':'false')+'" style="--sph:'+col+'" data-sphli="'+sp.id+'">';
+    out+='<div class="row">'+tog(o,sp.id)+'<span class="label sph">'+esc(sp.name).toUpperCase()+'</span>'+cnt(grps.length+tasks.length)+'</div>';
+    if(o){
+      out+='<ul>';
+      grps.forEach(function(g){
+        var gt=allTasks.filter(function(t){return t.gid===g.id;});
+        var go=openGrp[g.id]!==false;
+        out+='<li class="node group" role="treeitem" aria-level="2" aria-expanded="'+(go?'true':'false')+'" data-grpli="'+g.id+'"><div class="row">'+tog(go,g.id)+'<span class="label grp">'+esc(g.name)+'</span>'+cnt(gt.length)+'</div>';
+        if(go){
+          out+='<ul>';
+          S.projects.filter(function(p2){return p2.gid===g.id;}).forEach(function(pr){
+            var kids=S.tasks.filter(function(t){return t.proj===pr.id&&!t.repeat&&!t.extra;});
+            var po=openGrp['p'+pr.id]!==false;
+            var dl=pr.deadline?'<span class="dl">срок '+pr.deadline.split('-').reverse().join('.')+'</span>':'';
+            out+='<li class="node project" role="treeitem" aria-level="3" aria-expanded="'+(po?'true':'false')+'" data-projli="'+pr.id+'"><div class="row">'+tog(po,'p'+pr.id)+chk(pr.id,!!pr.done)+'<span class="label prj">'+esc(pr.name)+'</span>'+dl+cnt(kids.length)+'</div>';
+            if(po){
+              out+='<ul>';
+              kids.forEach(function(t){
+                var d=(t.state==='done'||t.sheet==='done');
+                out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span></div></li>';
+              });
+              out+='</ul>';
+            }
+            out+='</li>';
+          });
+          gt.filter(function(t){return !t.proj;}).forEach(function(t){
+            var d=(t.state==='done'||t.sheet==='done');
+            out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span></div></li>';
+          });
+          out+='</ul>';
+        }
+        out+='</li>';
+      });
+      tasks.filter(function(t){return !t.gid;}).forEach(function(t){
+        var d=(t.state==='done'||t.sheet==='done');
+        out+='<li class="node task" role="treeitem" aria-level="4"><div class="row">'+chk(t.id,d)+'<span class="label tsk">'+esc(t.title)+'</span></div></li>';
+      });
+      out+='</ul>';
+    }
+    out+='</li>';
+  });
+  out+='</ul>';
+  // регулярные — отдельным блоком ниже (как было)
+  out+=regTree();
+  return out;
+}
 
 function regTree(){
   if(!S.regGroups)S.regGroups=[];
@@ -1074,6 +1389,8 @@ function moveBarToTop(){
   tb.innerHTML=fltBar(cur).replace('<div class="fbar">','').replace('</div>','');
 }
 
+var REP_SVG='<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.9 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>';
+function repIcon(t){return t.repeat?('<span class="repicw">'+REP_SVG+'</span>'):'';}
 function kanHtml(){
   var cols=kanCols(),h='';
   h+='<div class="kboard"><div class="kcols">';
@@ -1082,22 +1399,28 @@ function kanHtml(){
     var headName=(c.k==='today'?'':c.name);
     h+='<div class="kwrap">';
     h+='<section class="kcol" data-kcol="'+c.k+'"><div class="khead"><b>'+headName+'</b>'+(c.items?'<span class="kcnt">'+cnt+'</span>':'')+'</div>';
-    h+='<div class="klist">';
+    h+='<div class="klist"'+(c.k==='all'?' role="tree" aria-label="Все дела"':'')+'>';
     if(c.k==='all'){
       h+=treeInCol();
     }else if(c.k==='done'){
-      
-      c.items.filter(fltOk).forEach(function(t){
+      var doneItems0=c.items.filter(fltOk);
+      if(!doneItems0.length)h+='<div class="kempty">Сегодня ещё ничего не сделано</div>';
+      doneItems0.forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
-        h+='<div class="kcard" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'"><div class="ktitle">'+
-           '<span style="color:#5ec27f;font-weight:800">✓ </span>'+esc(t.title)+(t.fact?'<span class="kfact">'+t.fact+' мин</span>':'')+'</div></div>';
+        var f=(typeof t.fact==='number'&&t.fact>0)?(t.fact+' мин'):'';
+        var dl=dlLabel(t)||'';
+        h+='<div class="kcard kdone" data-task="'+t.id+'">'+
+           '<div class="krow"><span class="sq sqdone">✓</span>'+repIcon(t)+
+           '<span class="ktitle">'+(t.star?'<span class="star">★</span> ':'')+esc(t.title)+'</span>'+
+           (t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
+           ((f||dl)?'<span class="kfact" style="margin-left:auto;white-space:nowrap;flex:0 0 auto">'+(f||dl)+'</span>':'')+'</div></div>';
       });
     }else if(c.k==='run'){
       var runItems=c.items.filter(fltOk);
-      if(!runItems.length)h+='<div class="kempty">Пока пусто — выбери дело в «Сегодня» и нажми ▶</div>';
+      if(!runItems.length)h+='<div class="kempty">Пока пусто</div>';
       runItems.forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
-        h+='<div class="kcard krun" style="border-left:5px solid '+sp.color+'" data-task="'+t.id+'"><div class="ktitle">'+esc(t.title)+'</div>'+
+        h+='<div class="kcard krun" data-task="'+t.id+'"><div class="krow"><span class="sq sqrun"></span>'+repIcon(t)+'<span class="ktitle">'+esc(t.title)+'</span></div>'+
            (t.sub&&t.sub.length?('<div class="rsubs">'+t.sub.map(function(sx){return '<label class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" data-subdone="'+sx.id+'"'+(sx.done?' checked':'')+'> <span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></label>';}).join('')+'</div>'):'')+
            '<div class="kmeta"><span class="ktimer" data-timer="'+t.id+'">'+fmtHMS(taskElapsed(t))+'</span> '+
            '<button class="tbtn" data-pause="'+t.id+'">'+(t.startAt?'⏸':'▶')+'</button> '+
@@ -1111,14 +1434,14 @@ function kanHtml(){
         var dl=dlLabel(t)||'';
         var tm=(t.plan?'⏰ '+t.plan+' мин':'');
         h+='<div class="kcard" data-task="'+t.id+'">'+
-           '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+'">'+(t.repeat?'<svg class="repic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13.5" height="15" rx="2"/><path d="M3 9.5h13.5"/><path d="M6.6 3v3.2M12.9 3v3.2"/><circle cx="16.2" cy="15.2" r="5.4" fill="#fff"/><path d="M16.2 12.6v2.7l1.9 1.3"/></svg>':'')+'</span>'+
-           '<span class="ktitle">'+(t.star?'<span class="star">★</span> ':'')+esc(t.title)+'</span>'+(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
+           '<div class="krow"><span class="sq'+(t.repeat?' sqrep':'')+(t.star?' sqstar':'')+'">'+(t.star?'<span class="starin">★</span>':'')+'</span>'+repIcon(t)+
+           '<span class="ktitle">'+esc(t.title)+'</span>'+(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
            (t.sub&&t.sub.length?'<span class="rchevs" style="margin-left:auto;font-size:22px;line-height:1;color:#4a6a6c;padding:0 4px">'+(openSubs[t.id]===true?'▾':'▸')+'</span>':'')+'</div>'+
            '<div class="kmeta rowmeta">'+(tm?'<span>'+tm+'</span>':'')+(dl?'<span>'+dl+'</span>':'')+'</div>'+
            (t.sub&&t.sub.length&&openSubs[t.id]===true?('<div class="rsubs">'+t.sub.map(function(sx){return '<div class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0 4px 28px;font-size:13px"><span style="width:14px;height:14px;border:1.5px solid #bbb;border-radius:4px;display:inline-block'+(sx.done?';background:#b6fb07;border-color:#8bb800':'')+'"></span><span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></div>';}).join('')+'</div>'):'')+'</div>';
       });
     }
-    h+='</div><button class="kadd" data-kadd="'+c.k+'">+</button></section></div>';
+    h+='</div><button class="kadd" data-kadd="'+c.k+'" title="'+(c.k==='all'?'Новая сфера':'Новое дело')+'">+</button></section></div>';
   });
   h+='</div></div>';
   return h;
@@ -1531,6 +1854,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var as=ev.target.closest?ev.target.closest('[data-assign]'):null;
   if(as){var t=byId(as.getAttribute('data-assign'));if(t)openSpherePick(t);return;}
   var ka=ev.target.closest?ev.target.closest('[data-kadd]'):null;
+  if(ka&&ka.getAttribute('data-kadd')==='all'){var nms=prompt('Название сферы');if(nms&&nms.trim()){S.spheres.push({id:uid(),name:nms.trim(),color:'#7d8f92'});save();render();}return;}
   if(ka){var nm=prompt('Новое дело');if(nm&&nm.trim()){var col=ka.getAttribute('data-kadd');var nt={id:uid(),title:nm.trim(),created:Date.now(),sheet:col==='todo'?'all':(col==='today'?'today':(col==='run'?'doing':'done')),sid:''};if(col==='today')nt.extra=true;if(col==='run')nt.state='run';if(col==='done')nt.state='done';S.tasks.push(nt);save();render();openQuick(nt.id);}return;}
   var ab=ev.target.closest?ev.target.closest('[data-analytics]'):null;
   if(ab){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';return;}
@@ -1925,6 +2249,23 @@ document.addEventListener('click',function(ev){
   else{t.state='done';t.sheet='done';t.doneAt=Date.now();t.keepDone=true;try{snd('dogbark');}catch(e){}}
   pushUndo(t,p);save();window.__keepScroll=true;window.__colLock=true;render();setTimeout(function(){window.__colLock=false;},400);
 },true);
+
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('[data-newsg],[data-newproj],[data-newtask],[data-newsku]'):null;
+  if(!el)return;
+  ev.stopPropagation();
+  if(el.hasAttribute('data-newsg')){var sid=el.getAttribute('data-newsg');var nm=prompt('Название группы');if(nm&&nm.trim()){S.groups.push({id:uid(),sid:sid,name:nm.trim()});save();render();}return;}
+  if(el.hasAttribute('data-newproj')){var gid=el.getAttribute('data-newproj');var nm2=prompt('Название проекта');if(nm2&&nm2.trim()){S.projects.push({id:uid(),gid:gid,name:nm2.trim(),sub:[],deadline:null});save();render();}return;}
+  if(el.hasAttribute('data-newtask')){var pid=el.getAttribute('data-newtask');var pr=S.projects.filter(function(x){return x.id===pid;})[0];if(!pr)return;var g=S.groups.filter(function(x){return x.id===pr.gid;})[0]||{};var nm3=prompt('Название дела');if(nm3&&nm3.trim()){S.tasks.push({id:uid(),title:nm3.trim(),sid:g.sid||'',gid:pr.gid,proj:pr.id,sheet:'all',created:Date.now()});save();render();}return;}
+  if(el.hasAttribute('data-newsku')){var nm4=prompt('Что купить');if(nm4&&nm4.trim()){S.tasks.push({id:uid(),title:nm4.trim(),sheet:'all',sid:'s9',created:Date.now()});save();render();}return;}
+},true);
+
+(function(){
+  var m=document.getElementById('main');
+  if(!m)return;
+  var mo=new MutationObserver(function(){try{treeMetrics();}catch(e){}});
+  mo.observe(m,{childList:true,subtree:true});
+})();
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
