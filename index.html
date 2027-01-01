@@ -1051,7 +1051,7 @@ html body .kcard .subchk{background:transparent !important;border:0 !important;b
 html body .kcard .subchk:active{opacity:.6}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№386</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№389</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1148,7 +1148,7 @@ function restartDay(){
   regMaterialize();
   save();render();try{toast('День перезапущен');}catch(e){}
 }
-function dayStartMs(){var d=new Date();d.setHours(4,0,0,0);return d.getTime();}
+function dayStartMs(){var d=new Date();d.setHours(2,0,0,0);return d.getTime();}
 function sweepDone(){
   var cut=dayStartMs(),ch=false;
   S.tasks=S.tasks.filter(function(t){
@@ -1180,7 +1180,10 @@ function rollDay(){
     /* новый день: Сегодня / Делаю / Сделано очищаются; сделанное остаётся отмеченным в дереве */
     S.tasks.forEach(function(t){
       if(t.extra){t.sheet='today';t.day=null;return;} /* незапланированные остаются в Сегодня */
-      if(t.sheet==='done'){t.sheet='all';t.keepDone=true;}
+      if(t.sheet==='done'||t.state==='done'){
+        t.sheet='all';t.state='new';t.keepDone=true;t.doneAt=null;
+        if(t.repeat&&t.regId){t.day=null;}
+      }
       else if(t.sheet==='today'||t.sheet==='doing'){t.sheet='all';t.day=null;}
     });
     S.day=tk;
@@ -1200,7 +1203,7 @@ var tab='all';
 var openSph={},openGrp={},openSubs={};
 function pad(n){return (n<10?'0':'')+n;}
 function dayKeyOf(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
-function todayKey(){var d=new Date(Date.now()-4*3600*1000),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function todayKey(){var d=new Date(Date.now()-2*3600*1000),p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 function logMove(t,from,to){S.log.push({k:'move',id:t.id,title:t.title,from:from,to:to,at:Date.now()});if(S.log.length>400)S.log.shift();}
 function pushUndo(t,prev){S.undo.push({id:t.id,prev:prev});if(S.undo.length>20)S.undo.shift();save();showUndo();}
 function undoLabel(){if(!S.undo.length)return '';var u=S.undo[S.undo.length-1];var t=byId(u.id);return t?'↩ '+esc(t.title.slice(0,28)):'';}
@@ -1393,7 +1396,7 @@ function kanCols(){
     {k:'all',name:'Все дела',items:null},
     {k:'today',name:'Сегодня',items:(function(){var tk=todayKey(),seen={};return S.tasks.filter(function(x){if(sheetOf(x)!=='today')return false;if(x.repeat&&x.regId){if(x.day&&x.day!==tk)return false;if(seen[x.regId])return false;seen[x.regId]=1;}return true;});})().sort(function(a,b){var ao=(typeof a.ord==='number')?a.ord:1e9,bo=(typeof b.ord==='number')?b.ord:1e9;if(ao!==bo)return ao-bo;return (a.created||0)-(b.created||0);})},
     {k:'run',name:'Делаю',items:S.tasks.filter(function(x){return sheetOf(x)==='doing';})},
-    {k:'done',name:'Сделано',items:S.tasks.filter(function(x){return sheetOf(x)==='done'||x.state==='done';})}
+    {k:'done',name:'Сделано',items:(function(){var tk=todayKey();var out=S.tasks.filter(function(x){if(sheetOf(x)!=='done'&&x.state!=='done')return false;if(x.repeat&&x.regId&&x.day&&x.day!==tk)return false;return true;});var seen={},res=[];out.forEach(function(x){var k=x.repeat&&x.regId?('r:'+x.regId+'|'+(x.day||'')):('t:'+x.id);if(seen[k])return;seen[k]=1;res.push(x);});return res;})()}
   ];
 }
 /* дерево «Все дела» — внутри белой колонки */
@@ -1638,11 +1641,17 @@ function kanHtml(){
         var sp=sphere(t.sid)||{color:'#ccc'};
         var f=(typeof t.fact==='number'&&t.fact>0)?(t.fact+' мин'):'';
         var dl=dlLabel(t)||'';
+        var hasSubD=!!(t.sub&&t.sub.length), openD=!!(window.openSubs&&window.openSubs[t.id]);
         h+='<div class="kcard kdone" data-task="'+t.id+'">'+
            '<div class="krow"><span class="sq sqdone">✓</span>'+repIcon(t)+
-           '<span class="ktitle">'+esc(t.title)+'</span>'+
-           (t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
-           ((f||dl)?'<span class="kfact" style="margin-left:auto;white-space:nowrap;flex:0 0 auto">'+(f||dl)+'</span>':'')+'</div></div>';
+           '<span class="ktitle">'+esc(t.title)+'</span>';
+        if(hasSubD)h+='<button class="subchk" data-subtog="'+t.id+'" aria-label="чек-лист">☑ '+(t.sub.filter(function(x){return x.done;}).length||0)+'/'+t.sub.length+' '+(openD?'▾':'▸')+'</button>';
+        h+=(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
+           ((f||dl)?'<span class="kfact" style="margin-left:auto;white-space:nowrap;flex:0 0 auto">'+(f||dl)+'</span>':'')+'</div>';
+        if(hasSubD&&openD){
+          h+='<div class="rsubs">'+t.sub.map(function(sx){return '<label class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" data-subdone="'+sx.id+'"'+(sx.done?' checked':'')+'> <span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></label>';}).join('')+'</div>';
+        }
+        h+='</div>';
       });
     }else if(c.k==='run'){
       var runItems=c.items.filter(fltOk);
@@ -1734,6 +1743,14 @@ function analyticsHtml(){
   var done=S.tasks.filter(function(t){return t.state==='done';});
   var mins=done.reduce(function(a,t){return a+(t.fact||0);},0);
   h+='<div style="background:#fff;border-radius:14px;padding:12px;margin-bottom:10px"><b>Сделано дел: '+done.length+'</b><div style="color:var(--mut);font-size:13px">всего времени: '+mins+' мин</div></div>';
+  var arch=S.archive||{};
+  var ak=Object.keys(arch).sort().reverse();
+  if(ak.length){
+    h+='<div style="background:#fff;border-radius:14px;padding:12px;margin:8px 0;font-size:13px;line-height:1.7">'+
+       '<b style="display:block;margin-bottom:4px">По дням</b>'+
+       ak.slice(0,14).map(function(d){var a=arch[d]||{};var dn=(a.done||[]).length,un=(a.undone||[]).length;return '<div style="display:flex;justify-content:space-between"><span>'+d.split('-').reverse().join('.')+'</span><span>сделано '+dn+' · не сделано '+un+'</span></div>';}).join('')+
+       '</div>';
+  }
   var fromProj=done.filter(function(t){return t.proj&&!t.repeat;}).length;
   var fromReg=done.filter(function(t){return !!t.repeat||!!t.regId;}).length;
   var fromExtra=done.filter(function(t){return t.extra||(!t.proj&&!t.repeat&&!t.regId);}).length;
@@ -2130,8 +2147,10 @@ document.getElementById('main').addEventListener('click',function(ev){
       var nd=subFind(S.tasks[i2].sub,sid2);
       if(nd){nd.done=!nd.done;save();
         var own=S.tasks[i2];
-        if(own.sheet==='doing'&&allSubsDone(own)){toDone(own);save();}
-        render();return;}
+        if(own.sheet==='doing'&&allSubsDone(own)){toDone(own);}
+        else if(allSubsDone(own)&&own.sub&&own.sub.length&&own.sheet!=='done'&&own.state!=='done'&&own.sheet!=='doing'){toDone(own);}
+        else if(!allSubsDone(own)&&(own.sheet==='done'||own.state==='done')){own.sheet='today';own.state='new';own.doneAt=null;own.fact=null;}
+        save();render();return;}
     }
     return;}
   var tr=ev.target.closest?ev.target.closest('[data-task]'):null;
