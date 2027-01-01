@@ -991,7 +991,7 @@ html body .kcol[data-kcol="all"] ul.tree li.node>.row>.label{font-size:16.5px !i
 html body .kcol[data-kcol="all"] ul.rtree li.node>.row>.label{font-size:16px !important}
 html body .kcol[data-kcol="all"] ul.tree li.node>.row>.count{font-size:12.5px !important}
 </style><style id="ds-sph-height">
-html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row{min-height:32px !important;height:32px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box !important;align-items:center !important}
+html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row{min-height:42px !important;height:42px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box !important;align-items:center !important}
 </style><style id="ds-align-reghead">
 html body .kcol[data-kcol="all"] .reghead{padding-left:20px !important;box-sizing:border-box !important}
 </style><style id="ds-buy-text">
@@ -1017,22 +1017,38 @@ html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row,html body .kcol[dat
 html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row .count,html body .kcol[data-kcol="all"] ul.rtree li.node.sphere>.row .count,html body .kcol[data-kcol="all"] ul.buyzone li.node.sphere>.row .count{margin-left:auto}
 </style><style id="ds-cnt2">
 html body .kcol[data-kcol="all"] .reghead{display:flex !important;align-items:center !important}
-html body .kcol[data-kcol="all"] .reghead .reghcnt{margin-left:auto !important;margin-right:68px !important}
+html body .kcol[data-kcol="all"] .reghead .reghcnt{margin-left:auto !important;margin-right:88px !important}
 </style><style id="ds-cal-pad">
 body[data-tab="cal"] main#main{overflow-y:auto !important;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--ds-nav-h) + 40px) !important}
 body[data-tab="cal"] .calbox{padding-bottom:8px !important}
 </style><style id="ds-collapse-big">
 body[data-tab="all"] #collapseBtn{font-size:22px !important;font-weight:800 !important;line-height:1 !important}
 </style><style id="ds-plate-gap">
-html body .kcol[data-kcol="all"] .reghead{margin:0 0 7px !important}
-html body .kcol[data-kcol="all"] ul.tree>li.node.sphere{margin:0 0 8px !important}
+html body .kcol[data-kcol="all"] .reghead{margin:0 0 5px !important}
+html body .kcol[data-kcol="all"] ul.tree>li.node.sphere{margin:0 0 5px !important}
 html body .kcol[data-kcol="all"] ul.tree.buyzone{margin-top:0 !important}
 html body .kcol[data-kcol="all"] ul.rtree{margin-top:0 !important}
 </style><style id="ds-reghead-size">
-html body .kcol[data-kcol="all"] .reghead{min-height:32px !important;padding-top:0 !important;padding-bottom:0 !important;display:flex !important;align-items:center !important}
+html body .kcol[data-kcol="all"] .reghead{min-height:42px !important;height:42px !important;padding-top:0 !important;padding-bottom:0 !important;display:flex !important;align-items:center !important;box-sizing:border-box !important}
+</style><style id="ds-star-in-sq">
+.sq.sqstar{display:inline-flex !important;align-items:center !important;justify-content:center !important;color:#f7d946 !important;font-size:13px !important;line-height:1 !important}
+.sq.sqstar.sqdone{color:#fff !important}
+</style><style id="ds-check-bold">
+.sq.sqdone{position:relative !important;font-size:0 !important}
+.sq.sqdone::after{content:'' !important;position:absolute !important;left:50% !important;top:50% !important;width:4.5px !important;height:8.5px !important;border:solid #243200 !important;border-width:0 2.6px 2.6px 0 !important;transform:translate(-50%,-58%) rotate(42deg) !important}
+</style><style id="ds-sph-white">
+html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row .label{color:#fff !important}
+html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row .count{color:#fff !important}
+html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row .addplus,
+html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row .nodots{color:#fff !important}
+</style><style id="ds-s9-text">
+html body .kcol[data-kcol="all"] ul.buyzone li.node.sphere[data-sphli="s9"]>.row .label{color:#111 !important}
+html body .kcol[data-kcol="all"] ul.buyzone li.node.sphere[data-sphli="s9"]>.row .count{color:#111 !important}
+html body .kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .addplus,
+html body .kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .nodots{color:#111 !important}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№379</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№385</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1621,7 +1637,7 @@ function kanHtml(){
         var dl=dlLabel(t)||'';
         h+='<div class="kcard kdone" data-task="'+t.id+'">'+
            '<div class="krow"><span class="sq sqdone">✓</span>'+repIcon(t)+
-           '<span class="ktitle">'+(t.star?'<span class="star">★</span> ':'')+esc(t.title)+'</span>'+
+           '<span class="ktitle">'+esc(t.title)+'</span>'+
            (t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
            ((f||dl)?'<span class="kfact" style="margin-left:auto;white-space:nowrap;flex:0 0 auto">'+(f||dl)+'</span>':'')+'</div></div>';
       });
@@ -1630,7 +1646,7 @@ function kanHtml(){
       if(!runItems.length)h+='<div class="kempty">Пока пусто</div>';
       runItems.forEach(function(t){
         var sp=sphere(t.sid)||{color:'#ccc'};
-        h+='<div class="kcard krun" data-task="'+t.id+'"><div class="krow"><span class="sq sqrun"></span>'+repIcon(t)+'<span class="ktitle">'+esc(t.title)+'</span></div>'+
+        h+='<div class="kcard krun" data-task="'+t.id+'"><div class="krow"><span class="sq sqrun'+(t.star?' sqstar':'')+'">'+(t.star?'★':'')+'</span>'+repIcon(t)+'<span class="ktitle">'+esc(t.title)+'</span></div>'+
            (t.sub&&t.sub.length?('<div class="rsubs">'+t.sub.map(function(sx){return '<label class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" data-subdone="'+sx.id+'"'+(sx.done?' checked':'')+'> <span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></label>';}).join('')+'</div>'):'')+
            '<div class="kmeta"><span class="ktimer" data-timer="'+t.id+'">'+fmtHMS(taskElapsed(t))+'</span> '+
            '<button class="tbtn" data-pause="'+t.id+'">'+(t.startAt?'⏸':'▶')+'</button> '+
@@ -2748,8 +2764,8 @@ function todaySections(items){
     var doneN=0,totN=0;
     if(hasSub){t.sub.forEach(function(x){totN++;if(x.done)doneN++;});}
     var h='<div class="kcard krow2" data-task="'+t.id+'"><div class="krow">'+
-      '<span class="sq'+(t.repeat?' sqrep':'')+'"></span>'+repIcon(t)+
-      '<span class="ktitle">'+(t.star?'<span class="star">★</span> ':'')+esc(t.title)+'</span>';
+      '<span class="sq'+(t.repeat?' sqrep':'')+(t.star?' sqstar':'')+'">'+(t.star?'★':'')+'</span>'+repIcon(t)+
+      '<span class="ktitle">'+esc(t.title)+'</span>';
     if(hasSub)h+='<button class="subchk" data-subtog="'+t.id+'" aria-label="чек-лист">☑ '+doneN+'/'+totN+' '+(open?'▾':'▸')+'</button>';
     h+=(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
       ((f||dl)?'<span class="kfact" style="margin-left:auto;white-space:nowrap;flex:0 0 auto">'+(f||dl)+'</span>':'')+
