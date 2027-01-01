@@ -1049,9 +1049,12 @@ html body .kcol[data-kcol="all"] li.node.sphere[data-sphli="s9"]>.row .nodots{co
 </style><style id="ds-subchk">
 html body .kcard .subchk{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 2px !important;margin:0 4px !important;color:var(--ds-mut,#7d8f92) !important;font-size:12px !important;font-weight:600 !important;line-height:1 !important;display:inline-flex !important;align-items:center !important;gap:2px !important;flex:0 0 auto !important;cursor:pointer;min-width:0 !important;height:auto !important}
 html body .kcard .subchk:active{opacity:.6}
+</style><style id="ds-backup-pulse">
+@keyframes dsPulse{0%{box-shadow:0 0 0 0 rgba(226,60,60,.55)}70%{box-shadow:0 0 0 9px rgba(226,60,60,0)}100%{box-shadow:0 0 0 0 rgba(226,60,60,0)}}
+#saveBtn.ds-pulse{background:rgba(226,60,60,.16) !important;border-color:#e23c3c !important;animation:dsPulse 1.6s infinite;color:#b3261e !important}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№389</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№390</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1242,7 +1245,7 @@ function fromDone(t){var p={sheet:t.sheet,state:t.state,doneAt:t.doneAt,fact:t.f
 function sheetOf(t){return t.sheet||'all';}
 function renderNav(){
   try{document.body.setAttribute('data-tab',tab);}catch(e){}
-  try{document.body.setAttribute('data-hidebrand',(tab==='today'||tab==='doing'||tab==='done')?'1':'0');var td=document.getElementById('topDate');if(td){var dd=new Date(Date.now()-4*3600*1000);var pz=function(n){return (n<10?'0':'')+n;};td.textContent=pz(dd.getDate())+'.'+pz(dd.getMonth()+1);}}catch(e){}
+  try{document.body.setAttribute('data-hidebrand',(tab==='today'||tab==='doing'||tab==='done')?'1':'0');var td=document.getElementById('topDate');if(td){var dd=new Date(Date.now()-2*3600*1000);var pz=function(n){return (n<10?'0':'')+n;};td.textContent=pz(dd.getDate())+'.'+pz(dd.getMonth()+1);}}catch(e){}
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-tab')===tab?'on':'');
   var ib=document.getElementById('inboxBtn');if(ib)ib.className=(tab==='inbox'?'on':'');
@@ -1607,7 +1610,7 @@ function fltSheet(mode,data){
   return h;
 }
 
-function todayDateLabel(){var d=new Date(Date.now()-4*3600*1000);var p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'.'+p(d.getMonth()+1);}
+function todayDateLabel(){var d=new Date(Date.now()-2*3600*1000);var p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'.'+p(d.getMonth()+1);}
 
 function moveBarToTop(){
   var tb=document.getElementById('topBar');if(!tb)return;
@@ -1995,6 +1998,8 @@ document.getElementById('saveBtn').addEventListener('click',function(){
   toast('Сохраняю на Диск…');
   try{
     ydUpload().then(function(name){
+      try{if(window.__markBackup)window.__markBackup();}catch(e){}
+      try{if(window.__updPulse)window.__updPulse();}catch(e){}
       toast('Сохранено на Диск ✓ /МойАгентбэкап/С.Павлова/'+name);
     }).catch(function(e){
       var msg=(e&&e.message)||'ошибка';
@@ -2934,6 +2939,44 @@ document.addEventListener('click',function(ev){
   window.openSubs[id]=!window.openSubs[id];
   window.__keepScroll=true;render();
 },true);
+
+(function(){
+  var lastDate=null;
+  function tickDate(){
+    try{
+      var td=document.getElementById('topDate');
+      var d=new Date(Date.now()-2*3600*1000),p=function(n){return (n<10?'0':'')+n;};
+      var s=p(d.getDate())+'.'+p(d.getMonth()+1);
+      if(td&&td.textContent!==s)td.textContent=s;
+      var cur=todayKey();
+      if(lastDate===null)lastDate=cur;
+      else if(cur!==lastDate){lastDate=cur;try{rollDay();sweepDone();save();render();}catch(e){}}
+    }catch(e){}
+  }
+  setInterval(tickDate,30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tickDate();});
+  tickDate();
+})();
+
+(function(){
+  var KEYB='dom4_last_backup';
+  function lastB(){try{return parseInt(localStorage.getItem(KEYB)||'0',10)||0;}catch(e){return 0;}}
+  function markB(){try{localStorage.setItem(KEYB,String(Date.now()));}catch(e){}}
+  function upd(){
+    try{
+      var b=document.getElementById('saveBtn');if(!b)return;
+      var l=lastB();
+      var old=!l||(Date.now()-l)>=7*24*3600*1000;
+      if(old)b.classList.add('ds-pulse');else b.classList.remove('ds-pulse');
+      b.title=old?('Сохранить в файл — бэкап не делался '+ (l?Math.floor((Date.now()-l)/86400000)+' дн.':'ни разу')):'Сохранить в файл';
+    }catch(e){}
+  }
+  window.__markBackup=markB;
+  window.__updPulse=upd;
+  setInterval(upd,60000);
+  document.addEventListener('DOMContentLoaded',upd);
+  upd();
+})();
 </script>
 
 <div id="fSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:none;align-items:flex-end"><div style="background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:14px 14px 22px;max-height:80vh;overflow:auto"><div id="fHead" style="font-weight:800;font-size:16px;margin-bottom:8px"></div><div id="fList" class="wrads"></div><button id="fClose" style="width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700">Закрыть</button></div></div>
