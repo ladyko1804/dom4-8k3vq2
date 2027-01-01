@@ -991,7 +991,7 @@ html body .kcol[data-kcol="all"] ul.tree li.node>.row>.label{font-size:16.5px !i
 html body .kcol[data-kcol="all"] ul.rtree li.node>.row>.label{font-size:16px !important}
 html body .kcol[data-kcol="all"] ul.tree li.node>.row>.count{font-size:12.5px !important}
 </style><style id="ds-sph-height">
-html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row{min-height:32px !important}
+html body .kcol[data-kcol="all"] ul.tree li.node.sphere>.row{min-height:32px !important;height:32px !important;padding-top:0 !important;padding-bottom:0 !important;box-sizing:border-box !important;align-items:center !important}
 </style><style id="ds-align-reghead">
 html body .kcol[data-kcol="all"] .reghead{padding-left:20px !important;box-sizing:border-box !important}
 </style><style id="ds-buy-text">
@@ -1023,9 +1023,16 @@ body[data-tab="cal"] main#main{overflow-y:auto !important;-webkit-overflow-scrol
 body[data-tab="cal"] .calbox{padding-bottom:8px !important}
 </style><style id="ds-collapse-big">
 body[data-tab="all"] #collapseBtn{font-size:22px !important;font-weight:800 !important;line-height:1 !important}
+</style><style id="ds-plate-gap">
+html body .kcol[data-kcol="all"] .reghead{margin:0 0 7px !important}
+html body .kcol[data-kcol="all"] ul.tree>li.node.sphere{margin:0 0 8px !important}
+html body .kcol[data-kcol="all"] ul.tree.buyzone{margin-top:0 !important}
+html body .kcol[data-kcol="all"] ul.rtree{margin-top:0 !important}
+</style><style id="ds-reghead-size">
+html body .kcol[data-kcol="all"] .reghead{min-height:32px !important;padding-top:0 !important;padding-bottom:0 !important;display:flex !important;align-items:center !important}
 </style></head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№375</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№379</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -2736,12 +2743,22 @@ function todaySections(items){
   function card(t){
     var f=(typeof t.fact==='number'&&t.fact>0)?(t.fact+' мин'):'';
     var dl=dlLabel(t)||'';
-    return '<div class="kcard krow2" data-task="'+t.id+'"><div class="krow">'+
+    var hasSub=!!(t.sub&&t.sub.length);
+    var open=!!(window.openSubs&&window.openSubs[t.id]);
+    var doneN=0,totN=0;
+    if(hasSub){t.sub.forEach(function(x){totN++;if(x.done)doneN++;});}
+    var h='<div class="kcard krow2" data-task="'+t.id+'"><div class="krow">'+
       '<span class="sq'+(t.repeat?' sqrep':'')+'"></span>'+repIcon(t)+
-      '<span class="ktitle">'+(t.star?'<span class="star">★</span> ':'')+esc(t.title)+'</span>'+
-      (t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
+      '<span class="ktitle">'+(t.star?'<span class="star">★</span> ':'')+esc(t.title)+'</span>';
+    if(hasSub)h+='<button class="subchk" data-subtog="'+t.id+'" aria-label="чек-лист">☑ '+doneN+'/'+totN+' '+(open?'▾':'▸')+'</button>';
+    h+=(t.repeat&&t.regN&&t.regN>1?'<span class="rcnt">'+(t.regDone||0)+'/'+t.regN+'</span>':'')+
       ((f||dl)?'<span class="kfact" style="margin-left:auto;white-space:nowrap;flex:0 0 auto">'+(f||dl)+'</span>':'')+
-      '</div></div>';
+      '</div>';
+    if(hasSub&&open){
+      h+='<div class="rsubs">'+t.sub.map(function(sx){return '<label class="rsub" style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" data-subdone="'+sx.id+'"'+(sx.done?' checked':'')+'> <span'+(sx.done?' style="text-decoration:line-through;color:#888"':'')+'>'+esc(sx.title)+'</span></label>';}).join('')+'</div>';
+    }
+    h+='</div>';
+    return h;
   }
   function sec(key,name,arr){
     arr=arr||[];
@@ -2868,6 +2885,16 @@ document.addEventListener('click',function(ev){
   if(ev.target.closest('.addplus,.nodots'))return;
   openSph['s9']=!(openSph['s9']===true);
   render();
+},true);
+
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('[data-subtog]'):null;
+  if(!b)return;
+  ev.stopPropagation();ev.preventDefault();
+  if(!window.openSubs)window.openSubs={};
+  var id=b.getAttribute('data-subtog');
+  window.openSubs[id]=!window.openSubs[id];
+  window.__keepScroll=true;render();
 },true);
 </script>
 
