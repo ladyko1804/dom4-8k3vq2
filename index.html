@@ -1079,7 +1079,7 @@ nav button{min-height:var(--ds-tap) !important}
 </style>
 </head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№396</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№397</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -2133,7 +2133,7 @@ document.getElementById('main').addEventListener('click',function(ev){
   var as=ev.target.closest?ev.target.closest('[data-assign]'):null;
   if(as){var t=byId(as.getAttribute('data-assign'));if(t)openSpherePick(t);return;}
   var ka=ev.target.closest?ev.target.closest('[data-kadd]'):null;
-  if(ka&&ka.getAttribute('data-kadd')==='all'){var nms=prompt('Название сферы');if(nms&&nms.trim()){S.spheres.push({id:uid(),name:nms.trim(),color:'#7d8f92'});save();render();}return;}
+  if(ka&&ka.getAttribute('data-kadd')==='all'){openAddWizard();return;}
   if(ka){var nm=prompt('Новое дело');if(nm&&nm.trim()){var col=ka.getAttribute('data-kadd');var title=nm.trim();
     if(/купить/i.test(title)){ // авто: слово «купить» → в блок Купить
       S.tasks.push({id:uid(),title:title,sheet:'all',sid:'s9',created:Date.now()});save();render();return;}
@@ -2683,6 +2683,105 @@ document.addEventListener('click',function(ev){
     render();return;}
 },true);
 
+
+/* ---------- нижняя «+» во «Все дела»: пошаговый мастер ---------- */
+function _wzShell(title,html){
+  var d=document.createElement('div');d.className='imenuOverlay';d.id='wzOverlay';
+  d.innerHTML='<div class="sheetBox"><h4>'+esc(title)+'</h4>'+html+'<button class="shtCancel">Отмена</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(e){if(e.target===d||e.target.classList.contains('shtCancel'))d.remove();});
+  return d;
+}
+function openAddWizard(){
+  var name=prompt('Название дела');
+  if(!name||!name.trim())return;
+  var title=name.trim();
+  var d=_wzShell(title,'<div class="wzStep"><div class="wzq">Тип</div>'+
+    '<button data-wz="proj">Проект</button>'+
+    '<button data-wz="reg">Регулярное</button>'+
+    '<button data-wz="buy">Купить</button>'+
+    '<button data-wz="inbox">Inbox</button></div>');
+  d.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-wz]'):null;if(!b)return;
+    var kind=b.getAttribute('data-wz');d.remove();
+    if(kind==='buy'){
+      S.tasks.push({id:uid(),title:title,sheet:'all',sid:'s9',created:Date.now()});save();render();return;
+    }
+    if(kind==='inbox'){
+      S.tasks.push({id:uid(),title:title,sheet:'all',sid:'',inbox:true,created:Date.now()});save();render();return;
+    }
+    wzPickSphere(title,kind);
+  });
+}
+function wzPickSphere(title,kind){
+  var sphs=(S.spheres||[]).filter(function(x){return x.id!=='s9';});
+  var d=_wzShell(title,'<div class="wzStep"><div class="wzq">Сфера</div>'+
+    sphs.map(function(x){return '<button data-wzsph="'+x.id+'">'+esc(x.name)+'</button>';}).join('')+'</div>');
+  d.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-wzsph]'):null;if(!b)return;
+    var sid=b.getAttribute('data-wzsph');d.remove();
+    if(kind==='reg'){wzRegForm(title,sid);return;}
+    wzPickGroup(title,sid);
+  });
+}
+function wzPickGroup(title,sid){
+  var gs=(S.groups||[]).filter(function(g){return g.sid===sid;});
+  var head='<div class="wzStep"><div class="wzq">Группа</div>';
+  var html=head+'<input id="wzNewGrp" placeholder="новая группа"><button class="shtOk" id="wzNewGrpOk">Создать группу</button>'+
+    gs.map(function(g){return '<button data-wzg="'+g.id+'">'+esc(g.name)+'</button>';}).join('')+'</div>';
+  var d=_wzShell(title,html);
+  d.addEventListener('click',function(e){
+    var nb=e.target.closest?e.target.closest('#wzNewGrpOk'):null;
+    if(nb){var nm=(document.getElementById('wzNewGrp').value||'').trim();if(!nm)return;
+      var g={id:uid(),sid:sid,name:nm};S.groups.push(g);save();d.remove();wzPickGroup(title,sid);return;}
+    var b=e.target.closest?e.target.closest('[data-wzg]'):null;if(!b)return;
+    var gid=b.getAttribute('data-wzg');d.remove();wzPickProject(title,sid,gid);
+  });
+}
+function wzPickProject(title,sid,gid){
+  var ps=(S.projects||[]).filter(function(x){return x.gid===gid;});
+  var html='<div class="wzStep"><div class="wzq">Проект</div>'+
+    '<input id="wzNewPrj" placeholder="новый проект"><button class="shtOk" id="wzNewPrjOk">Создать проект</button>'+
+    ps.map(function(x){return '<button data-wzp="'+x.id+'">'+esc(x.name)+'</button>';}).join('')+'</div>';
+  var d=_wzShell(title,html);
+  d.addEventListener('click',function(e){
+    var nb=e.target.closest?e.target.closest('#wzNewPrjOk'):null;
+    if(nb){var nm=(document.getElementById('wzNewPrj').value||'').trim();if(!nm)return;
+      var pr={id:uid(),gid:gid,name:nm,sub:[],deadline:null};S.projects.push(pr);save();d.remove();wzPickProject(title,sid,gid);return;}
+    var b=e.target.closest?e.target.closest('[data-wzp]'):null;if(!b)return;
+    var pid=b.getAttribute('data-wzp');d.remove();
+    wzAskDeadline(title,sid,gid,pid);
+  });
+}
+function wzAskDeadline(title,sid,gid,pid){
+  var d=_wzShell(title,'<div class="wzStep"><div class="wzq">Дедлайн?</div>'+
+    '<button data-wzdl="1">Да, выбрать дату</button><button data-wzdl="0">Без дедлайна</button>'+
+    '<button data-wzdl="today">На сегодня</button></div>');
+  d.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-wzdl]'):null;if(!b)return;
+    var k=b.getAttribute('data-wzdl');d.remove();
+    var nt={id:uid(),title:title,sheet:'all',sid:sid,gid:gid,proj:pid,created:Date.now()};
+    if(k==='1'){
+      var ds=prompt('Дата (ГГГГ-ММ-ДД)',new Date().toISOString().slice(0,10));if(ds)nt.deadline=ds;
+    } else if(k==='today'){
+      nt.sheet='today';nt.day=todayKey();
+    }
+    S.tasks.push(nt);save();render();
+  });
+}
+function wzRegForm(title,sid){
+  var html='<div class="wzStep"><div class="wzq">Регулярное</div>'+
+    '<label>Периодичность</label><select id="wzKind"><option value="day">1/д — каждый день</option><option value="week">по дням недели</option><option value="month">1/мес</option><option value="ndays">раз в N дней</option></select>'+
+    '<button class="shtOk" id="wzRegOk">Добавить</button></div>';
+  var d=_wzShell(title,html);
+  d.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#wzRegOk'):null;if(!b)return;
+    var kind=document.getElementById('wzKind').value;
+    if(!S.regs)S.regs=[];
+    S.regs.push({id:uid(),title:title,sid:sid,gid:null,period:{k:kind,day:1,n:2,days:[1,3]}});
+    save();d.remove();render();
+  });
+}
 /* ---------- Инбокс: распределение ---------- */
 function ibSheet(title,html){
   var d=document.createElement('div');d.className='imenuOverlay';
