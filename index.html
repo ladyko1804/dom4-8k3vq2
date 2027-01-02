@@ -490,7 +490,7 @@ body .brand .hbtns button,body .brand .hbtns .hbfiller,body #topBtns .hbtns butt
 body .brand .hbtns button.hbempty,body #topBtns .hbtns button.hbempty{width:0 !important;min-width:0 !important;background:transparent !important;border:0 !important}
 body .brand .hbtns .hbfiller,body #topBtns .hbtns .hbfiller,body[data-tab="cal"] .hbtns .hbfiller{height:var(--ds-tap-hdr) !important;min-height:var(--ds-tap-hdr) !important;max-height:var(--ds-tap-hdr) !important;width:var(--ds-tap-hdr) !important;min-width:var(--ds-tap-hdr) !important;flex:0 0 var(--ds-tap-hdr) !important}
 body .brand .hbtns .hbfiller,body #topBtns .hbtns .hbfiller{visibility:hidden}
-html body[data-hidebrand="1"] #topBar .fbtn,html body #topBar .fbtn,html body .fbtn{height:var(--ds-tap-ctl) !important;min-height:var(--ds-tap-ctl) !important;width:var(--ds-tap-ctl) !important;min-width:var(--ds-tap-ctl) !important;max-width:var(--ds-tap-ctl) !important;flex:0 0 var(--ds-tap-ctl) !important;border-radius:var(--ds-radius-sm) !important;padding:0 !important;font-size:var(--ds-fs-3) !important}
+
 .plusx,.kadd,.tbtn,nav button{min-height:var(--ds-tap) !important;min-width:var(--ds-tap) !important}
 .plusx{display:inline-flex;align-items:center;justify-content:center;width:var(--ds-tap);height:var(--ds-tap);flex:0 0 var(--ds-tap)}
 .kcol[data-kcol="all"] .tbox{width:20px !important;height:20px !important;flex:0 0 20px !important;border-radius:5px !important;font-size:13px !important}
@@ -1052,9 +1052,34 @@ html body .kcard .subchk:active{opacity:.6}
 </style><style id="ds-backup-pulse">
 @keyframes dsPulse{0%{box-shadow:0 0 0 0 rgba(226,60,60,.55)}70%{box-shadow:0 0 0 9px rgba(226,60,60,0)}100%{box-shadow:0 0 0 0 rgba(226,60,60,0)}}
 #saveBtn.ds-pulse{background:rgba(226,60,60,.16) !important;border-color:#e23c3c !important;animation:dsPulse 1.6s infinite;color:#b3261e !important}
-</style></head>
+</style>
+<style id="ds-btn44">
+/* 02.01.2027: все кнопки — 44x44 (по образцу белых на Календаре); фильтры/заглушки тоже 44 */
+#topRow .hbtns button, #topRow .hbtns .hbempty,
+#topRow .hbtns button.hbempty, #topBtns .hbtns button, #topBtns .hbtns .hbempty,
+.brand .hbtns button, .brand .hbtns .hbempty{
+  width:var(--ds-tap) !important; height:var(--ds-tap) !important;
+  min-width:var(--ds-tap) !important; min-height:var(--ds-tap) !important;
+  flex:0 0 var(--ds-tap) !important; font-size:19px !important; border-radius:14px !important;
+}
+html body #topBar .fbtn, html body .fbtn{
+  width:var(--ds-tap) !important; height:var(--ds-tap) !important;
+  min-width:var(--ds-tap) !important; min-height:var(--ds-tap) !important;
+  max-width:var(--ds-tap) !important;
+  flex:0 0 var(--ds-tap) !important; font-size:var(--ds-fs-3) !important; border-radius:14px !important;
+}
+/* + и ⋯ в дереве тоже 44 */
+.kcol[data-kcol="all"] .addplus, .kcol[data-kcol="all"] .nodots, .addplus, .nodots{
+  width:var(--ds-tap) !important; height:var(--ds-tap) !important;
+  min-width:var(--ds-tap) !important; min-height:var(--ds-tap) !important; flex:0 0 var(--ds-tap) !important;
+  font-size:20px !important; line-height:1 !important; border-radius:14px !important;
+}
+/* навигация: высота уже 58; кнопки внутри — 44 */
+nav button{min-height:var(--ds-tap) !important}
+</style>
+</head>
 <body>
-<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№391</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
+<div id="topRow" style="display:none;align-items:center;gap:8px"><div id="topDate" style="font-size:20px;font-weight:800;cursor:pointer" title="Перезапустить день"></div><div id="topBar" style="display:flex;gap:4px;flex:1 1 auto;min-width:0;justify-content:space-between"></div><span id="topBtns" style="display:flex;gap:6px;flex:0 0 auto"></span></div><div class="brand"><span class="logoWrap"><img class="logoimg lf lf0" src="logo_f0.png" alt="С.Павлова"><img class="logoimg lf lf1" src="logo_f1.png" alt=""><img class="logoimg lf lf2" src="logo_f2.png" alt=""><img class="logoimg lf lf3" src="logo_f3.png" alt=""><img class="logoimg lf lf4" src="logo_f4.png" alt=""></span><span class="ver2"><b>4.0</b><i>№396</i></span><span class="hbtns"><button id="inboxBtn" title="Инбокс" aria-label="Инбокс">📥</button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button class="hbempty" tabindex="-1" aria-hidden="true" title="Заглушка" disabled></button><button id="collapseBtn" title="Свернуть/развернуть всё" aria-label="Свернуть или развернуть всё">⇕</button><button id="reloadBtn" title="Обновить" aria-label="Обновить">🔄</button><button id="copyBtn" title="Скопировать данные в буфер" aria-label="Копировать">📋</button><button id="loadBtn" title="Загрузить из файла" aria-label="Загрузить">📂</button><button id="saveBtn" title="Сохранить в файл" aria-label="Сохранить">💾</button><button id="anBtn" title="Аналитика" aria-label="Аналитика">📊</button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button><button class="hbfiller" tabindex="-1" aria-hidden="true"></button></span></div>
 <main id="main"></main>
 
 <div id="undoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:20;background:#23303a;color:#fff;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;font-size:14px"><span></span><button id="undoBtn" style="background:transparent;border:0;color:#7ff2cf;font-size:14px;font-weight:700">Отменить</button></div>
@@ -1182,12 +1207,18 @@ function rollDay(){
     }
     /* новый день: Сегодня / Делаю / Сделано очищаются; сделанное остаётся отмеченным в дереве */
     S.tasks.forEach(function(t){
-      if(t.extra){t.sheet='today';t.day=null;return;} /* незапланированные остаются в Сегодня */
+      if(t.extra){
+        if(t.day&&t.day<tk){t.sheet='all';t.extra=false;t.day=null;t.inbox=true;t.sid='';t.gid='';t.proj='';return;} /* незапланированное вчерашнее — назад в Инбокс */
+        t.sheet='today';if(!t.day)t.day=tk;return;
+      }
       if(t.sheet==='done'||t.state==='done'){
         t.sheet='all';t.state='new';t.keepDone=true;t.doneAt=null;
         if(t.repeat&&t.regId){t.day=null;}
       }
-      else if(t.sheet==='today'||t.sheet==='doing'){t.sheet='all';t.day=null;}
+      else if(t.sheet==='today'||t.sheet==='doing'){
+        if(t.repeat||t.regId){t.sheet='all';t.day=null;}
+        else {t.day=tk;} /* проектное/сферное невыполненное остаётся в Сегодня */
+      }
     });
     S.day=tk;
     regMaterialize();
@@ -1397,7 +1428,7 @@ var MONN=['январь','февраль','март','апрель','май','и
 function kanCols(){
   return [
     {k:'all',name:'Все дела',items:null},
-    {k:'today',name:'Сегодня',items:(function(){var tk=todayKey(),seen={};return S.tasks.filter(function(x){if(sheetOf(x)!=='today')return false;if(x.repeat&&x.regId){if(x.day&&x.day!==tk)return false;if(seen[x.regId])return false;seen[x.regId]=1;}return true;});})().sort(function(a,b){var ao=(typeof a.ord==='number')?a.ord:1e9,bo=(typeof b.ord==='number')?b.ord:1e9;if(ao!==bo)return ao-bo;return (a.created||0)-(b.created||0);})},
+    {k:'today',name:'Сегодня',items:(function(){var tk=todayKey(),seen={};return S.tasks.filter(function(x){if(sheetOf(x)!=='today')return false;if(x.state==='done'||x.sheet==='done')return false;if(x.repeat&&x.regId){if(x.day&&x.day!==tk)return false;if(seen[x.regId])return false;seen[x.regId]=1;}return true;});})().sort(function(a,b){var ao=(typeof a.ord==='number')?a.ord:1e9,bo=(typeof b.ord==='number')?b.ord:1e9;if(ao!==bo)return ao-bo;return (a.created||0)-(b.created||0);})},
     {k:'run',name:'Делаю',items:S.tasks.filter(function(x){return sheetOf(x)==='doing';})},
     {k:'done',name:'Сделано',items:(function(){var tk=todayKey();var out=S.tasks.filter(function(x){if(sheetOf(x)!=='done'&&x.state!=='done')return false;if(x.repeat&&x.regId&&x.day&&x.day!==tk)return false;return true;});var seen={},res=[];out.forEach(function(x){var k=x.repeat&&x.regId?('r:'+x.regId+'|'+(x.day||'')):('t:'+x.id);if(seen[k])return;seen[k]=1;res.push(x);});return res;})()}
   ];
@@ -1790,6 +1821,7 @@ function placeholder(name){
 function todayHtml(){
   try{if(S.wkFix===1&&S.regs&&S.regs.length){S.regs.forEach(function(r){if(r.period&&r.period.k==='week'&&r.period.days&&r.period.days.length){r.period.days=r.period.days.map(function(d){return (d+1)%7;});}});S.wkFix=2;save();}}catch(e){}
   try{regMaterialize();}catch(e){}
+  try{autoCloseChecklists();}catch(e){}
   var list=S.tasks.filter(function(t){return sheetOf(t)==='today';});
   var h='<h2 class="sect">Сегодня</h2>';
   if(!list.length)return h+'<div class="empty">Пусто. В «Все дела» свайпни дело вправо — оно попадёт сюда.</div>';
@@ -1931,6 +1963,7 @@ function render(){try{if(S.spheres){S.spheres.forEach(function(x){
   renderNav();
   
   try{regMaterialize();}catch(e){}
+  try{autoCloseChecklists();}catch(e){}
   try{hideUndo();}catch(e){}
   setupPull();
   try{checkDeadlines();}catch(e){}
@@ -2109,7 +2142,7 @@ document.getElementById('main').addEventListener('click',function(ev){
     if(cat==='3'){var sid3=prompt('Сфера (id: s1…s8)')||'s1';S.regs.push({id:uid(),title:title,sid:sid3,rep:{k:'day'}});save();render();return;}
     if(cat==='4'){var sg=prompt('Сфера (id)')||'s1';var gr=prompt('Группа (id)')||'';if(gr){S.projects.push({id:uid(),gid:gr,name:title,sub:[],deadline:null,sid:sg});save();render();return;}}
     var nt={id:uid(),title:title,created:Date.now(),sheet:col==='todo'?'all':(col==='today'?'today':(col==='run'?'doing':'done')),sid:''};
-    if(col==='today')nt.extra=true;if(col==='run')nt.state='run';if(col==='done')nt.state='done';
+    if(col==='today'){nt.extra=true;nt.day=todayKey();}if(col==='run')nt.state='run';if(col==='done')nt.state='done';
     S.tasks.push(nt);save();render();openQuick(nt.id);}return;}
   var ab=ev.target.closest?ev.target.closest('[data-analytics]'):null;
   if(ab){document.getElementById('main').innerHTML=analyticsHtml()+'<div style="margin-top:10px"><button class="tbtn" data-back="1" style="width:auto;padding:0 12px">← Назад</button></div>';return;}
@@ -2152,8 +2185,7 @@ document.getElementById('main').addEventListener('click',function(ev){
       var nd=subFind(S.tasks[i2].sub,sid2);
       if(nd){nd.done=!nd.done;save();
         var own=S.tasks[i2];
-        if(own.sheet==='doing'&&allSubsDone(own)){toDone(own);}
-        else if(allSubsDone(own)&&own.sub&&own.sub.length&&own.sheet!=='done'&&own.state!=='done'&&own.sheet!=='doing'){toDone(own);}
+        if(allSubsDone(own)&&own.sheet!=='done'&&own.state!=='done'){toDone(own);}
         else if(!allSubsDone(own)&&(own.sheet==='done'||own.state==='done')){own.sheet='today';own.state='new';own.doneAt=null;own.fact=null;}
         save();render();return;}
     }
@@ -2774,6 +2806,22 @@ document.addEventListener('click',function(ev){
 },true);
 
 if(!window.openTodaySec)window.openTodaySec={proj:true,reg:true,buy:true};
+function autoCloseChecklists(){
+  try{
+    var ch=false;
+    S.tasks.forEach(function(t){
+      if(!t||!t.sub||!t.sub.length)return;
+      if(!allSubsDone(t))return;
+      if(t.sheet==='done'||t.state==='done')return;
+      if(t.sheet==='doing'||t.sheet==='today'||(t.sheet||'all')==='all'){
+        t.accMs=taskElapsed?taskElapsed(t):(t.accMs||0);
+        t.sheet='done';t.state='done';t.doneAt=t.doneAt||Date.now();
+        t.fact=Math.max(1,Math.round((t.accMs||0)/60000));ch=true;
+      }
+    });
+    if(ch){save();}
+  }catch(e){}
+}
 function todaySections(items){
   if(!window.openTodaySec)window.openTodaySec={proj:true,reg:true,buy:true};
   var proj=[],reg=[],buy=[];
